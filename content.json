@@ -1,42 +1,43 @@
 {
-  "defaultLang": "vi",
+  "defaultLang": "en",
   "portrait": "images/profile.webp",
   "showProjectScreenshots": false,
-  "quickContact": {
-    "email": "mailto:sangphungsh2000@gmail.com",
-    "zalo": "https://zalo.me/0355381362"
+  "contact": {
+    "zalo": {
+      "value": "0355 381 362",
+      "href": "https://zalo.me/0355381362"
+    },
+    "email": {
+      "value": "sangphungsh2000@gmail.com",
+      "href": "mailto:sangphungsh2000@gmail.com"
+    }
   },
-  "contact": [
-    { "label": "Email", "value": "sangphungsh2000@gmail.com", "href": "mailto:sangphungsh2000@gmail.com" },
-    { "label": "Zalo", "value": "0355381362", "href": "https://zalo.me/0355381362" }
-  ],
   "languages": {
     "vi": {
       "meta": {
         "title": "Phùng Tấn Sang | IT - Business Analyst",
         "description": "Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay."
       },
-      "ui": { "menuLabel": "Menu", "langLabel": "Ngôn ngữ", "fabEmail": "Gửi email cho Sang", "fabZalo": "Nhắn Zalo cho Sang" },
+      "ui": {
+        "menuLabel": "Menu",
+        "langLabel": "Ngôn ngữ",
+        "fabEmail": "Gửi email cho Sang",
+        "fabZalo": "Nhắn Zalo cho Sang"
+      },
       "nav": {
         "name": "Phùng Tấn Sang",
         "services": "Dịch vụ",
+        "process": "Cách làm việc",
         "projects": "Dự án",
-        "story": "Câu chuyện",
+        "about": "Về mình",
         "contact": "Liên hệ"
       },
       "hero": {
         "role": "IT - Business Analyst",
         "title": "Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay.",
         "text": "Mình làm IT - Business Analyst khoảng 4 năm, phần lớn trong nhà máy, tức là người đứng giữa doanh nghiệp và phần mềm. Mình ngồi xem bạn đang làm thế nào, rồi đưa cách làm đó lên phần mềm: ít nhập tay, số liệu khớp, báo cáo tự ra.",
-        "ctaPrimary": "Xem dự án",
-        "ctaSecondary": "Nhắn mình",
-        "facts": [
-          { "label": "Kinh nghiệm", "value": "~4 năm, 3 năm trong sản xuất" },
-          { "label": "Thế mạnh", "value": "ERP, MES, Power Platform, Power BI, Excel" },
-          { "label": "Làm việc", "value": "TP. Hồ Chí Minh, nhận việc từ xa" },
-          { "label": "Liên hệ nhanh", "value": "Zalo 0355381362", "href": "https://zalo.me/0355381362" }
-        ],
-        "photoAlt": "Ảnh Phùng Tấn Sang"
+        "ctaPrimary": "Xem mình làm được gì",
+        "ctaSecondary": "Nhắn mình"
       },
       "fork": {
         "title": "Bạn đang ở phía nào?",
@@ -60,9 +61,18 @@
             "cta": "Gửi mình xem thử",
             "pathIntro": "Với trường hợp của bạn, mình sẽ đi theo thứ tự này:",
             "suggestedPath": [
-              { "service": "excel", "why": "gom và dọn lại các file đang dùng, để số liệu khớp với nhau trước đã." },
-              { "service": "system", "why": "đưa những việc chạy hằng ngày lên một hệ thống chung, ai cũng xem được." },
-              { "service": "powerbi", "why": "báo cáo tự cập nhật, không phải ngồi tổng hợp tay cuối tháng nữa." }
+              {
+                "service": "excel",
+                "why": "gom và dọn lại các file đang dùng, để số liệu khớp với nhau trước đã."
+              },
+              {
+                "service": "system",
+                "why": "đưa những việc chạy hằng ngày lên một hệ thống chung, ai cũng xem được."
+              },
+              {
+                "service": "powerbi",
+                "why": "báo cáo tự cập nhật, không phải ngồi tổng hợp tay cuối tháng nữa."
+              }
             ]
           },
           {
@@ -82,20 +92,41 @@
             "cta": "Kể mình nghe kế hoạch",
             "pathIntro": "Với kế hoạch của bạn, mình gợi ý bắt đầu như thế này:",
             "suggestedPath": [
-              { "service": "ba", "why": "ngồi lại cùng bạn chốt phạm vi: làm gì trước, làm gì sau, bao lâu." },
-              { "service": "website", "why": "có mặt trên mạng sớm để khách biết đến bạn ngay từ ngày đầu." },
-              { "service": "powerplatform", "why": "khi việc nhiều lên, cho máy tự lo phần duyệt và thông báo." }
+              {
+                "service": "ba",
+                "why": "ngồi lại cùng bạn chốt phạm vi: làm gì trước, làm gì sau, bao lâu."
+              },
+              {
+                "service": "website",
+                "why": "có mặt trên mạng sớm để khách biết đến bạn ngay từ ngày đầu."
+              },
+              {
+                "service": "powerplatform",
+                "why": "khi việc nhiều lên, cho máy tự lo phần duyệt và thông báo."
+              }
             ]
           }
-        ]
+        ],
+        "pathTitle": "Mình sẽ đi theo thứ tự này"
       },
       "beforeAfter": {
         "title": "Trước và sau khi sắp xếp",
         "text": "Phần lớn việc mình làm là gom những thứ đang nằm rải rác lại thành một luồng, để ai cũng biết việc đang ở đâu.",
         "showAfter": "Sắp xếp lại xem",
         "showBefore": "Trả lại như cũ",
-        "before": ["Sổ tay ghi tay", "Excel mỗi người một file", "Tin nhắn Zalo", "Email qua lại"],
-        "after": ["Đơn hàng", "Sản xuất", "Kho", "Báo cáo"]
+        "before": [
+          "Sổ tay ghi tay",
+          "Excel mỗi người một file",
+          "Tin nhắn Zalo",
+          "Email qua lại"
+        ],
+        "after": [
+          "Đơn hàng",
+          "Sản xuất",
+          "Kho",
+          "Báo cáo"
+        ],
+        "label": "Trước và sau khi sắp xếp"
       },
       "services": {
         "title": "Những việc mình nhận",
@@ -103,97 +134,276 @@
         "whenLabel": "Khi nào cần",
         "getLabel": "Bạn nhận được",
         "items": [
-          { "id": "website", "title": "Website cho shop", "when": "Mới mở shop, đang bán qua Facebook hay sàn và muốn có trang riêng để khách tin hơn.", "get": "Website giới thiệu và sản phẩm, xem tốt trên điện thoại, có hướng dẫn để tự sửa chữ và ảnh." },
-          { "id": "system", "title": "Hệ thống quản lý đơn hàng, sản xuất, kho", "when": "Đơn hàng, tồn kho đang theo dõi bằng Excel, giấy, Zalo, hay sai và khó tìm.", "get": "Phần mềm chạy trên web, làm theo quy trình xưởng của bạn, phân quyền theo bộ phận, kèm hướng dẫn sử dụng." },
-          { "id": "powerplatform", "title": "App nội bộ trên Microsoft 365", "when": "Công ty đã dùng Microsoft 365, việc duyệt mua hàng, đề xuất vẫn làm qua email hoặc giấy.", "get": "App dùng trên điện thoại và máy tính, tự chuyển duyệt và gửi thông báo, dữ liệu lưu trên SharePoint." },
-          { "id": "powerbi", "title": "Báo cáo tự động (Power BI)", "when": "Cuối tháng mất nhiều ngày tổng hợp số, sếp hỏi số phải chờ.", "get": "Báo cáo biểu đồ lấy từ dữ liệu bạn đang có, tự cập nhật theo lịch." },
-          { "id": "excel", "title": "Sửa và làm file Excel", "when": "File chạy chậm, công thức rối, chỉ một người hiểu.", "get": "File gọn, công thức rõ ràng, hoặc file mới làm đúng việc bạn cần, kèm hướng dẫn." },
-          { "id": "ba", "title": "Phân tích yêu cầu trước khi làm phần mềm", "when": "Định làm phần mềm (tự làm hay thuê bên khác) nhưng chưa rõ cần những gì.", "get": "Tài liệu yêu cầu (BRD, SRS) rõ ràng để giao cho bên lập trình, kèm kế hoạch và theo dõi tiến độ." }
-        ]
+          {
+            "id": "website",
+            "title": "Website cho shop",
+            "when": "Mới mở shop, đang bán qua Facebook hay sàn và muốn có trang riêng để khách tin hơn.",
+            "get": "Website giới thiệu và sản phẩm, xem tốt trên điện thoại, có hướng dẫn để tự sửa chữ và ảnh.",
+            "summary": "Trang riêng cho shop, xem tốt trên điện thoại, bạn tự sửa nội dung được.",
+            "fit": "Hợp với shop, cửa hàng",
+            "tools": []
+          },
+          {
+            "id": "system",
+            "title": "Hệ thống quản lý đơn hàng, sản xuất, kho",
+            "when": "Đơn hàng, tồn kho đang theo dõi bằng Excel, giấy, Zalo, hay sai và khó tìm.",
+            "get": "Phần mềm chạy trên web, làm theo quy trình xưởng của bạn, phân quyền theo bộ phận, kèm hướng dẫn sử dụng.",
+            "summary": "Thay Excel, giấy, Zalo bằng một phần mềm làm theo quy trình xưởng bạn.",
+            "fit": "Hợp với xưởng sản xuất",
+            "tools": []
+          },
+          {
+            "id": "powerplatform",
+            "title": "App nội bộ trên Microsoft 365",
+            "when": "Công ty đã dùng Microsoft 365, việc duyệt mua hàng, đề xuất vẫn làm qua email hoặc giấy.",
+            "get": "App dùng trên điện thoại và máy tính, tự chuyển duyệt và gửi thông báo, dữ liệu lưu trên SharePoint.",
+            "summary": "Duyệt mua hàng, đề xuất chạy trên điện thoại, không cần giấy tờ.",
+            "fit": "Hợp với công ty đang dùng Microsoft 365",
+            "tools": [
+              "power-apps",
+              "power-automate",
+              "sharepoint"
+            ]
+          },
+          {
+            "id": "powerbi",
+            "title": "Báo cáo tự động (Power BI)",
+            "when": "Cuối tháng mất nhiều ngày tổng hợp số, sếp hỏi số phải chờ.",
+            "get": "Báo cáo biểu đồ lấy từ dữ liệu bạn đang có, tự cập nhật theo lịch.",
+            "summary": "Số liệu tự cập nhật, không phải ngồi tổng hợp tay cuối tháng.",
+            "fit": "Hợp với chủ doanh nghiệp, người quản lý",
+            "tools": [
+              "power-bi"
+            ]
+          },
+          {
+            "id": "excel",
+            "title": "Sửa và làm file Excel",
+            "when": "File chạy chậm, công thức rối, chỉ một người hiểu.",
+            "get": "File gọn, công thức rõ ràng, hoặc file mới làm đúng việc bạn cần, kèm hướng dẫn.",
+            "summary": "File chậm, công thức rối thành file gọn, ai cũng dùng được.",
+            "fit": "Hợp với ai đang làm việc nhiều trên Excel",
+            "tools": [
+              "excel"
+            ]
+          },
+          {
+            "id": "ba",
+            "title": "Phân tích yêu cầu trước khi làm phần mềm",
+            "when": "Định làm phần mềm (tự làm hay thuê bên khác) nhưng chưa rõ cần những gì.",
+            "get": "Tài liệu yêu cầu (BRD, SRS) rõ ràng để giao cho bên lập trình, kèm kế hoạch và theo dõi tiến độ.",
+            "summary": "Tài liệu yêu cầu rõ ràng để giao cho bên lập trình.",
+            "fit": "Hợp với công ty sắp thuê bên làm phần mềm",
+            "tools": []
+          }
+        ],
+        "badge": "Gợi ý cho bạn",
+        "notSure": "Chưa chắc cần cái nào? Kể mình nghe"
       },
       "projects": {
-        "title": "Dự án",
+        "title": "Dự án đã làm",
         "intro": "Một vài việc mình đã làm cho khách.",
         "note": "Ảnh chụp từ bản demo với công ty giả định Cơ khí ABC. Không chứa dữ liệu hay thông tin của khách hàng thật.",
         "items": [
           {
-            "id": "nh-system",
-            "title": "NH_System, hệ thống quản lý cho một xưởng ống gió",
+            "id": "management-system",
+            "title": "Hệ thống quản lý cho một xưởng sản xuất",
             "story": "Mình bắt đầu bằng việc lấy yêu cầu tổng từ giám đốc và giám đốc tài chính, sau đó xuống xưởng khảo sát từng phòng ban. Từ đó mình viết BRD để hai bên duyệt, rồi viết SRS. Phần code mình dùng AI để dựng cấu trúc và viết theo cấu trúc đó. Mình tự demo cho khách và đưa hệ thống vào dùng lần lượt từng phòng ban.",
-            "facts": "Tháng 3 đến tháng 9 năm 2026, nhóm 3 người. Đưa vào dùng cho 10 người.",
             "images": [
-              { "src": "images/projects/nh-system-main.webp", "caption": "Ảnh NH_System: màn hình chính" },
-              { "src": "images/projects/nh-system-orders.webp", "caption": "Ảnh: đơn hàng hoặc sản xuất" },
-              { "src": "images/projects/nh-system-inventory.webp", "caption": "Ảnh: kho hoặc báo cáo" }
+              {
+                "src": "images/projects/system-main.webp",
+                "caption": "Ảnh hệ thống: màn hình chính"
+              },
+              {
+                "src": "images/projects/system-orders.webp",
+                "caption": "Ảnh: đơn hàng hoặc sản xuất"
+              },
+              {
+                "src": "images/projects/system-inventory.webp",
+                "caption": "Ảnh: kho hoặc báo cáo"
+              }
+            ],
+            "meta": [
+              {
+                "label": "Thời gian",
+                "value": "03/2026 đến 09/2026"
+              },
+              {
+                "label": "Nhóm",
+                "value": "3 người"
+              },
+              {
+                "label": "Vai trò",
+                "value": "Business Analyst cum AI Assistant"
+              }
             ]
           },
           {
             "id": "company-website",
             "title": "Website giới thiệu cho một công ty",
             "story": "Một khách hàng cần website giới thiệu công ty. Mình làm một mình từ đầu đến cuối: bố cục, nội dung, rồi đưa lên mạng.",
-            "facts": "[THỜI GIAN]",
             "images": [
-              { "src": "images/projects/website-home.webp", "caption": "Ảnh website: trang chủ" },
-              { "src": "images/projects/website-about.webp", "caption": "Ảnh: trang giới thiệu" },
-              { "src": "images/projects/website-mobile.webp", "caption": "Ảnh: bản trên điện thoại" }
+              {
+                "src": "images/projects/website-home.webp",
+                "caption": "Ảnh website: trang chủ"
+              },
+              {
+                "src": "images/projects/website-about.webp",
+                "caption": "Ảnh: trang giới thiệu"
+              },
+              {
+                "src": "images/projects/website-mobile.webp",
+                "caption": "Ảnh: bản trên điện thoại"
+              }
+            ],
+            "meta": [
+              {
+                "label": "Vai trò",
+                "value": "Website analyst & developer"
+              }
             ]
           }
         ]
       },
-      "story": {
-        "title": "Vì sao mình làm nghề này",
-        "paragraphs": [
-          "Mình nghĩ máy tính có mặt là để đỡ việc cho con người: giúp thông tin đi từ người này sang người kia cho rõ ràng, bớt những việc phải gõ tay, chép tay, và để những việc ngày nào cũng lặp lại thì máy tự làm.",
-          "Nhưng muốn máy làm đúng thì mình phải hiểu đúng bạn cần gì trước đã. Nên lúc nào mình cũng bắt đầu bằng việc hỏi, nghe bạn kể và xem bạn đang làm thế nào. Hiểu rõ rồi mới tính đến chuyện làm phần mềm. Mỗi chặng dưới đây đã dạy mình làm việc đó tốt hơn một chút."
-        ],
-        "journeyTitle": "Hành trình học của mình",
-        "journey": [
-          { "year": "2026", "title": "Làm trọn một dự án", "place": "NH_System", "text": "Tự đi hết một vòng: khảo sát, BRD, SRS, viết code cùng AI, demo và go-live. Học được cách chịu trách nhiệm cho cả một sản phẩm, không chỉ một phần." },
-          { "year": "2025", "title": "ERP, MES và Power Platform", "place": "doanh nghiệp sản xuất", "text": "Làm cùng đội IT của tập đoàn, nối Power BI với ERP và cho báo cáo tự làm mới theo lịch, xây app nội bộ bằng Power Platform từ đầu. Biết thêm Kaizen, 8D và CAPA." },
-          { "year": "2023", "title": "Bước vào nhà máy", "place": "doanh nghiệp sản xuất", "text": "Học cách một nhà máy vận hành thật. Mình tự triển khai phần kho lên hệ thống, kho chạy theo FIFO, và làm việc trực tiếp với các phòng ban." },
-          { "year": "2022", "title": "Làm BA đầu tiên", "place": "công ty phần mềm", "text": "Học cách lấy yêu cầu, viết tài liệu cho đội lập trình và trình bày giải pháp với khách trước khi ký hợp đồng." },
-          { "year": "2019", "title": "Vào đại học", "place": "Cử nhân Công nghệ thông tin, FPT Greenwich", "text": "Học nền tảng về phần mềm, dữ liệu và cách một hệ thống được xây lên." }
-        ]
-      },
       "process": {
         "title": "Mình làm việc thế nào",
-        "paragraphs": [
-          "Trước khi làm gì, mình sẽ hỏi khá nhiều. Mình muốn xem tận nơi mọi người đang làm ra sao, chỗ nào hay bị kẹt. Sau đó mình gửi đề xuất ghi rõ làm những gì, bao lâu, bao nhiêu tiền.",
-          "Khi bạn đồng ý, mình viết tài liệu yêu cầu để hai bên hiểu giống nhau rồi mới bắt tay vào làm. Xong phần nào thì người dùng thử phần đó. Đưa vào chạy rồi mình vẫn theo thêm để sửa những chỗ chưa ổn."
+        "subtitle": "Làm rõ trước, làm sau. Bạn luôn biết việc đang tới đâu.",
+        "steps": [
+          {
+            "title": "Hỏi và xem tận nơi",
+            "text": "Mình hỏi khá nhiều, xem mọi người đang làm ra sao, chỗ nào hay bị kẹt."
+          },
+          {
+            "title": "Gửi đề xuất",
+            "text": "Ghi rõ làm những gì, bao lâu, bao nhiêu tiền. Bạn đồng ý rồi mới bắt đầu."
+          },
+          {
+            "title": "Viết yêu cầu rồi mới làm",
+            "text": "Tài liệu yêu cầu để hai bên hiểu giống nhau. Xong phần nào, người dùng thử phần đó."
+          },
+          {
+            "title": "Chạy thật và theo thêm",
+            "text": "Đưa vào dùng, hướng dẫn sử dụng, rồi vẫn theo thêm để sửa những chỗ chưa ổn."
+          }
         ]
       },
       "contactSection": {
-        "title": "Nhắn mình một câu là được",
-        "text": "Không cần soạn gì dài. Kể vài dòng bạn đang gặp chuyện gì hoặc đang tính làm gì, mình sẽ trả lời và hẹn một buổi nói chuyện ngắn. Nếu chưa cần làm phần mềm, mình cũng sẽ nói thật.",
+        "title1": "Hãy kể cho mình nghe",
+        "title2": "câu chuyện của bạn",
+        "text": "Bạn chưa cần biết mình cần phần mềm gì. Cứ kể đang kẹt ở đâu hay đang muốn làm gì, phần tìm ra cách là việc của mình. Nếu chưa cần tới phần mềm, mình cũng sẽ nói thật.",
+        "listening": "Sang đang nghe đây",
+        "placeholder": "Bắt đầu kể ở đây...",
+        "starters": [
+          "Xưởng mình đang...",
+          "Shop mình muốn...",
+          "Mình có một ý tưởng...",
+          "Cuối tháng nào cũng..."
+        ],
+        "zaloLabel": "Gửi qua Zalo",
+        "emailLabel": "Gửi qua email",
+        "emailSubject": "Câu chuyện của mình",
+        "copied": "Đã chép câu chuyện của bạn. Zalo mở ra thì dán vào là xong.",
+        "samplesTitle": "Tin nhắn mẫu, để bạn biết nên kể gì",
+        "youLabel": "Bạn",
+        "sangLabel": "Sang",
+        "samples": [
+          {
+            "id": "stress",
+            "tab": "Khi đang rối",
+            "you": "Chào Sang, xưởng mình khoảng 15 người. Đơn hàng thì nằm trong Zalo, kho mỗi người ghi một file Excel, cuối tháng ngồi khớp số mất mấy ngày.",
+            "sang": "Chào bạn, mình hình dung được rồi. Bạn gửi mình file Excel đang dùng nhé, mai mình gọi khoảng 15 phút để xem chỗ nào kẹt nhất."
+          },
+          {
+            "id": "plan",
+            "tab": "Khi có kế hoạch",
+            "you": "Chào Sang, shop mình muốn làm website giới thiệu sản phẩm và nhận đơn, sau này nối với file quản lý kho. Logo với ảnh sản phẩm mình có sẵn rồi.",
+            "sang": "Hay quá. Bạn gửi mình vài website bạn thích và danh sách sản phẩm, mình làm đề xuất phạm vi và chi phí để bạn xem trước."
+          }
+        ],
+        "afterFirst": "Sau tin nhắn đầu tiên: một cuộc gọi ngắn, rồi mình gửi đề xuất. Bạn đồng ý rồi mình mới bắt đầu làm.",
         "footer": "© 2026 Phùng Tấn Sang. Cảm ơn bạn đã ghé qua."
+      },
+      "about": {
+        "title": "Vì sao mình làm nghề này",
+        "paragraphs": [
+          "Mình nghĩ máy tính có mặt là để đỡ việc cho con người: giúp thông tin đi từ người này sang người kia cho rõ ràng, bớt những việc phải gõ tay, chép tay, và để những việc ngày nào cũng lặp lại thì máy tự làm.",
+          "Nhưng muốn máy làm đúng thì mình phải hiểu đúng bạn cần gì trước đã. Nên lúc nào mình cũng bắt đầu bằng việc hỏi, nghe bạn kể và xem bạn đang làm thế nào. Hiểu rõ rồi mới tính đến chuyện làm phần mềm."
+        ],
+        "photoAlt": "Ảnh Phùng Tấn Sang",
+        "facts": [
+          {
+            "label": "Kinh nghiệm",
+            "value": "~4 năm, 3 năm trong sản xuất"
+          },
+          {
+            "label": "Thế mạnh",
+            "value": "ERP, MES, Power Platform, Power BI, Excel"
+          },
+          {
+            "label": "Làm việc",
+            "value": "TP. Hồ Chí Minh, nhận việc từ xa"
+          }
+        ],
+        "journeyTitle": "Hành trình học của mình",
+        "journey": [
+          {
+            "year": "Bây giờ",
+            "title": "Vẫn đang học",
+            "text": "Đang luyện tiếng Anh và tìm cách dùng AI để phân tích và làm sản phẩm nhanh hơn mà vẫn chắc chắn."
+          },
+          {
+            "year": "2026",
+            "title": "Làm trọn một dự án freelance",
+            "text": "Tự đi hết một vòng: khảo sát, BRD, SRS, viết code cùng AI, demo và go-live. Học được cách chịu trách nhiệm cho cả một sản phẩm."
+          },
+          {
+            "year": "2025",
+            "title": "ERP, MES và Power Platform",
+            "text": "Làm cùng đội IT của tập đoàn, nối Power BI với ERP và cho báo cáo tự làm mới theo lịch, xây app nội bộ bằng Power Platform từ đầu. Biết thêm Kaizen, 8D và CAPA."
+          },
+          {
+            "year": "2023",
+            "title": "Vào nhà máy, làm ERP và e-Approval",
+            "text": "Học cách một nhà máy vận hành thật. Mình làm ERP và hệ thống duyệt chứng từ điện tử (e-Approval), trong đó tự triển khai phần kho chạy theo FIFO, và làm việc trực tiếp với các phòng ban."
+          },
+          {
+            "year": "2022",
+            "title": "Làm BA đầu tiên, ở một công ty phần mềm",
+            "text": "Học cách lấy yêu cầu, viết tài liệu cho đội lập trình và trình bày giải pháp với khách trước khi ký hợp đồng."
+          },
+          {
+            "year": "2019",
+            "title": "Vào đại học",
+            "text": "Cử nhân Công nghệ thông tin, FPT Greenwich. Học nền tảng về phần mềm, dữ liệu và cách một hệ thống được xây lên."
+          }
+        ]
       }
     },
     "en": {
       "meta": {
-        "title": "Phung Tan Sang | IT Business Analyst",
+        "title": "Phung Tan Sang | IT - Business Analyst",
         "description": "I build systems, websites and reports so shops and workshops do less by hand."
       },
-      "ui": { "menuLabel": "Menu", "langLabel": "Language", "fabEmail": "Email Sang", "fabZalo": "Message Sang on Zalo" },
+      "ui": {
+        "menuLabel": "Menu",
+        "langLabel": "Language",
+        "fabEmail": "Email Sang",
+        "fabZalo": "Message Sang on Zalo"
+      },
       "nav": {
         "name": "Phung Tan Sang",
         "services": "Services",
+        "process": "How I work",
         "projects": "Projects",
-        "story": "My story",
+        "about": "About",
         "contact": "Contact"
       },
       "hero": {
-        "role": "IT Business Analyst",
+        "role": "IT - Business Analyst",
         "title": "I build systems, websites and reports so shops and workshops do less by hand.",
-        "text": "I've been an IT Business Analyst for about 4 years, mostly in factories, which means I sit between the business and the software. I look at how you work today, then put that into software: less manual entry, numbers that match, reports that build themselves.",
-        "ctaPrimary": "See projects",
-        "ctaSecondary": "Message me",
-        "facts": [
-          { "label": "Experience", "value": "~4 years, 3 in manufacturing" },
-          { "label": "Strengths", "value": "ERP, MES, Power Platform, Power BI, Excel" },
-          { "label": "Based in", "value": "Ho Chi Minh City, remote" },
-          { "label": "Quick contact", "value": "Zalo 0355381362", "href": "https://zalo.me/0355381362" }
-        ],
-        "photoAlt": "Photo of Phung Tan Sang"
+        "text": "I've been an IT - Business Analyst for about 4 years, mostly in factories, which means I sit between the business and the software. I look at how you work today, then put that into software: less manual entry, numbers that match, reports that build themselves.",
+        "ctaPrimary": "See what I can do",
+        "ctaSecondary": "Message me"
       },
       "fork": {
         "title": "Which side are you on?",
@@ -217,9 +427,18 @@
             "cta": "Send it over",
             "pathIntro": "For your case, this is the order I'd go in:",
             "suggestedPath": [
-              { "service": "excel", "why": "clean up and merge the files you use now, so the numbers finally match." },
-              { "service": "system", "why": "move the daily work onto one shared system everyone can see." },
-              { "service": "powerbi", "why": "reports that update themselves, no more pulling numbers together by hand." }
+              {
+                "service": "excel",
+                "why": "clean up and merge the files you use now, so the numbers finally match."
+              },
+              {
+                "service": "system",
+                "why": "move the daily work onto one shared system everyone can see."
+              },
+              {
+                "service": "powerbi",
+                "why": "reports that update themselves, no more pulling numbers together by hand."
+              }
             ]
           },
           {
@@ -239,20 +458,41 @@
             "cta": "Tell me the plan",
             "pathIntro": "For your plan, here's where I'd start:",
             "suggestedPath": [
-              { "service": "ba", "why": "sit down together and agree the scope: what first, what later, how long." },
-              { "service": "website", "why": "get online early so customers find you from day one." },
-              { "service": "powerplatform", "why": "as work grows, let the machine handle approvals and alerts." }
+              {
+                "service": "ba",
+                "why": "sit down together and agree the scope: what first, what later, how long."
+              },
+              {
+                "service": "website",
+                "why": "get online early so customers find you from day one."
+              },
+              {
+                "service": "powerplatform",
+                "why": "as work grows, let the machine handle approvals and alerts."
+              }
             ]
           }
-        ]
+        ],
+        "pathTitle": "Here's the order I'd go in"
       },
       "beforeAfter": {
         "title": "Before and after sorting things out",
         "text": "Most of my work is pulling scattered pieces into one flow, so everyone can see where each job stands.",
         "showAfter": "Sort it out",
         "showBefore": "Put it back",
-        "before": ["Handwritten notebook", "One Excel file per person", "Chat messages", "Email threads"],
-        "after": ["Orders", "Production", "Inventory", "Reports"]
+        "before": [
+          "Handwritten notebook",
+          "One Excel file per person",
+          "Chat messages",
+          "Email threads"
+        ],
+        "after": [
+          "Orders",
+          "Production",
+          "Inventory",
+          "Reports"
+        ],
+        "label": "Before and after sorting things out"
       },
       "services": {
         "title": "What I take on",
@@ -260,70 +500,272 @@
         "whenLabel": "When you need it",
         "getLabel": "What you get",
         "items": [
-          { "id": "website", "title": "A website for your shop", "when": "You've just opened a shop, you sell on Facebook or online marketplaces, and you want your own site so customers trust you more.", "get": "A site for your shop and products that looks good on phones, with a guide so you can change the text and photos yourself." },
-          { "id": "system", "title": "Order, production and inventory system", "when": "You track orders and stock in Excel, on paper or in chat, and things go wrong or get hard to find.", "get": "Web-based software built around how your workshop runs, with access set by department and a user guide." },
-          { "id": "powerplatform", "title": "Internal apps on Microsoft 365", "when": "Your company already uses Microsoft 365, but purchase approvals and requests still go by email or on paper.", "get": "An app for phone and computer that passes approvals along and sends notifications on its own, with data kept in SharePoint." },
-          { "id": "powerbi", "title": "Automatic reports (Power BI)", "when": "Month-end takes days of pulling numbers together, and your boss has to wait for answers.", "get": "Chart reports built from the data you already have, refreshed on a schedule." },
-          { "id": "excel", "title": "Fixing and building Excel files", "when": "Your file is slow, the formulas are a tangle, and only one person understands it.", "get": "A tidy file with clear formulas, or a new file that does exactly what you need, with a guide." },
-          { "id": "ba", "title": "Requirements before you build software", "when": "You plan to build software, yourself or with another team, but aren't sure yet what you need.", "get": "Clear requirement documents (BRD, SRS) to hand to the developers, plus a plan and progress tracking." }
-        ]
+          {
+            "id": "website",
+            "title": "A website for your shop",
+            "when": "You've just opened a shop, you sell on Facebook or online marketplaces, and you want your own site so customers trust you more.",
+            "get": "A site for your shop and products that looks good on phones, with a guide so you can change the text and photos yourself.",
+            "summary": "Your own site for your shop, easy to read on a phone, and you can edit it yourself.",
+            "fit": "For shops and stores",
+            "tools": []
+          },
+          {
+            "id": "system",
+            "title": "Order, production and inventory system",
+            "when": "You track orders and stock in Excel, on paper or in chat, and things go wrong or get hard to find.",
+            "get": "Web-based software built around how your workshop runs, with access set by department and a user guide.",
+            "summary": "Swap Excel, paper and chat for software that follows how your workshop runs.",
+            "fit": "For manufacturing workshops",
+            "tools": []
+          },
+          {
+            "id": "powerplatform",
+            "title": "Internal apps on Microsoft 365",
+            "when": "Your company already uses Microsoft 365, but purchase approvals and requests still go by email or on paper.",
+            "get": "An app for phone and computer that passes approvals along and sends notifications on its own, with data kept in SharePoint.",
+            "summary": "Purchase approvals and requests run on your phone, no paperwork.",
+            "fit": "For companies already on Microsoft 365",
+            "tools": [
+              "power-apps",
+              "power-automate",
+              "sharepoint"
+            ]
+          },
+          {
+            "id": "powerbi",
+            "title": "Automatic reports (Power BI)",
+            "when": "Month-end takes days of pulling numbers together, and your boss has to wait for answers.",
+            "get": "Chart reports built from the data you already have, refreshed on a schedule.",
+            "summary": "Numbers update themselves, no more adding them up by hand at month-end.",
+            "fit": "For owners and managers",
+            "tools": [
+              "power-bi"
+            ]
+          },
+          {
+            "id": "excel",
+            "title": "Fixing and building Excel files",
+            "when": "Your file is slow, the formulas are a tangle, and only one person understands it.",
+            "get": "A tidy file with clear formulas, or a new file that does exactly what you need, with a guide.",
+            "summary": "Slow files and messy formulas become a tidy file anyone can use.",
+            "fit": "For anyone who works in Excel all day",
+            "tools": [
+              "excel"
+            ]
+          },
+          {
+            "id": "ba",
+            "title": "Requirements before you build software",
+            "when": "You plan to build software, yourself or with another team, but aren't sure yet what you need.",
+            "get": "Clear requirement documents (BRD, SRS) to hand to the developers, plus a plan and progress tracking.",
+            "summary": "Clear requirement documents to hand to the developers.",
+            "fit": "For companies about to hire developers",
+            "tools": []
+          }
+        ],
+        "badge": "Suggested for you",
+        "notSure": "Not sure which one? Tell me"
       },
       "projects": {
-        "title": "Projects",
+        "title": "Past projects",
         "intro": "Some of the work I've done for clients.",
         "note": "Screenshots from a demo version using a fictional company, ABC Mechanical. No real client data or information.",
         "items": [
           {
-            "id": "nh-system",
-            "title": "NH_System, a management system for a duct workshop",
+            "id": "management-system",
+            "title": "A management system for a manufacturing workshop",
             "story": "I started by taking the overall requirements from the director and the finance director, then went on site to survey each department. From there I wrote the BRD for both of them to sign off, then the SRS. For the code, I used AI to set up the structure and write it along that structure. I ran the demos myself and took the system live one department at a time.",
-            "facts": "March to September 2026, a team of 3. Went live for 10 users.",
             "images": [
-              { "src": "images/projects/nh-system-main.webp", "caption": "NH_System: main screen" },
-              { "src": "images/projects/nh-system-orders.webp", "caption": "Orders or production" },
-              { "src": "images/projects/nh-system-inventory.webp", "caption": "Inventory or reports" }
+              {
+                "src": "images/projects/system-main.webp",
+                "caption": "System: main screen"
+              },
+              {
+                "src": "images/projects/system-orders.webp",
+                "caption": "Orders or production"
+              },
+              {
+                "src": "images/projects/system-inventory.webp",
+                "caption": "Inventory or reports"
+              }
+            ],
+            "meta": [
+              {
+                "label": "Timeline",
+                "value": "Mar 2026 to Sep 2026"
+              },
+              {
+                "label": "Team",
+                "value": "3 people"
+              },
+              {
+                "label": "Role",
+                "value": "Business Analyst cum AI Assistant"
+              }
             ]
           },
           {
             "id": "company-website",
             "title": "A company website",
             "story": "A client needed a website to introduce their company. I did it on my own from start to finish: layout, content, and putting it online.",
-            "facts": "[TIMELINE]",
             "images": [
-              { "src": "images/projects/website-home.webp", "caption": "Website: home page" },
-              { "src": "images/projects/website-about.webp", "caption": "About page" },
-              { "src": "images/projects/website-mobile.webp", "caption": "Mobile version" }
+              {
+                "src": "images/projects/website-home.webp",
+                "caption": "Website: home page"
+              },
+              {
+                "src": "images/projects/website-about.webp",
+                "caption": "About page"
+              },
+              {
+                "src": "images/projects/website-mobile.webp",
+                "caption": "Mobile version"
+              }
+            ],
+            "meta": [
+              {
+                "label": "Role",
+                "value": "Website analyst & developer"
+              }
             ]
           }
         ]
       },
-      "story": {
-        "title": "Why I do this",
-        "paragraphs": [
-          "I think computers are here to take work off people's hands: to get information from one person to the next without confusion, to cut down on typing and copying by hand, and to let the machine handle what repeats every day.",
-          "But a machine only does the right thing if I first understand what you really need. So I always start by asking, listening and seeing how you work today. Once that's clear, then we talk about software. Each stop below taught me to do that a little better."
-        ],
-        "journeyTitle": "My learning journey",
-        "journey": [
-          { "year": "2026", "title": "A whole project, end to end", "place": "NH_System", "text": "Went the full loop: survey, BRD, SRS, coding with AI, demos and go-live. Learned to own a whole product, not just one part of it." },
-          { "year": "2025", "title": "ERP, MES and Power Platform", "place": "manufacturing company", "text": "Worked with the group IT team, connected Power BI to the ERP with scheduled refresh, and built internal apps on Power Platform from scratch. Picked up Kaizen, 8D and CAPA." },
-          { "year": "2023", "title": "Into the factory", "place": "manufacturing company", "text": "Learned how a real factory runs. I rolled out the warehouse side of the system myself, running on FIFO, and worked directly with each department." },
-          { "year": "2022", "title": "First BA job", "place": "software company", "text": "Learned to gather requirements, write documents for developers and present solutions to clients before a deal was signed." },
-          { "year": "2019", "title": "University", "place": "Bachelor of IT, FPT Greenwich", "text": "Learned the basics of software, data and how a system gets built." }
-        ]
-      },
       "process": {
         "title": "How I work",
-        "paragraphs": [
-          "Before building anything, I ask a lot of questions. I like to see on site how people work and where things get stuck. Then I send a proposal that says what I'll do, how long it takes and what it costs.",
-          "Once you agree, I write down the requirements so we both mean the same thing, and only then start building. Each part gets tested by the people who will use it. After launch I stay around to fix what isn't right yet."
+        "subtitle": "Clear first, build second. You always know where things stand.",
+        "steps": [
+          {
+            "title": "Ask and see it on site",
+            "text": "I ask a lot and look at how people work today and where things get stuck."
+          },
+          {
+            "title": "Send a proposal",
+            "text": "What I'll do, how long it takes and what it costs. We start once you agree."
+          },
+          {
+            "title": "Write it down, then build",
+            "text": "A requirements document so we both mean the same thing. Each part gets tried by the people who will use it."
+          },
+          {
+            "title": "Go live and stay on",
+            "text": "Put it to use, show people how, and keep following up to fix what isn't right yet."
+          }
         ]
       },
       "contactSection": {
-        "title": "One message is enough",
-        "text": "No need to write a long brief. Tell me in a few lines what's going on or what you're planning, and I'll reply and set up a short call. If software isn't the answer yet, I'll say so.",
+        "title1": "Tell me",
+        "title2": "your story",
+        "text": "You don't need to know what software you need. Just tell me where you're stuck or what you want to build, and finding the way is my job. If software isn't the answer yet, I'll say so.",
+        "listening": "Sang is listening",
+        "placeholder": "Start your story here...",
+        "starters": [
+          "Our workshop is...",
+          "My shop wants to...",
+          "I have an idea...",
+          "Every month end..."
+        ],
+        "zaloLabel": "Send on Zalo",
+        "emailLabel": "Send by email",
+        "emailSubject": "My story",
+        "copied": "Your story is copied. Paste it in when Zalo opens.",
+        "samplesTitle": "Sample messages, so you know what to tell me",
+        "youLabel": "You",
+        "sangLabel": "Sang",
+        "samples": [
+          {
+            "id": "stress",
+            "tab": "When it's a mess",
+            "you": "Hi Sang, our workshop has about 15 people. Orders live in Zalo, everyone keeps stock in their own Excel file, and matching the numbers takes days at month end.",
+            "sang": "Hi, I get the picture. Send me the Excel files you use, and I'll call you tomorrow for about 15 minutes to find where it's most stuck."
+          },
+          {
+            "id": "plan",
+            "tab": "When you have a plan",
+            "you": "Hi Sang, my shop wants a website to show products and take orders, and later connect it to our stock file. We already have a logo and product photos.",
+            "sang": "Sounds good. Send me a few websites you like and your product list, and I'll put together a proposal with scope and cost for you to review."
+          }
+        ],
+        "afterFirst": "After the first message: a short call, then a proposal. I only start once you agree.",
         "footer": "© 2026 Phung Tan Sang. Thanks for stopping by."
+      },
+      "about": {
+        "title": "Why I do this",
+        "paragraphs": [
+          "I think computers are here to take work off people's hands: to get information from one person to the next without confusion, to cut down on typing and copying by hand, and to let the machine handle what repeats every day.",
+          "But a machine only does the right thing if I first understand what you really need. So I always start by asking, listening and seeing how you work today. Once that's clear, then we talk about software."
+        ],
+        "photoAlt": "Photo of Phung Tan Sang",
+        "facts": [
+          {
+            "label": "Experience",
+            "value": "~4 years, 3 in manufacturing"
+          },
+          {
+            "label": "Strengths",
+            "value": "ERP, MES, Power Platform, Power BI, Excel"
+          },
+          {
+            "label": "Based in",
+            "value": "Ho Chi Minh City, remote"
+          }
+        ],
+        "journeyTitle": "My learning journey",
+        "journey": [
+          {
+            "year": "Now",
+            "title": "Still learning",
+            "text": "Working on my English and on using AI to analyse and build faster without cutting corners."
+          },
+          {
+            "year": "2026",
+            "title": "A whole freelance project, end to end",
+            "text": "Went the full loop: survey, BRD, SRS, coding with AI, demos and go-live. Learned to own a whole product."
+          },
+          {
+            "year": "2025",
+            "title": "ERP, MES and Power Platform",
+            "text": "Worked with the group IT team, connected Power BI to the ERP with scheduled refresh, and built internal apps on Power Platform from scratch. Picked up Kaizen, 8D and CAPA."
+          },
+          {
+            "year": "2023",
+            "title": "Into the factory: ERP and e-Approval",
+            "text": "Learned how a real factory runs. I worked on the ERP and the e-Approval system for digital sign-offs, including rolling out the warehouse module myself on FIFO, and worked directly with each department."
+          },
+          {
+            "year": "2022",
+            "title": "First BA job, at a software company",
+            "text": "Learned to gather requirements, write documents for developers and present solutions to clients before a deal was signed."
+          },
+          {
+            "year": "2019",
+            "title": "University",
+            "text": "Bachelor of IT, FPT Greenwich. Learned the basics of software, data and how a system gets built."
+          }
+        ]
       }
+    }
+  },
+  "brandIcons": {
+    "power-apps": {
+      "src": "assets/brand/power-apps.svg",
+      "name": "Power Apps"
+    },
+    "power-automate": {
+      "src": "assets/brand/power-automate.svg",
+      "name": "Power Automate"
+    },
+    "sharepoint": {
+      "src": "assets/brand/sharepoint.svg",
+      "name": "SharePoint"
+    },
+    "power-bi": {
+      "src": "assets/brand/power-bi.svg",
+      "name": "Power BI"
+    },
+    "excel": {
+      "src": "assets/brand/excel.svg",
+      "name": "Excel"
     }
   }
 }

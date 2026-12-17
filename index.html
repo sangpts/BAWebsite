@@ -1,49 +1,78 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phùng Tấn Sang | IT - Business Analyst</title>
-<meta name="description" content="Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay.">
+<title>Phung Tan Sang | IT - Business Analyst</title>
+<meta name="description" content="I build systems, websites and reports so shops and workshops do less by hand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
-<link rel="preload" href="content.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="icon" href="images/profile.webp" type="image/webp">
+<link rel="stylesheet" href="css/style.css?v=20261218k">
+<script src="js/main.js?v=20261218k" defer></script>
 </head>
 <body>
 
-<header class="site-header wrap">
-  <a class="brand" href="#top" data-t="nav.name"></a>
-  <nav class="nav" data-aria="ui.menuLabel">
-    <a href="#dich-vu" data-t="nav.services"></a>
-    <a href="#du-an" data-t="nav.projects"></a>
-    <a href="#cau-chuyen" data-t="nav.story"></a>
-    <a href="#lien-he" data-t="nav.contact"></a>
-    <span class="lang" role="group" data-aria="ui.langLabel">
-      <button type="button" data-lang="vi" lang="vi">VI</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en">EN</button>
-    </span>
-  </nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <img class="brand-avatar" src="images/profile.webp" width="44" height="44" alt="">
+      <span class="brand-text">
+        <span class="brand-name" data-t="nav.name"></span>
+        <span class="brand-role" data-t="hero.role"></span>
+      </span>
+    </a>
+    <nav class="nav" id="site-nav" data-aria="ui.menuLabel">
+      <a href="#dich-vu" data-goto="services" data-t="nav.services"></a>
+      <a href="#cach-lam-viec" data-goto="process" data-t="nav.process"></a>
+      <a href="#du-an" data-goto="projects" data-t="nav.projects"></a>
+      <a href="#ve-minh" data-goto="about" data-t="nav.about"></a>
+      <a href="#lien-he" data-goto="contact" data-t="nav.contact"></a>
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" data-aria="ui.langLabel">
+        <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="vi" lang="vi">VI</button>
+      </span>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" data-aria="ui.menuLabel">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main id="top">
 
-  <section class="hero wrap">
-    <div class="hero-text">
-      <p class="hero-role" data-t="hero.role"></p>
-      <h1 data-t="hero.title"></h1>
-      <p class="hero-lead" data-t="hero.text"></p>
-      <div class="actions">
-        <a class="btn btn-solid" href="#du-an" data-t="hero.ctaPrimary"></a>
-        <a class="btn btn-ghost" href="#lien-he" data-t="hero.ctaSecondary"></a>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <h1 data-t="hero.title"></h1>
+        <p class="hero-lead" data-t="hero.text"></p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#dich-vu" data-goto="services" data-t="hero.ctaPrimary"></a>
+          <a class="btn btn-ghost" href="#lien-he" data-goto="contact" data-t="hero.ctaSecondary"></a>
+        </div>
+      </div>
+      <div class="hero-ba">
+        <div class="ba-frame" id="ba-frame" role="img" data-aria="beforeAfter.label">
+          <div class="ba-line" aria-hidden="true"></div>
+        </div>
+        <div class="ba-caption">
+          <p data-t="beforeAfter.text"></p>
+          <button type="button" class="btn btn-honey btn-sm" id="ba-toggle" aria-pressed="false"><span class="btn-ico" id="ba-toggle-ico" aria-hidden="true"></span><span id="ba-toggle-label"></span></button>
+        </div>
       </div>
     </div>
-    <div class="hero-side">
-      <div class="portrait">
-        <img id="portrait" src="images/profile.webp" width="360" height="360" alt="" data-alt="hero.photoAlt">
+  </section>
+
+  <section id="dich-vu" data-section="services" class="band sec-services">
+    <div class="wrap section services-layout">
+      <div class="services-intro">
+        <h2 data-t="services.title"></h2>
+        <p class="sub" data-t="services.intro"></p>
+        <a class="services-ask" href="#lien-he" data-goto="contact" data-t="services.notSure"></a>
       </div>
-      <dl class="quick-facts" id="hero-facts"></dl>
+      <div class="service-box" id="service-list"></div>
     </div>
   </section>
 
@@ -54,88 +83,104 @@
       <div class="fork-cards" id="fork-cards" role="group"></div>
       <div class="fork-answer" id="fork-answer" hidden>
         <div class="fork-answer-main">
-          <p class="answer-title" id="answer-title"></p>
+          <h3 class="answer-title" id="answer-title"></h3>
           <p id="answer-text"></p>
-          <p class="answer-list-title" id="answer-list-title"></p>
-          <ul id="answer-list"></ul>
+          <p class="answer-sub" id="answer-list-title"></p>
+          <ul class="answer-list" id="answer-list"></ul>
+          <p class="answer-sub" data-t="fork.pathTitle"></p>
+          <ol class="answer-path" id="path-list"></ol>
         </div>
         <div class="fork-answer-side">
-          <p class="answer-list-title" data-t="fork.firstStepTitle"></p>
-          <p class="small" id="answer-step"></p>
-          <a class="btn btn-solid btn-sm" href="#lien-he" id="answer-cta"></a>
+          <p class="answer-sub" data-t="fork.firstStepTitle"></p>
+          <p id="answer-step"></p>
+          <a class="btn btn-solid" href="#lien-he" data-goto="contact" id="answer-cta"></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="ba">
-    <div class="wrap section ba-inner">
-      <div class="ba-text">
-        <h2 data-t="beforeAfter.title"></h2>
-        <p data-t="beforeAfter.text"></p>
-        <button type="button" class="btn btn-honey" id="ba-toggle" aria-pressed="false"></button>
-      </div>
-      <div class="ba-stage">
-        <div class="ba-frame" id="ba-frame">
-          <div class="ba-line" aria-hidden="true"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="dich-vu" class="band sec-services">
-    <div class="wrap section">
-    <h2 data-t="services.title"></h2>
-    <p class="sub sub-wide" data-t="services.intro"></p>
-    <div class="path-box" id="path-box" hidden>
-      <p class="answer-list-title" id="path-intro"></p>
-      <ol id="path-list"></ol>
-    </div>
-    <div class="services" id="services"></div>
-    </div>
-  </section>
-
-  <section id="du-an" class="band sec-projects">
-    <div class="wrap section">
-      <h2 data-t="projects.title"></h2>
-      <p class="sub sub-wide" data-t="projects.intro"></p>
-      <div id="projects"></div>
-      <p class="note" data-t="projects.note"></p>
-    </div>
-  </section>
-
-  <section id="cau-chuyen" class="band sec-story">
-    <div class="wrap section">
-      <h2 data-t="story.title"></h2>
-      <div class="prose" id="story-paragraphs"></div>
-      <h3 class="journey-title" data-t="story.journeyTitle"></h3>
-      <ol class="journey" id="journey"></ol>
-    </div>
-  </section>
-
-  <section class="band sec-process">
+  <section id="cach-lam-viec" data-section="process" class="band sec-process">
     <div class="wrap section">
       <h2 data-t="process.title"></h2>
-      <div class="prose" id="process-paragraphs"></div>
+      <p class="sub" data-t="process.subtitle"></p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section id="du-an" data-section="projects" class="band sec-projects">
+    <div class="wrap section">
+      <h2 data-t="projects.title"></h2>
+      <p class="sub" data-t="projects.intro"></p>
+      <div id="project-list"></div>
+      <p class="note" data-t="projects.note" hidden></p>
+    </div>
+  </section>
+
+  <section id="ve-minh" data-section="about" class="band sec-about">
+    <div class="wrap section about-inner">
+      <div class="about-story">
+        <div class="portrait">
+          <img id="portrait" src="images/profile.webp" width="220" height="220" alt="" data-alt="about.photoAlt" loading="lazy">
+        </div>
+        <h2 data-t="about.title"></h2>
+        <div class="prose" id="about-paragraphs"></div>
+        <dl class="quick-facts" id="about-facts"></dl>
+      </div>
+      <div class="about-journey">
+        <h3 class="journey-title" data-t="about.journeyTitle"></h3>
+        <ol class="journey" id="journey"></ol>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer id="lien-he" class="contact">
+<footer id="lien-he" data-section="contact" class="contact">
   <div class="wrap contact-inner">
-    <div class="contact-text">
-      <h2 data-t="contactSection.title"></h2>
+    <div class="contact-head">
+      <h2><span data-t="contactSection.title1"></span> <span class="accent" data-t="contactSection.title2"></span></h2>
       <p data-t="contactSection.text"></p>
     </div>
-    <ul class="contact-list" id="contact-list"></ul>
+    <div class="contact-grid">
+      <div class="compose">
+        <div class="compose-head">
+          <img class="compose-avatar" src="images/profile.webp" width="36" height="36" alt="">
+          <span id="compose-label" data-t="contactSection.listening"></span>
+        </div>
+        <textarea id="compose-text" rows="5" aria-labelledby="compose-label" data-placeholder="contactSection.placeholder"></textarea>
+        <div class="starters" id="starters"></div>
+        <div class="send-row">
+          <a class="send-btn send-zalo" id="send-zalo" href="https://zalo.me/0355381362" target="_blank" rel="noopener">
+            <span class="send-label" data-t="contactSection.zaloLabel"></span>
+            <span class="send-value" id="send-zalo-value"></span>
+          </a>
+          <a class="send-btn send-email" id="send-email" href="mailto:sangphungsh2000@gmail.com">
+            <span class="send-label" data-t="contactSection.emailLabel"></span>
+            <span class="send-value" id="send-email-value"></span>
+          </a>
+        </div>
+        <p class="send-note" id="send-note" role="status" aria-live="polite"></p>
+      </div>
+      <div class="samples">
+        <p class="samples-head" data-t="contactSection.samplesTitle"></p>
+        <div class="sample-tabs" id="sample-tabs" role="tablist"></div>
+        <div class="chat" id="chat" role="tabpanel"></div>
+        <p class="samples-foot" data-t="contactSection.afterFirst"></p>
+      </div>
+    </div>
     <p class="footer-line" data-t="contactSection.footer"></p>
   </div>
 </footer>
 
 <div class="fab" id="fab">
-  <a class="fab-btn fab-mail" id="fab-mail" href="mailto:sangphungsh2000@gmail.com" data-aria="ui.fabEmail">Email</a>
-  <a class="fab-btn fab-zalo" id="fab-zalo" href="https://zalo.me/0355381362" target="_blank" rel="noopener" data-aria="ui.fabZalo">Zalo</a>
+  <a class="fab-btn fab-mail" id="fab-mail" href="mailto:sangphungsh2000@gmail.com" data-aria="ui.fabEmail">
+    <svg class="fab-ico" viewBox="52 42 88 66" width="26" height="20" aria-hidden="true"><path fill="#4285F4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34A853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#FBBC04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#EA4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#C5221F" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg>
+    <span class="fab-tip" aria-hidden="true" data-t="ui.fabEmail"></span>
+  </a>
+  <a class="fab-btn fab-zalo" id="fab-zalo" href="https://zalo.me/0355381362" target="_blank" rel="noopener" data-aria="ui.fabZalo">
+    <svg class="fab-ico" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path fill="#FFFFFF" d="M24 9c-9.4 0-17 6.3-17 14.1 0 4.4 2.4 8.4 6.2 11l-1.4 5.4 6.1-3.1c1.9.5 4 .8 6.1.8 9.4 0 17-6.3 17-14.1S33.4 9 24 9z"/><path fill="#0068FF" transform="translate(12.6 11.6) scale(.95)" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></svg>
+    <span class="fab-tip" aria-hidden="true" data-t="ui.fabZalo"></span>
+  </a>
 </div>
 
 </body>
