@@ -1,5 +1,5 @@
 {
-  "defaultLang": "en",
+  "defaultLang": "vi",
   "portrait": "images/profile.webp",
   "showProjectScreenshots": false,
   "contact": {
@@ -37,7 +37,9 @@
         "title": "Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay.",
         "text": "Mình làm IT - Business Analyst khoảng 4 năm, phần lớn trong nhà máy, tức là người đứng giữa doanh nghiệp và phần mềm. Mình ngồi xem bạn đang làm thế nào, rồi đưa cách làm đó lên phần mềm: ít nhập tay, số liệu khớp, báo cáo tự ra.",
         "ctaPrimary": "Xem mình làm được gì",
-        "ctaSecondary": "Nhắn mình"
+        "ctaSecondary": "Nhắn mình",
+        "titleMain": "Hệ thống, website và báo cáo",
+        "titleSub": "để shop, xưởng bớt việc làm tay."
       },
       "fork": {
         "title": "Bạn đang ở phía nào?",
@@ -126,7 +128,15 @@
           "Kho",
           "Báo cáo"
         ],
-        "label": "Trước và sau khi sắp xếp"
+        "label": "Trước và sau khi sắp xếp",
+        "tabBefore": "Trước",
+        "tabAfter": "Sau khi sắp xếp",
+        "afterSub": [
+          "Đơn mới tự vào hệ thống",
+          "Biết lệnh nào đang chạy",
+          "Tồn kho khớp từng ngày",
+          "Tự ra, không cộng tay"
+        ]
       },
       "services": {
         "title": "Những việc mình nhận",
@@ -292,17 +302,7 @@
         "title2": "câu chuyện của bạn",
         "text": "Bạn chưa cần biết mình cần phần mềm gì. Cứ kể đang kẹt ở đâu hay đang muốn làm gì, phần tìm ra cách là việc của mình. Nếu chưa cần tới phần mềm, mình cũng sẽ nói thật.",
         "listening": "Sang đang nghe đây",
-        "placeholder": "Bắt đầu kể ở đây...",
-        "starters": [
-          "Xưởng mình đang...",
-          "Shop mình muốn...",
-          "Mình có một ý tưởng...",
-          "Cuối tháng nào cũng..."
-        ],
-        "zaloLabel": "Gửi qua Zalo",
-        "emailLabel": "Gửi qua email",
         "emailSubject": "Câu chuyện của mình",
-        "copied": "Đã chép câu chuyện của bạn. Zalo mở ra thì dán vào là xong.",
         "samplesTitle": "Tin nhắn mẫu, để bạn biết nên kể gì",
         "youLabel": "Bạn",
         "sangLabel": "Sang",
@@ -321,7 +321,16 @@
           }
         ],
         "afterFirst": "Sau tin nhắn đầu tiên: một cuộc gọi ngắn, rồi mình gửi đề xuất. Bạn đồng ý rồi mình mới bắt đầu làm.",
-        "footer": "© 2026 Phùng Tấn Sang. Cảm ơn bạn đã ghé qua."
+        "footer": "© 2026 Phùng Tấn Sang. Cảm ơn bạn đã ghé qua.",
+        "stepsTitle": "Chỉ cần kể 3 ý",
+        "steps": [
+          "Bạn làm ngành gì, khoảng bao nhiêu người",
+          "Việc gì bạn muốn tối ưu nhất",
+          "Bạn muốn mọi thứ chạy thế nào"
+        ],
+        "channelsTitle": "Nhắn mình qua kênh bạn quen",
+        "zaloName": "Zalo",
+        "emailName": "Email"
       },
       "about": {
         "title": "Vì sao mình làm nghề này",
@@ -349,34 +358,45 @@
           {
             "year": "Bây giờ",
             "title": "Vẫn đang học",
-            "text": "Đang luyện tiếng Anh và tìm cách dùng AI để phân tích và làm sản phẩm nhanh hơn mà vẫn chắc chắn."
+            "text": "Đang luyện tiếng Anh và tìm cách dùng AI để phân tích và làm sản phẩm nhanh hơn mà vẫn chắc chắn.",
+            "dot": "Bây giờ"
           },
           {
             "year": "2026",
             "title": "Làm trọn một dự án freelance",
-            "text": "Tự đi hết một vòng: khảo sát, BRD, SRS, viết code cùng AI, demo và go-live. Học được cách chịu trách nhiệm cho cả một sản phẩm."
+            "text": "Tự đi hết một vòng: khảo sát, BRD, SRS, viết code cùng AI, demo và go-live. Học được cách chịu trách nhiệm cho cả một sản phẩm.",
+            "dot": "2026",
+            "badge": "Freelance, vẫn giữ việc chính",
+            "badgeStyle": "soft"
           },
           {
-            "year": "2025",
+            "year": "2025 – nay",
             "title": "ERP, MES và Power Platform",
-            "text": "Làm cùng đội IT của tập đoàn, nối Power BI với ERP và cho báo cáo tự làm mới theo lịch, xây app nội bộ bằng Power Platform từ đầu. Biết thêm Kaizen, 8D và CAPA."
+            "text": "Ở một công ty sản xuất, làm cùng đội IT của tập đoàn, nối Power BI với ERP và cho báo cáo tự làm mới theo lịch, xây app nội bộ bằng Power Platform từ đầu. Biết thêm Kaizen, 8D và CAPA.",
+            "dot": "2025",
+            "badge": "Công việc hiện tại",
+            "badgeStyle": "honey"
           },
           {
-            "year": "2023",
+            "year": "2023 – 2025",
             "title": "Vào nhà máy, làm ERP và e-Approval",
-            "text": "Học cách một nhà máy vận hành thật. Mình làm ERP và hệ thống duyệt chứng từ điện tử (e-Approval), trong đó tự triển khai phần kho chạy theo FIFO, và làm việc trực tiếp với các phòng ban."
+            "text": "Học cách một nhà máy vận hành thật. Mình làm ERP và hệ thống duyệt chứng từ điện tử (e-Approval), trong đó tự triển khai phần kho chạy theo FIFO, và làm việc trực tiếp với các phòng ban.",
+            "dot": "2023"
           },
           {
-            "year": "2022",
+            "year": "2022 – 2023",
             "title": "Làm BA đầu tiên, ở một công ty phần mềm",
-            "text": "Học cách lấy yêu cầu, viết tài liệu cho đội lập trình và trình bày giải pháp với khách trước khi ký hợp đồng."
+            "text": "Học cách lấy yêu cầu, viết tài liệu cho đội lập trình và trình bày giải pháp với khách trước khi ký hợp đồng.",
+            "dot": "2022"
           },
           {
-            "year": "2019",
+            "year": "2019 – 2023",
             "title": "Vào đại học",
-            "text": "Cử nhân Công nghệ thông tin, FPT Greenwich. Học nền tảng về phần mềm, dữ liệu và cách một hệ thống được xây lên."
+            "text": "Cử nhân Công nghệ thông tin, FPT Greenwich. Học nền tảng về phần mềm, dữ liệu và cách một hệ thống được xây lên.",
+            "dot": "2019"
           }
-        ]
+        ],
+        "journeySub": "Từ ngày vào đại học tới giờ, mình chưa ngừng học."
       }
     },
     "en": {
@@ -403,7 +423,9 @@
         "title": "I build systems, websites and reports so shops and workshops do less by hand.",
         "text": "I've been an IT - Business Analyst for about 4 years, mostly in factories, which means I sit between the business and the software. I look at how you work today, then put that into software: less manual entry, numbers that match, reports that build themselves.",
         "ctaPrimary": "See what I can do",
-        "ctaSecondary": "Message me"
+        "ctaSecondary": "Message me",
+        "titleMain": "Systems, websites and reports",
+        "titleSub": "so shops and workshops do less by hand."
       },
       "fork": {
         "title": "Which side are you on?",
@@ -492,7 +514,15 @@
           "Inventory",
           "Reports"
         ],
-        "label": "Before and after sorting things out"
+        "label": "Before and after sorting things out",
+        "tabBefore": "Before",
+        "tabAfter": "After sorting",
+        "afterSub": [
+          "New orders land in the system",
+          "See which jobs are running",
+          "Stock matches every day",
+          "Built for you, no hand sums"
+        ]
       },
       "services": {
         "title": "What I take on",
@@ -658,17 +688,7 @@
         "title2": "your story",
         "text": "You don't need to know what software you need. Just tell me where you're stuck or what you want to build, and finding the way is my job. If software isn't the answer yet, I'll say so.",
         "listening": "Sang is listening",
-        "placeholder": "Start your story here...",
-        "starters": [
-          "Our workshop is...",
-          "My shop wants to...",
-          "I have an idea...",
-          "Every month end..."
-        ],
-        "zaloLabel": "Send on Zalo",
-        "emailLabel": "Send by email",
         "emailSubject": "My story",
-        "copied": "Your story is copied. Paste it in when Zalo opens.",
         "samplesTitle": "Sample messages, so you know what to tell me",
         "youLabel": "You",
         "sangLabel": "Sang",
@@ -687,7 +707,16 @@
           }
         ],
         "afterFirst": "After the first message: a short call, then a proposal. I only start once you agree.",
-        "footer": "© 2026 Phung Tan Sang. Thanks for stopping by."
+        "footer": "© 2026 Phung Tan Sang. Thanks for stopping by.",
+        "stepsTitle": "Just tell me 3 things",
+        "steps": [
+          "What you do and roughly how many people",
+          "What you most want to improve",
+          "How you'd like things to run"
+        ],
+        "channelsTitle": "Reach me where you're comfortable",
+        "zaloName": "Zalo",
+        "emailName": "Email"
       },
       "about": {
         "title": "Why I do this",
@@ -715,34 +744,45 @@
           {
             "year": "Now",
             "title": "Still learning",
-            "text": "Working on my English and on using AI to analyse and build faster without cutting corners."
+            "text": "Working on my English and on using AI to analyse and build faster without cutting corners.",
+            "dot": "Now"
           },
           {
             "year": "2026",
             "title": "A whole freelance project, end to end",
-            "text": "Went the full loop: survey, BRD, SRS, coding with AI, demos and go-live. Learned to own a whole product."
+            "text": "Went the full loop: survey, BRD, SRS, coding with AI, demos and go-live. Learned to own a whole product.",
+            "dot": "2026",
+            "badge": "Freelance, alongside my day job",
+            "badgeStyle": "soft"
           },
           {
-            "year": "2025",
+            "year": "2025 – now",
             "title": "ERP, MES and Power Platform",
-            "text": "Worked with the group IT team, connected Power BI to the ERP with scheduled refresh, and built internal apps on Power Platform from scratch. Picked up Kaizen, 8D and CAPA."
+            "text": "At a manufacturing company, working with the group IT team: connected Power BI to the ERP with scheduled refresh and built internal apps on Power Platform from scratch. Picked up Kaizen, 8D and CAPA.",
+            "dot": "2025",
+            "badge": "Current job",
+            "badgeStyle": "honey"
           },
           {
-            "year": "2023",
+            "year": "2023 – 2025",
             "title": "Into the factory: ERP and e-Approval",
-            "text": "Learned how a real factory runs. I worked on the ERP and the e-Approval system for digital sign-offs, including rolling out the warehouse module myself on FIFO, and worked directly with each department."
+            "text": "Learned how a real factory runs. I worked on the ERP and the e-Approval system for digital sign-offs, including rolling out the warehouse module myself on FIFO, and worked directly with each department.",
+            "dot": "2023"
           },
           {
-            "year": "2022",
+            "year": "2022 – 2023",
             "title": "First BA job, at a software company",
-            "text": "Learned to gather requirements, write documents for developers and present solutions to clients before a deal was signed."
+            "text": "Learned to gather requirements, write documents for developers and present solutions to clients before a deal was signed.",
+            "dot": "2022"
           },
           {
-            "year": "2019",
+            "year": "2019 – 2023",
             "title": "University",
-            "text": "Bachelor of IT, FPT Greenwich. Learned the basics of software, data and how a system gets built."
+            "text": "Bachelor of IT, FPT Greenwich. Learned the basics of software, data and how a system gets built.",
+            "dot": "2019"
           }
-        ]
+        ],
+        "journeySub": "From my first day at university until now, I haven't stopped learning."
       }
     }
   },

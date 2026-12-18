@@ -2,11 +2,16 @@
 (function () {
   'use strict';
 
-  // Khóa mới: lựa chọn cũ (lưu khi trang còn mặc định tiếng Việt) không còn chặn tiếng Anh mặc định.
-  var STORE_KEY = 'site-lang';
+  // Tên khóa đổi mỗi khi đổi ngôn ngữ mặc định, để lựa chọn cũ không chặn mặc định mới (hiện là tiếng Việt).
+  var STORE_KEY = 'lang-pref';
   // Vị trí "trước" (left, top, góc xoay) và "sau" (top) của 4 mảnh thẻ trong khung "Trước và sau".
-  var BEFORE = [['4%', '9%', -8], ['48%', '22%', 6], ['8%', '48%', 4], ['44%', '68%', -5]];
-  var AFTER_TOP = [30, 108, 186, 264];
+  // Khung "Trước và sau": vị trí (left, top, góc xoay) lúc lộn xộn và top lúc đã xếp.
+  var BEFORE = [['0%', '14px', -5], ['42%', '92px', 5], ['4%', '178px', 3], ['38%', '262px', -4]];
+  var AFTER_TOP = [8, 92, 176, 260];
+  var BA_ICONS = {
+    before: ['notebook', 'table', 'chat', 'mail'],
+    after: ['receipt', 'settings', 'box', 'chart']
+  };
 
   // Hình minh họa cho hai thẻ ở phần "Bạn đang ở phía nào?".
   var INK = '#2E2E2C', HONEY = '#E3C77E', CARD = '#FFFEFA', SOFT = '#F2ECDF', SAND = '#EFE4CA', RED = '#E5533D', CORAL = '#F0A99B';
@@ -62,7 +67,7 @@
   };
 
   var data = null;
-  var state = { lang: 'en', pick: null, after: false, sample: null };
+  var state = { lang: 'vi', pick: null, after: false, sample: null };
 
   function $(id) { return document.getElementById(id); }
 
@@ -163,28 +168,32 @@
     if (!chips.length) {
       for (var i = 0; i < 4; i++) {
         var c = el('div', 'chip');
-        c.append(el('span', 'chip-num'), el('span', 'chip-label'));
+        var ico = el('span', 'chip-ico');
+        var img = el('img');
+        img.alt = '';
+        img.width = 20;
+        img.height = 20;
+        ico.appendChild(img);
+        var body = el('span', 'chip-body');
+        body.append(el('span', 'chip-title'), el('span', 'chip-sub'));
+        c.append(ico, body, el('span', 'chip-num', String(i + 1)));
         frame.appendChild(c);
       }
       chips = frame.querySelectorAll('.chip');
     }
     frame.classList.toggle('is-after', state.after);
+    frame.setAttribute('aria-label', shown(state.after ? ba.tabAfter : ba.tabBefore));
     chips.forEach(function (c, i) {
-      c.querySelector('.chip-num').textContent = state.after ? String(i + 1) : '?';
-      c.querySelector('.chip-label').textContent = shown(state.after ? ba.after[i] : ba.before[i]);
-      c.style.left = state.after ? '50%' : BEFORE[i][0];
+      c.querySelector('img').src = 'assets/icons/ba/' + (state.after ? BA_ICONS.after[i] : BA_ICONS.before[i]) + '.svg';
+      c.querySelector('.chip-title').textContent = shown(state.after ? ba.after[i] : ba.before[i]);
+      c.querySelector('.chip-sub').textContent = shown((ba.afterSub || [])[i]);
+      c.style.left = state.after ? '4%' : BEFORE[i][0];
       c.style.top = state.after ? AFTER_TOP[i] + 'px' : BEFORE[i][1];
-      c.style.transform = state.after
-        ? 'translateX(-50%) rotate(0deg)'
-        : 'translateX(0px) rotate(' + BEFORE[i][2] + 'deg)';
+      c.style.transform = 'rotate(' + (state.after ? 0 : BEFORE[i][2]) + 'deg)';
     });
-    var btn = $('ba-toggle');
-    $('ba-toggle-label').textContent = shown(state.after ? ba.showBefore : ba.showAfter);
-    // Biểu tượng: các dòng xếp thẳng (chưa sắp xếp), mũi tên xoay vòng (đã sắp xếp, bấm để trả lại).
-    $('ba-toggle-ico').innerHTML = state.after
-      ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h7"/></svg>';
-    btn.setAttribute('aria-pressed', String(state.after));
+    document.querySelectorAll('.ba-tab').forEach(function (b) {
+      b.setAttribute('aria-pressed', String((b.dataset.ba === 'after') === state.after));
+    });
   }
 
   // Icon nét (bộ Fluent của Microsoft) cho 3 việc không gắn với sản phẩm cụ thể.
@@ -309,34 +318,25 @@
       row.append(el('dt', null, f.label), el('dd', null, f.value));
       return row;
     });
+    // Đường thời gian ngang: đi từ cũ tới mới, chấm cuối ("Bây giờ") to và tô màu.
+    var dots = ab.journey.slice().reverse();
+    fill('journey-dots', dots, function (j, i) {
+      var li = el('li', i === dots.length - 1 ? 'is-now' : '');
+      li.append(el('span', 'jd-dot'), el('span', 'jd-label', j.dot || j.year));
+      return li;
+    });
     fill('journey', ab.journey, function (j) {
       var li = el('li');
       var body = el('div');
-      body.append(el('p', 'journey-head', j.title), el('p', 'journey-text', j.text));
+      body.appendChild(el('p', 'journey-head', j.title));
+      if (shown(j.badge)) body.appendChild(el('span', 'journey-badge' + (j.badgeStyle === 'honey' ? ' is-honey' : ''), j.badge));
+      body.appendChild(el('p', 'journey-text', j.text));
       li.append(el('span', 'journey-year', j.year), body);
       return li;
     });
   }
 
-  // Phần Liên hệ: khung soạn tin và tin nhắn mẫu.
-  function composeText() { return $('compose-text').value.trim(); }
-
-  // Ô viết tự cao lên theo số dòng, mỗi dòng 40px như giấy kẻ.
-  function growCompose() {
-    var box = $('compose-text');
-    box.style.height = 'auto';
-    box.style.height = Math.max(200, Math.ceil(box.scrollHeight / 40) * 40) + 'px';
-  }
-
-  function updateEmailLink(t) {
-    var c = data.contact && data.contact.email;
-    if (!c) return;
-    var body = composeText();
-    var href = c.href + '?subject=' + encodeURIComponent(t.contactSection.emailSubject);
-    if (body) href += '&body=' + encodeURIComponent(body);
-    $('send-email').href = href;
-  }
-
+  // Phần Liên hệ: hướng dẫn 3 ý, kênh liên hệ và tin nhắn mẫu.
   function renderSamples(t) {
     var cs = t.contactSection;
     var current = state.sample || state.pick || cs.samples[0].id;
@@ -367,31 +367,22 @@
 
   function renderContact(t) {
     var c = data.contact || {};
+    var cs = t.contactSection;
     if (c.zalo) {
       $('send-zalo').href = c.zalo.href;
       $('send-zalo-value').textContent = shown(c.zalo.value);
       $('fab-zalo').href = c.zalo.href;
     }
     if (c.email) {
+      $('send-email').href = c.email.href + '?subject=' + encodeURIComponent(shown(cs.emailSubject));
       $('send-email-value').textContent = shown(c.email.value);
       $('fab-mail').href = c.email.href;
     }
-    fill('starters', t.contactSection.starters, function (txt) {
-      var b = el('button', 'starter', txt);
-      b.type = 'button';
-      b.addEventListener('click', function () {
-        var box = $('compose-text');
-        var start = shown(txt).replace(/\.+$/, '').replace(/…$/, '') + ' ';
-        box.value = box.value.trim() ? box.value.replace(/\s*$/, '\n') + start : start;
-        box.focus();
-        box.setSelectionRange(box.value.length, box.value.length);
-        growCompose();
-        updateEmailLink(T());
-      });
-      return b;
+    fill('tell-steps', cs.steps || [], function (txt, i) {
+      var li = el('li');
+      li.append(el('span', 'tell-num', String(i + 1)), el('span', null, txt));
+      return li;
     });
-    $('send-note').textContent = '';
-    updateEmailLink(t);
     renderSamples(t);
   }
 
@@ -411,7 +402,7 @@
       if (ids) a.setAttribute('href', '#' + ids[lang]);
     });
     var url = new URL(location.href);
-    if (lang === (data.defaultLang || 'en')) url.searchParams.delete('lang');
+    if (lang === (data.defaultLang || 'vi')) url.searchParams.delete('lang');
     else url.searchParams.set('lang', lang);
     if (hashKey) url.hash = SECTION_IDS[hashKey][lang];
     if (url.href !== location.href) history.replaceState(null, '', url.href);
@@ -446,7 +437,7 @@
     try { saved = localStorage.getItem(STORE_KEY); } catch (e) { /* bỏ qua */ }
     // Ngôn ngữ trên đường link (?lang=vi) được ưu tiên, để link gửi đi mở đúng ngôn ngữ.
     var fromUrl = new URL(location.href).searchParams.get('lang');
-    state.lang = data.languages[fromUrl] ? fromUrl : data.languages[saved] ? saved : (data.defaultLang || 'en');
+    state.lang = data.languages[fromUrl] ? fromUrl : data.languages[saved] ? saved : (data.defaultLang || 'vi');
     if (data.portrait) {
       $('portrait').src = data.portrait;
       document.querySelector('.brand-avatar').src = data.portrait;
@@ -469,23 +460,14 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && header.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
     });
-    $('compose-text').addEventListener('input', function () { growCompose(); updateEmailLink(T()); });
-    $('send-zalo').addEventListener('click', function () {
-      // Zalo không nhận nội dung soạn sẵn qua link, nên chép tin nhắn để bạn dán vào.
-      var text = composeText();
-      if (!text || !navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(function () {
-        $('send-note').textContent = shown(T().contactSection.copied);
-      }).catch(function () {});
-    });
-    $('ba-toggle').addEventListener('click', function () {
-      state.after = !state.after;
-      renderBeforeAfter(T());
-    });
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var touched = false;
     if (reduceMotion) state.after = true;
-    $('ba-toggle').addEventListener('click', function () { touched = true; }, true);
+    document.querySelectorAll('.ba-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.after = b.dataset.ba === 'after';
+        renderBeforeAfter(T());
+      });
+    });
     var hashKey = render();
     // Hai tin nhắn mẫu chỉ hiện lần lượt khi khung chat đã vào màn hình.
     var chat = $('chat');
@@ -496,13 +478,34 @@
     } else {
       chat.classList.add('is-visible');
     }
-    // Khung "Trước và sau": sau 1,2 giây tự xếp thành một cột, trừ khi người xem đã tự bấm.
+    // Khung "Trước và sau" tự đổi qua lại liên tục: "Trước" 2,5 giây, "Sau" 4 giây.
+    // Chỉ chạy khi khung đang hiện trên màn hình. Bấm tay thì giữ trạng thái đó trọn một nhịp rồi chạy tiếp.
     if (!reduceMotion) {
-      setTimeout(function () {
-        if (touched || state.after) return;
-        state.after = true;
-        renderBeforeAfter(T());
-      }, 1200);
+      var BA_HOLD = { before: 2500, after: 4000 };
+      var baTimer = null;
+      var baVisible = false;
+      var scheduleBa = function () {
+        clearTimeout(baTimer);
+        if (!baVisible) return;
+        baTimer = setTimeout(function () {
+          state.after = !state.after;
+          renderBeforeAfter(T());
+          scheduleBa();
+        }, state.after ? BA_HOLD.after : BA_HOLD.before);
+      };
+      document.querySelectorAll('.ba-tab').forEach(function (b) {
+        b.addEventListener('click', scheduleBa);
+      });
+      var board = document.querySelector('.ba-board');
+      if ('IntersectionObserver' in window && board) {
+        new IntersectionObserver(function (entries) {
+          baVisible = entries[0].isIntersecting;
+          if (baVisible) scheduleBa(); else clearTimeout(baTimer);
+        }, { threshold: 0.4 }).observe(board);
+      } else {
+        baVisible = true;
+        scheduleBa();
+      }
     }
     // Trang mở bằng link có #phần: id chỉ có sau khi dựng, nên cuộn tới đó lúc này.
     if (hashKey) {
