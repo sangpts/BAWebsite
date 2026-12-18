@@ -14,8 +14,7 @@
   --honey: #E3C77E;
   --link-line: #C9B37A;
   --pad: 32px;
-  /* Inter chỉ được tải phần chữ số, nên chữ số dùng Inter, còn lại là Be Vietnam Pro */
-  --font: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -434,7 +433,7 @@ h3 { letter-spacing: 0; }
   gap: 20px;
 }
 .steps li { padding-top: 22px; border-top: 2px solid var(--ink); }
-.step-num { display: block; font-size: 15px; font-weight: 700; color: var(--bronze); }
+.step-num { display: block; font-size: 15px; font-weight: 600; color: var(--bronze); }
 .steps h3 { margin-top: 6px; font-size: 19px; line-height: 1.35; }
 .steps p { margin: 6px 0 0; font-size: 16px; line-height: 1.7; }
 
@@ -541,7 +540,7 @@ h3 { letter-spacing: 0; }
   border-color: var(--card);
   box-shadow: 0 0 0 2px var(--honey);
 }
-.jd-label { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.jd-label { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .is-now .jd-label { color: var(--bronze); }
 
 .journey { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--rule); }
@@ -552,7 +551,7 @@ h3 { letter-spacing: 0; }
   padding: 20px 0;
   border-bottom: 1px solid var(--rule);
 }
-.journey-year { font-size: 17px; font-weight: 600; line-height: 1.55; color: var(--bronze); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.journey-year { font-size: 18px; font-weight: 500; line-height: 1.55; color: var(--bronze); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .journey-head { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--ink); }
 .journey-badge {
   display: inline-block;
