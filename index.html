@@ -7,37 +7,33 @@
 <meta name="description" content="Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261219b">
-<script src="js/main.js?v=20261219b" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261222c">
+<script src="js/main.js?v=20261222c" defer></script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top">
-      <img class="brand-avatar" src="images/profile.webp" width="44" height="44" alt="">
+      <img class="brand-avatar" src="images/profile.webp" width="40" height="40" alt="">
       <span class="brand-text">
         <span class="brand-name" data-t="nav.name"></span>
-        <span class="brand-role" data-t="hero.role"></span>
+        <span class="brand-role" data-t="nav.tagline"></span>
       </span>
     </a>
     <nav class="nav" id="site-nav" data-aria="ui.menuLabel">
       <a href="#dich-vu" data-goto="services" data-t="nav.services"></a>
       <a href="#cach-lam-viec" data-goto="process" data-t="nav.process"></a>
       <a href="#du-an" data-goto="projects" data-t="nav.projects"></a>
-      <a href="#ve-minh" data-goto="about" data-t="nav.about"></a>
       <a href="#lien-he" data-goto="contact" data-t="nav.contact"></a>
     </nav>
     <div class="header-actions">
       <span class="lang" role="group" data-aria="ui.langLabel">
         <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="vi" lang="vi">VI</button>
       </span>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" data-aria="ui.menuLabel">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -45,38 +41,45 @@
 <main id="top">
 
   <section class="hero">
+    <div class="hero-scatter" aria-hidden="true">
+      <span class="hero-chip c1" aria-hidden="true"><img src="assets/icons/chips/notebook.svg" width="22" height="22" alt=""><span data-t="beforeAfter.before.0"></span></span>
+      <span class="hero-chip c2" aria-hidden="true"><img src="assets/icons/chips/excel.svg" width="22" height="22" alt=""><span data-t="beforeAfter.before.1"></span></span>
+      <span class="hero-chip c3" aria-hidden="true"><img src="assets/icons/chips/zalo.svg" width="22" height="22" alt=""><span data-t="beforeAfter.before.2"></span></span>
+      <span class="hero-chip c4" aria-hidden="true"><img src="assets/icons/chips/gmail.svg" width="22" height="17" alt=""><span data-t="beforeAfter.before.3"></span></span>
+    </div>
     <div class="wrap hero-inner">
-      <div class="hero-text">
-        <h1><span class="h1-main" data-t="hero.titleMain"></span> <span class="h1-sub" data-t="hero.titleSub"></span></h1>
-        <p class="hero-lead" data-t="hero.text"></p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#dich-vu" data-goto="services" data-t="hero.ctaPrimary"></a>
-          <a class="btn btn-ghost" href="#lien-he" data-goto="contact" data-t="hero.ctaSecondary"></a>
-        </div>
+      <h1><span class="h1-main" data-t="hero.titleMain"></span> <span class="h1-sub" data-t="hero.titleSub"></span></h1>
+      <p class="hero-lead" data-t="hero.text"></p>
+      <div class="actions">
+        <a class="btn btn-solid btn-pill" href="#lien-he" data-goto="contact" data-t="hero.ctaPrimary"></a>
+        <a class="btn btn-ghost btn-pill" href="#dich-vu" data-goto="services" data-t="hero.ctaSecondary"></a>
       </div>
-      <div class="hero-ba">
-        <div class="ba-board">
-          <div class="ba-switch" role="group" data-aria="beforeAfter.label">
-            <button type="button" class="ba-tab" data-ba="before" data-t="beforeAfter.tabBefore"></button>
-            <button type="button" class="ba-tab" data-ba="after" data-t="beforeAfter.tabAfter"></button>
-          </div>
-          <div class="ba-frame" id="ba-frame">
-            <div class="ba-line" aria-hidden="true"></div>
-          </div>
-        </div>
-        <p class="ba-caption" data-t="beforeAfter.text"></p>
+      <div class="hero-flow">
+        <p class="flow-label" data-t="hero.flowLabel"></p>
+        <ol class="flow">
+          <li><span class="flow-ico"><img src="assets/icons/ba/receipt.svg" width="18" height="18" alt=""></span><span data-t="beforeAfter.after.0"></span></li>
+          <li><span class="flow-ico"><img src="assets/icons/ba/settings.svg" width="18" height="18" alt=""></span><span data-t="beforeAfter.after.1"></span></li>
+          <li><span class="flow-ico"><img src="assets/icons/ba/box.svg" width="18" height="18" alt=""></span><span data-t="beforeAfter.after.2"></span></li>
+          <li><span class="flow-ico"><img src="assets/icons/ba/chart.svg" width="18" height="18" alt=""></span><span data-t="beforeAfter.after.3"></span></li>
+        </ol>
       </div>
     </div>
   </section>
 
+  <section class="stats-band">
+    <ul class="wrap stats" id="stats"></ul>
+  </section>
+
   <section id="dich-vu" data-section="services" class="band sec-services">
-    <div class="wrap section services-layout">
-      <div class="services-intro">
-        <h2 data-t="services.title"></h2>
-        <p class="sub" data-t="services.intro"></p>
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <h2 data-t="services.title"></h2>
+          <p class="sub" data-t="services.intro"></p>
+        </div>
         <a class="services-ask" href="#lien-he" data-goto="contact" data-t="services.notSure"></a>
       </div>
-      <div class="service-box" id="service-list"></div>
+      <div class="svc-grid" id="service-list"></div>
     </div>
   </section>
 
@@ -107,7 +110,18 @@
     <div class="wrap section">
       <h2 data-t="process.title"></h2>
       <p class="sub" data-t="process.subtitle"></p>
-      <ol class="steps" id="steps"></ol>
+      <div class="process-box">
+        <div class="process-tabs" id="steps" role="tablist" aria-orientation="vertical"></div>
+        <div class="process-panel" id="step-panel" role="tabpanel">
+          <div class="pp-body">
+            <p class="pp-count" id="pp-count"></p>
+            <h3 class="pp-title" id="pp-title"></h3>
+            <p class="pp-text" id="pp-text"></p>
+            <div class="step-get"><span class="step-get-label" data-t="process.getLabel"></span><span class="step-get-value" id="pp-get"></span></div>
+          </div>
+          <div class="pp-art"><img id="pp-img" src="assets/illustrations/process/survey.svg" width="300" height="280" alt=""></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -121,16 +135,17 @@
   </section>
 
   <section id="ve-minh" data-section="about" class="band sec-about">
-    <div class="wrap section about-inner">
-      <div class="about-story">
-        <div class="portrait">
-          <img id="portrait" src="images/profile.webp" width="220" height="220" alt="" data-alt="about.photoAlt" loading="lazy">
+    <div class="wrap section">
+      <div class="about-card">
+        <div class="portrait"><img id="portrait" src="images/profile.webp" width="130" height="130" alt="" data-alt="about.photoAlt" loading="lazy"></div>
+        <div class="about-body">
+          <h2 data-t="about.cardTitle"></h2>
+          <p class="about-text" data-t="about.cardText"></p>
+          <ul class="about-chips" id="about-chips"></ul>
         </div>
-        <h2 data-t="about.title"></h2>
-        <div class="prose" id="about-paragraphs"></div>
-        <dl class="quick-facts" id="about-facts"></dl>
       </div>
-      <div class="about-journey">
+      <button type="button" class="journey-toggle" id="journey-toggle" aria-expanded="false" aria-controls="journey-panel"><span id="journey-toggle-label"></span><span class="jt-sign" aria-hidden="true"></span></button>
+      <div class="about-journey" id="journey-panel" hidden>
         <h3 class="journey-title" data-t="about.journeyTitle"></h3>
         <p class="journey-sub" data-t="about.journeySub"></p>
         <ol class="journey-dots" id="journey-dots" aria-hidden="true"></ol>
@@ -161,6 +176,10 @@
             <span class="ch-badge ch-zalo" aria-hidden="true"><svg class="ch-ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path fill="#FFFFFF" d="M24 9c-9.4 0-17 6.3-17 14.1 0 4.4 2.4 8.4 6.2 11l-1.4 5.4 6.1-3.1c1.9.5 4 .8 6.1.8 9.4 0 17-6.3 17-14.1S33.4 9 24 9z"/><path fill="#0068FF" transform="translate(12.6 11.6) scale(.95)" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></svg></span>
             <span class="ch-text"><span class="ch-name" data-t="contactSection.zaloName"></span><span class="ch-value" id="send-zalo-value"></span></span>
           </a>
+          <a class="channel" id="send-phone" href="tel:+84355381362">
+            <span class="ch-badge ch-phone" aria-hidden="true"><svg class="ch-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FFFFFF" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+            <span class="ch-text"><span class="ch-name" data-t="contactSection.phoneName"></span><span class="ch-value" id="send-phone-value"></span></span>
+          </a>
           <a class="channel" id="send-email" href="mailto:sangphungsh2000@gmail.com">
             <span class="ch-badge ch-mail" aria-hidden="true"><svg class="ch-ico" viewBox="52 42 88 66" width="20" height="15" aria-hidden="true"><path fill="#4285F4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34A853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#FBBC04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#EA4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#C5221F" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span>
             <span class="ch-text"><span class="ch-name" data-t="contactSection.emailName"></span><span class="ch-value" id="send-email-value"></span></span>
@@ -182,6 +201,10 @@
   <a class="fab-btn fab-mail" id="fab-mail" href="mailto:sangphungsh2000@gmail.com" data-aria="ui.fabEmail">
     <svg class="fab-ico" viewBox="52 42 88 66" width="26" height="20" aria-hidden="true"><path fill="#4285F4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34A853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#FBBC04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#EA4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#C5221F" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg>
     <span class="fab-tip" aria-hidden="true" data-t="ui.fabEmail"></span>
+  </a>
+  <a class="fab-btn fab-phone" id="fab-phone" href="tel:+84355381362" data-aria="ui.fabPhone">
+    <svg class="fab-ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#FFFFFF" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    <span class="fab-tip" aria-hidden="true" data-t="ui.fabPhone"></span>
   </a>
   <a class="fab-btn fab-zalo" id="fab-zalo" href="https://zalo.me/0355381362" target="_blank" rel="noopener" data-aria="ui.fabZalo">
     <svg class="fab-ico" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path fill="#FFFFFF" d="M24 9c-9.4 0-17 6.3-17 14.1 0 4.4 2.4 8.4 6.2 11l-1.4 5.4 6.1-3.1c1.9.5 4 .8 6.1.8 9.4 0 17-6.3 17-14.1S33.4 9 24 9z"/><path fill="#0068FF" transform="translate(12.6 11.6) scale(.95)" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></svg>
