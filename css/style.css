@@ -469,9 +469,7 @@ h3 { letter-spacing: 0; }
 .svc-detail-body h3 { font-size: 30px; line-height: 1.2; text-wrap: balance; max-width: 18em; }
 .svc-detail-text { margin: 12px 0 0; max-width: 34em; font-size: 17px; line-height: 1.65; }
 .svc-detail-foot { margin-top: 20px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; }
-.svc-fit { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--bronze); }
 .svc-tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.svc-tools:not(:empty) { margin-top: 10px; }
 .tool {
   display: inline-flex;
   align-items: center;

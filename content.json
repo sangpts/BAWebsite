@@ -168,7 +168,6 @@
             "when": "Đơn hàng, tồn kho đang theo dõi bằng Excel, giấy, Zalo, hay sai và khó tìm.",
             "get": "Phần mềm chạy trên web, làm theo quy trình xưởng của bạn, phân quyền theo bộ phận, kèm hướng dẫn sử dụng.",
             "summary": "Gom đơn hàng, sản xuất, kho về một phần mềm, thay cho Excel, giấy tờ và Zalo.",
-            "fit": "Hợp với xưởng sản xuất",
             "tools": [],
             "preview": {
               "url": "quanly.congtyabc.vn/don-hang",
@@ -268,7 +267,6 @@
             "when": "Mới mở shop, đang bán qua Facebook hay sàn và muốn có trang riêng để khách tin hơn.",
             "get": "Website giới thiệu và sản phẩm, xem tốt trên điện thoại, có hướng dẫn để tự sửa chữ và ảnh.",
             "summary": "Website riêng, hiển thị tốt trên điện thoại, tự cập nhật nội dung được.",
-            "fit": "Hợp với shop, cửa hàng",
             "tools": [],
             "preview": {
               "url": "hoamai.vn",
@@ -312,7 +310,6 @@
             "when": "Định làm phần mềm (tự làm hay thuê bên khác) nhưng chưa rõ cần những gì.",
             "get": "Tài liệu yêu cầu (BRD, SRS) rõ ràng để giao cho bên lập trình, kèm kế hoạch và theo dõi tiến độ.",
             "summary": "BRD, SRS, user story, sơ đồ quy trình, hướng dẫn sử dụng. Đội lập trình làm đúng, người dùng dễ làm theo.",
-            "fit": "Hợp với công ty, đội phần mềm cần thêm BA",
             "tools": [],
             "preview": {
               "url": "tailieu / SRS_Phan_mem_xuong_v1.2",
@@ -350,7 +347,6 @@
             "when": "Cuối tháng mất nhiều ngày tổng hợp số, sếp hỏi số phải chờ.",
             "get": "Báo cáo biểu đồ lấy từ dữ liệu bạn đang có, tự cập nhật theo lịch.",
             "summary": "Số liệu tự cập nhật, không còn tổng hợp tay mỗi cuối tháng.",
-            "fit": "Hợp với chủ doanh nghiệp, người quản lý",
             "tools": [
               "power-bi"
             ],
@@ -433,7 +429,6 @@
             "when": "Công ty đã dùng Microsoft 365, việc duyệt mua hàng, đề xuất vẫn làm qua email hoặc giấy.",
             "get": "App dùng trên điện thoại và máy tính, tự chuyển duyệt và gửi thông báo, dữ liệu lưu trên SharePoint.",
             "summary": "Đề xuất, duyệt mua hàng ngay trên điện thoại, không cần giấy tờ.",
-            "fit": "Hợp với công ty đang dùng Microsoft 365",
             "tools": [
               "power-apps",
               "power-automate",
@@ -491,7 +486,6 @@
             "when": "File chạy chậm, công thức rối, chỉ một người hiểu.",
             "get": "File gọn, công thức rõ ràng, hoặc file mới làm đúng việc bạn cần, kèm hướng dẫn.",
             "summary": "Sửa file chậm, công thức rối thành file gọn gàng, dễ dùng.",
-            "fit": "Hợp với ai đang làm việc nhiều trên Excel",
             "tools": [
               "excel"
             ],
@@ -1241,7 +1235,6 @@
             "when": "You track orders and stock in Excel, on paper or in chat, and things go wrong or get hard to find.",
             "get": "Web-based software built around how your workshop runs, with access set by department and a user guide.",
             "summary": "Swap Excel, paper and chat for software that follows how your workshop runs.",
-            "fit": "For manufacturing workshops",
             "tools": [],
             "preview": {
               "url": "app.abccompany.com/orders",
@@ -1341,7 +1334,6 @@
             "when": "You've just opened a shop, you sell on Facebook or online marketplaces, and you want your own site so customers trust you more.",
             "get": "A site for your shop and products that looks good on phones, with a guide so you can change the text and photos yourself.",
             "summary": "Your own site for your shop, easy to read on a phone, and you can edit it yourself.",
-            "fit": "For shops and stores",
             "tools": [],
             "preview": {
               "url": "hoamai.vn",
@@ -1385,7 +1377,6 @@
             "when": "You plan to build software, yourself or with another team, but aren't sure yet what you need.",
             "get": "Clear requirement documents (BRD, SRS) to hand to the developers, plus a plan and progress tracking.",
             "summary": "BRD, SRS, user stories, process diagrams and user guides. Written clearly so developers build it right and users can follow it.",
-            "fit": "For companies and software teams that need a BA",
             "tools": [],
             "preview": {
               "url": "docs / SRS_Workshop_software_v1.2",
@@ -1423,7 +1414,6 @@
             "when": "Month-end takes days of pulling numbers together, and your boss has to wait for answers.",
             "get": "Chart reports built from the data you already have, refreshed on a schedule.",
             "summary": "Numbers update themselves, no more adding them up by hand at month-end.",
-            "fit": "For owners and managers",
             "tools": [
               "power-bi"
             ],
@@ -1506,7 +1496,6 @@
             "when": "Your company already uses Microsoft 365, but purchase approvals and requests still go by email or on paper.",
             "get": "An app for phone and computer that passes approvals along and sends notifications on its own, with data kept in SharePoint.",
             "summary": "Purchase approvals and requests run on your phone, no paperwork.",
-            "fit": "For companies already on Microsoft 365",
             "tools": [
               "power-apps",
               "power-automate",
@@ -1564,7 +1553,6 @@
             "when": "Your file is slow, the formulas are a tangle, and only one person understands it.",
             "get": "A tidy file with clear formulas, or a new file that does exactly what you need, with a guide.",
             "summary": "Slow files and messy formulas become a tidy file anyone can use.",
-            "fit": "For anyone who works in Excel all day",
             "tools": [
               "excel"
             ],

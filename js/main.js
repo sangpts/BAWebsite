@@ -443,7 +443,6 @@
     fitStage(box);
     $('svc-detail-title').textContent = shown(s.title);
     $('svc-detail-text').textContent = shown(s.summary);
-    $('svc-detail-fit').textContent = shown(s.fit);
     fill('svc-detail-tools', s.tools || [], function (k) {
       var b = (data.brandIcons || {})[k];
       var tl = el('li', 'tool');
