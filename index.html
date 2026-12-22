@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261222y">
-<script src="js/main.js?v=20261222y" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261223c">
+<script src="js/main.js?v=20261223c" defer></script>
 </head>
 <body>
 
@@ -125,7 +125,6 @@
             <p class="pp-text" id="pp-text"></p>
             <div class="step-get"><span class="step-get-label" data-t="process.getLabel"></span><span class="step-get-value" id="pp-get"></span></div>
           </div>
-          <div class="pp-art"><img id="pp-img" src="assets/illustrations/process/survey.svg" width="300" height="280" alt=""></div>
         </div>
       </div>
     </div>
@@ -135,8 +134,7 @@
     <div class="wrap section">
       <h2 data-t="projects.title"></h2>
       <p class="sub" data-t="projects.intro"></p>
-      <div id="project-list"></div>
-      <p class="note" data-t="projects.note" hidden></p>
+      <div class="pj-list" id="project-list"></div>
     </div>
   </section>
 
@@ -223,6 +221,18 @@
     </div>
     <div class="fork-switch" id="fork-switch" role="group" data-aria="fork.title"></div>
     <div class="sheet-body" id="fork-sheet-body"></div>
+  </div>
+</dialog>
+
+<!-- Điện thoại: chi tiết dự án (yêu cầu, công việc, kết quả) mở thành bảng nổi, gạt để đổi dự án -->
+<dialog class="svc-sheet pj-sheet" id="pj-sheet" aria-labelledby="pj-sheet-title">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button type="button" class="sheet-close" data-aria="ui.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="fork-switch" id="pj-switch" role="group" data-aria="projects.title"></div>
+    <div class="sheet-body" id="pj-sheet-body"></div>
   </div>
 </dialog>
 

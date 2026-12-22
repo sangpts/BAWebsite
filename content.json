@@ -1,7 +1,6 @@
 {
   "defaultLang": "vi",
   "portrait": "images/profile.webp",
-  "showProjectScreenshots": false,
   "contact": {
     "zalo": {
       "value": "0355 381 362",
@@ -581,64 +580,366 @@
       },
       "projects": {
         "title": "Dự án đã làm",
-        "intro": "Tên khách hàng được giữ kín.",
-        "note": "Ảnh chụp từ bản demo với công ty giả định Cơ khí ABC. Không chứa dữ liệu hay thông tin của khách hàng thật.",
+        "intro": "Tên khách hàng được giữ kín. Ảnh minh họa lấy từ bản demo, dùng công ty mô phỏng.",
+        "needLabel": "Yêu cầu",
+        "stepsLabel": "Công việc",
+        "resultLabel": "Kết quả",
+        "teamLabel": "Team size",
+        "screensLabel": "Màn hình trong bản demo",
+        "open": "Xem chi tiết dự án",
+        "ask": "Hỏi về dự án tương tự",
         "items": [
           {
             "id": "management-system",
+            "tag": "Phần mềm quản lý",
+            "short": "Phần mềm quản lý",
+            "year": "2026",
             "title": "Phần mềm quản lý cho một xưởng sản xuất",
-            "images": [
-              {
-                "src": "images/projects/system-main.webp",
-                "caption": "Ảnh hệ thống: màn hình chính"
-              },
-              {
-                "src": "images/projects/system-orders.webp",
-                "caption": "Ảnh: đơn hàng hoặc sản xuất"
-              },
-              {
-                "src": "images/projects/system-inventory.webp",
-                "caption": "Ảnh: kho hoặc báo cáo"
-              }
+            "need": "Phần mềm quản lý dùng chung cho các phòng ban, theo đúng quy trình đang vận hành.",
+            "steps": [
+              "Thu thập yêu cầu từ giám đốc và giám đốc tài chính",
+              "Khảo sát quy trình của từng phòng ban",
+              "Viết BRD được ký duyệt, sau đó viết SRS",
+              "Phát triển phần mềm, demo cho từng phòng ban",
+              "Go-live lần lượt từng phòng ban"
             ],
-            "tag": "Hệ thống quản lý",
-            "need": "Một hệ thống quản lý chung cho cả xưởng, chạy theo đúng quy trình của từng phòng ban.",
-            "did": "Lấy yêu cầu từ giám đốc và giám đốc tài chính, khảo sát từng phòng ban tại xưởng, viết BRD và SRS để duyệt, xây hệ thống, demo rồi go-live lần lượt từng phòng.",
-            "result": "Hơn 10 người dùng hằng ngày. Hoàn thành trong 6 tháng (03 đến 09/2026), nhóm 3 người."
+            "facts": [
+              [
+                "+10 người",
+                "dùng hằng ngày"
+              ],
+              [
+                "6 tháng",
+                "từ khảo sát đến go-live"
+              ],
+              [
+                "3 người",
+                "team size"
+              ]
+            ],
+            "caption": "Ảnh từ bản demo, công ty và số liệu đều là mô phỏng.",
+            "preview": {
+              "kind": "system",
+              "company": "Cơ khí ABC",
+              "nav": [
+                "Tổng quan",
+                "Đơn hàng",
+                "Sản xuất",
+                "Kho",
+                "Báo cáo",
+                "Khách hàng"
+              ],
+              "views": [
+                {
+                  "tab": "Đơn hàng",
+                  "type": "table",
+                  "nav": 1,
+                  "url": "quanly.congtyabc.vn/don-hang",
+                  "title": "Đơn hàng",
+                  "button": "+ Tạo đơn",
+                  "filters": [
+                    [
+                      "Tất cả",
+                      "48"
+                    ],
+                    [
+                      "Đang sản xuất",
+                      "12"
+                    ],
+                    [
+                      "Chờ giao",
+                      "5"
+                    ],
+                    [
+                      "Đã giao",
+                      "31"
+                    ]
+                  ],
+                  "cols": [
+                    "Mã đơn",
+                    "Khách hàng",
+                    "SL",
+                    "Hạn",
+                    "Tiến độ",
+                    "Trạng thái"
+                  ],
+                  "widths": "56px minmax(0, 1fr) 64px 38px 90px 94px",
+                  "rows": [
+                    [
+                      "DH-1024",
+                      "Cty Tân Phú",
+                      "120 bộ",
+                      "26/12",
+                      60,
+                      0
+                    ],
+                    [
+                      "DH-1023",
+                      "Cty Minh Long",
+                      "80 cái",
+                      "24/12",
+                      100,
+                      1
+                    ],
+                    [
+                      "DH-1022",
+                      "Cty An Phát",
+                      "300 kg",
+                      "20/12",
+                      100,
+                      2
+                    ],
+                    [
+                      "DH-1021",
+                      "Cty Hòa Bình",
+                      "1.500 hộp",
+                      "28/12",
+                      25,
+                      0
+                    ],
+                    [
+                      "DH-1020",
+                      "Cty Phú Thịnh",
+                      "45 cái",
+                      "19/12",
+                      100,
+                      2
+                    ]
+                  ],
+                  "statuses": [
+                    "Sản xuất",
+                    "Chờ xuất kho",
+                    "Đã giao"
+                  ],
+                  "tones": [
+                    "amber",
+                    "blue",
+                    "green"
+                  ],
+                  "toast": [
+                    "DH-1023 đã sản xuất xong",
+                    "Kho đã nhận thông báo xuất hàng"
+                  ]
+                },
+                {
+                  "tab": "Sản xuất",
+                  "type": "board",
+                  "nav": 2,
+                  "url": "quanly.congtyabc.vn/san-xuat",
+                  "title": "Lệnh sản xuất",
+                  "button": "+ Lệnh mới",
+                  "columns": [
+                    {
+                      "name": "Chờ gia công",
+                      "count": "3",
+                      "cards": [
+                        [
+                          "LSX-0418",
+                          "Khung thép, 120 bộ",
+                          "DH-1024 · hạn 26/12"
+                        ],
+                        [
+                          "LSX-0419",
+                          "Giá đỡ inox, 45 cái",
+                          "DH-1020 · hạn 19/12"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "Đang gia công",
+                      "count": "4",
+                      "cards": [
+                        [
+                          "LSX-0415",
+                          "Cắt laser thép 3mm",
+                          "Tổ cắt",
+                          70
+                        ],
+                        [
+                          "LSX-0416",
+                          "Hàn khung, 1.500 hộp",
+                          "Tổ hàn",
+                          25
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "Hoàn thành",
+                      "count": "5",
+                      "cards": [
+                        [
+                          "LSX-0412",
+                          "Vỏ tủ điện, 80 cái",
+                          "Đã chuyển kho"
+                        ],
+                        [
+                          "LSX-0410",
+                          "Thép tấm, 300 kg",
+                          "Đã chuyển kho"
+                        ]
+                      ]
+                    }
+                  ],
+                  "toast": [
+                    "LSX-0415 đã cắt xong",
+                    "Đã chuyển sang tổ hàn"
+                  ]
+                },
+                {
+                  "tab": "Kho",
+                  "type": "table",
+                  "nav": 3,
+                  "url": "quanly.congtyabc.vn/kho",
+                  "title": "Tồn kho",
+                  "button": "+ Nhập kho",
+                  "filters": [
+                    [
+                      "Tất cả",
+                      "126"
+                    ],
+                    [
+                      "Sắp hết",
+                      "4"
+                    ],
+                    [
+                      "Nhập hôm nay",
+                      "3"
+                    ]
+                  ],
+                  "cols": [
+                    "Mã hàng",
+                    "Tên hàng",
+                    "Tồn",
+                    "Tối thiểu",
+                    "Mức tồn",
+                    "Trạng thái"
+                  ],
+                  "widths": "52px minmax(0, 1fr) 62px 56px 76px 76px",
+                  "rows": [
+                    [
+                      "VT-001",
+                      "Thép tấm 3mm",
+                      "1.240 kg",
+                      "500 kg",
+                      100,
+                      0
+                    ],
+                    [
+                      "VT-014",
+                      "Que hàn 2.6",
+                      "38 hộp",
+                      "50 hộp",
+                      35,
+                      1
+                    ],
+                    [
+                      "VT-022",
+                      "Sơn tĩnh điện xám",
+                      "210 kg",
+                      "100 kg",
+                      90,
+                      0
+                    ],
+                    [
+                      "VT-031",
+                      "Bulong M10",
+                      "4.500 cái",
+                      "2.000 cái",
+                      100,
+                      0
+                    ],
+                    [
+                      "VT-045",
+                      "Inox 304 1.5mm",
+                      "180 kg",
+                      "300 kg",
+                      28,
+                      1
+                    ]
+                  ],
+                  "statuses": [
+                    "Đủ hàng",
+                    "Sắp hết"
+                  ],
+                  "tones": [
+                    "green",
+                    "amber"
+                  ],
+                  "toast": [
+                    "Đã tạo đề xuất mua que hàn",
+                    "Tự động khi tồn dưới mức tối thiểu"
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "company-website",
-            "title": "Website giới thiệu cho một công ty",
-            "images": [
-              {
-                "src": "images/projects/website-home.webp",
-                "caption": "Ảnh website: trang chủ"
-              },
-              {
-                "src": "images/projects/website-about.webp",
-                "caption": "Ảnh: trang giới thiệu"
-              },
-              {
-                "src": "images/projects/website-mobile.webp",
-                "caption": "Ảnh: bản trên điện thoại"
-              }
-            ],
             "tag": "Website",
-            "need": "Một website để giới thiệu công ty với khách hàng.",
-            "did": "Tự làm trọn gói, từ bố cục, nội dung đến khi đưa lên mạng."
+            "title": "Website giới thiệu cho một công ty",
+            "need": "Website giới thiệu công ty.",
+            "steps": [
+              "Thiết kế bố cục các trang",
+              "Viết nội dung",
+              "Lập trình website",
+              "Đưa website lên mạng"
+            ],
+            "team": "1 người",
+            "caption": "Ảnh từ bản demo, công ty và nội dung đều là mô phỏng.",
+            "preview": {
+              "kind": "website",
+              "url": "cokhiabc.vn",
+              "brand": "Cơ khí ABC",
+              "nav": [
+                "Giới thiệu",
+                "Năng lực",
+                "Dự án",
+                "Liên hệ"
+              ],
+              "cta": "Nhận báo giá",
+              "ctaShort": "Báo giá",
+              "eyebrow": "Gia công theo bản vẽ",
+              "heroTitle": "Gia công cơ khí chính xác cho nhà máy",
+              "heroText": "Cắt laser, chấn, hàn và sơn tĩnh điện, giao đúng hẹn.",
+              "stats": [
+                [
+                  "15 năm",
+                  "kinh nghiệm"
+                ],
+                [
+                  "200+",
+                  "khách hàng"
+                ],
+                [
+                  "24h",
+                  "gửi báo giá"
+                ]
+              ],
+              "services": [
+                [
+                  "Cắt laser",
+                  "Thép, inox đến 20mm"
+                ],
+                [
+                  "Hàn",
+                  "MIG, TIG theo yêu cầu"
+                ],
+                [
+                  "Sơn tĩnh điện",
+                  "Bền màu ngoài trời"
+                ]
+              ]
+            }
           }
-        ],
-        "needLabel": "Khách cần",
-        "didLabel": "Mình đã làm",
-        "resultLabel": "Kết quả"
+        ]
       },
       "process": {
         "title": "Làm việc với mình",
         "subtitle": "Làm rõ trước, làm sau. Bước nào cũng có kết quả cụ thể.",
         "steps": [
           {
-            "title": "Khảo sát tận nơi",
-            "text": "Trao đổi, xem từng người làm việc thế nào và chỗ nào hay bị kẹt.",
+            "title": "Khảo sát",
+            "text": "Trao đổi trực tiếp hoặc online tùy quy mô dự án, nắm cách từng người đang làm và chỗ hay bị kẹt.",
             "get": "Bản tổng hợp hiện trạng"
           },
           {
@@ -764,7 +1065,7 @@
         ],
         "journeySub": "Từ ngày vào đại học tới giờ, mình chưa ngừng học.",
         "cardTitle": "Người sẽ làm cùng bạn",
-        "cardText": "Mình là Sang, IT - Business Analyst với hơn 4 năm làm phần mềm cho doanh nghiệp, phần lớn trong nhà máy. Với mình, phần mềm tốt bắt đầu từ việc hiểu đúng nhu cầu, nên mình luôn hỏi kỹ và xem tận nơi trước khi làm.",
+        "cardText": "Mình là Sang, IT - Business Analyst với hơn 4 năm làm phần mềm cho doanh nghiệp, phần lớn trong nhà máy. Với mình, phần mềm tốt bắt đầu từ việc hiểu đúng nhu cầu, nên mình luôn hỏi kỹ và nắm rõ quy trình trước khi làm.",
         "chips": [
           "~4 năm, 3 năm trong sản xuất",
           "ERP, MES, Power Platform, Power BI, Excel",
@@ -817,7 +1118,7 @@
       "hero": {
         "role": "IT - Business Analyst",
         "title": "I build software, websites and reports so shops and workshops do less by hand.",
-        "text": "Tell me how you work today. I look at it on site, then build software around your process: less manual entry, numbers that match, reports that build themselves. You get a clear proposal and quote before anything starts.",
+        "text": "Tell me how you work today. I look at it in person or online, then build software around your process: less manual entry, numbers that match, reports that build themselves. You get a clear proposal and quote before anything starts.",
         "ctaPrimary": "Get a quote",
         "ctaSecondary": "See services",
         "badge": "Taking on end-to-end projects",
@@ -1352,64 +1653,366 @@
       },
       "projects": {
         "title": "Work I've done for clients",
-        "intro": "Client names stay private. Each one covers what they needed, what I did and how it turned out.",
-        "note": "Screenshots from a demo version using a fictional company, ABC Mechanical. No real client data or information.",
+        "intro": "Client names stay private. The screens come from a demo build that uses a made-up company.",
+        "needLabel": "What they needed",
+        "stepsLabel": "What I did",
+        "resultLabel": "Result",
+        "teamLabel": "Team size",
+        "screensLabel": "Screens in the demo",
+        "open": "See project details",
+        "ask": "Ask about a similar project",
         "items": [
           {
             "id": "management-system",
+            "tag": "Management software",
+            "short": "Software",
+            "year": "2026",
             "title": "Management software for a manufacturing workshop",
-            "images": [
-              {
-                "src": "images/projects/system-main.webp",
-                "caption": "System: main screen"
-              },
-              {
-                "src": "images/projects/system-orders.webp",
-                "caption": "Orders or production"
-              },
-              {
-                "src": "images/projects/system-inventory.webp",
-                "caption": "Inventory or reports"
-              }
+            "need": "Shared management software for every department, following the process they already run.",
+            "steps": [
+              "Gathered requirements from the director and finance director",
+              "Surveyed each department's process",
+              "Wrote the BRD for sign-off, then the SRS",
+              "Built the software and demoed it to each department",
+              "Went live one department at a time"
             ],
-            "tag": "Management system",
-            "need": "One shared management system for the whole workshop, following each department's own process.",
-            "did": "Gathered requirements from the director and finance director, surveyed every department on site, wrote the BRD and SRS for sign-off, built the system, ran demos and rolled it out one department at a time.",
-            "result": "Used by 10+ people every day. Built in 6 months (Mar to Sep 2026) by a team of 3."
+            "facts": [
+              [
+                "10+ people",
+                "use it every day"
+              ],
+              [
+                "6 months",
+                "from survey to go-live"
+              ],
+              [
+                "3 people",
+                "team size"
+              ]
+            ],
+            "caption": "From a demo build. The company and figures are made up.",
+            "preview": {
+              "kind": "system",
+              "company": "ABC Mechanical",
+              "nav": [
+                "Overview",
+                "Orders",
+                "Production",
+                "Stock",
+                "Reports",
+                "Customers"
+              ],
+              "views": [
+                {
+                  "tab": "Orders",
+                  "type": "table",
+                  "nav": 1,
+                  "url": "app.abccompany.com/orders",
+                  "title": "Orders",
+                  "button": "+ New order",
+                  "filters": [
+                    [
+                      "All",
+                      "48"
+                    ],
+                    [
+                      "In production",
+                      "12"
+                    ],
+                    [
+                      "To ship",
+                      "5"
+                    ],
+                    [
+                      "Delivered",
+                      "31"
+                    ]
+                  ],
+                  "cols": [
+                    "Order",
+                    "Customer",
+                    "Qty",
+                    "Due",
+                    "Progress",
+                    "Status"
+                  ],
+                  "widths": "54px minmax(0, 1fr) 58px 36px 82px 108px",
+                  "rows": [
+                    [
+                      "SO-1024",
+                      "Tan Phu Co.",
+                      "120 sets",
+                      "26/12",
+                      60,
+                      0
+                    ],
+                    [
+                      "SO-1023",
+                      "Minh Long Co.",
+                      "80 pcs",
+                      "24/12",
+                      100,
+                      1
+                    ],
+                    [
+                      "SO-1022",
+                      "An Phat Co.",
+                      "300 kg",
+                      "20/12",
+                      100,
+                      2
+                    ],
+                    [
+                      "SO-1021",
+                      "Hoa Binh Co.",
+                      "1,500 pcs",
+                      "28/12",
+                      25,
+                      0
+                    ],
+                    [
+                      "SO-1020",
+                      "Phu Thinh Co.",
+                      "45 pcs",
+                      "19/12",
+                      100,
+                      2
+                    ]
+                  ],
+                  "statuses": [
+                    "In production",
+                    "To ship",
+                    "Delivered"
+                  ],
+                  "tones": [
+                    "amber",
+                    "blue",
+                    "green"
+                  ],
+                  "toast": [
+                    "SO-1023 finished production",
+                    "The warehouse was told to ship"
+                  ]
+                },
+                {
+                  "tab": "Production",
+                  "type": "board",
+                  "nav": 2,
+                  "url": "app.abccompany.com/production",
+                  "title": "Work orders",
+                  "button": "+ New",
+                  "columns": [
+                    {
+                      "name": "Waiting",
+                      "count": "3",
+                      "cards": [
+                        [
+                          "WO-0418",
+                          "Steel frames, 120 sets",
+                          "SO-1024 · due 26/12"
+                        ],
+                        [
+                          "WO-0419",
+                          "Inox brackets, 45 pcs",
+                          "SO-1020 · due 19/12"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "In progress",
+                      "count": "4",
+                      "cards": [
+                        [
+                          "WO-0415",
+                          "Laser cut 3mm steel",
+                          "Cutting team",
+                          70
+                        ],
+                        [
+                          "WO-0416",
+                          "Weld 1,500 frames",
+                          "Welding team",
+                          25
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "Done",
+                      "count": "5",
+                      "cards": [
+                        [
+                          "WO-0412",
+                          "Cabinet shells, 80 pcs",
+                          "Moved to stock"
+                        ],
+                        [
+                          "WO-0410",
+                          "Steel sheet, 300 kg",
+                          "Moved to stock"
+                        ]
+                      ]
+                    }
+                  ],
+                  "toast": [
+                    "WO-0415 cutting done",
+                    "Moved to the welding team"
+                  ]
+                },
+                {
+                  "tab": "Stock",
+                  "type": "table",
+                  "nav": 3,
+                  "url": "app.abccompany.com/stock",
+                  "title": "Stock",
+                  "button": "+ Receive",
+                  "filters": [
+                    [
+                      "All",
+                      "126"
+                    ],
+                    [
+                      "Running low",
+                      "4"
+                    ],
+                    [
+                      "In today",
+                      "3"
+                    ]
+                  ],
+                  "cols": [
+                    "Code",
+                    "Item",
+                    "Stock",
+                    "Min",
+                    "Level",
+                    "Status"
+                  ],
+                  "widths": "52px minmax(0, 1fr) 62px 56px 76px 76px",
+                  "rows": [
+                    [
+                      "ST-001",
+                      "Steel sheet 3mm",
+                      "1,240 kg",
+                      "500 kg",
+                      100,
+                      0
+                    ],
+                    [
+                      "ST-014",
+                      "Welding rods 2.6",
+                      "38 boxes",
+                      "50 boxes",
+                      35,
+                      1
+                    ],
+                    [
+                      "ST-022",
+                      "Grey powder coat",
+                      "210 kg",
+                      "100 kg",
+                      90,
+                      0
+                    ],
+                    [
+                      "ST-031",
+                      "M10 bolts",
+                      "4,500 pcs",
+                      "2,000 pcs",
+                      100,
+                      0
+                    ],
+                    [
+                      "ST-045",
+                      "Inox 304 1.5mm",
+                      "180 kg",
+                      "300 kg",
+                      28,
+                      1
+                    ]
+                  ],
+                  "statuses": [
+                    "In stock",
+                    "Low"
+                  ],
+                  "tones": [
+                    "green",
+                    "amber"
+                  ],
+                  "toast": [
+                    "Purchase request created",
+                    "Automatic when stock drops below the minimum"
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "company-website",
-            "title": "A company website",
-            "images": [
-              {
-                "src": "images/projects/website-home.webp",
-                "caption": "Website: home page"
-              },
-              {
-                "src": "images/projects/website-about.webp",
-                "caption": "About page"
-              },
-              {
-                "src": "images/projects/website-mobile.webp",
-                "caption": "Mobile version"
-              }
-            ],
             "tag": "Website",
-            "need": "A website to introduce the company to its customers.",
-            "did": "Did it all myself: layout, content, and putting it online."
+            "title": "A company website",
+            "need": "A website to introduce the company.",
+            "steps": [
+              "Designed the page layouts",
+              "Wrote the content",
+              "Built the website",
+              "Put it online"
+            ],
+            "team": "1 person",
+            "caption": "From a demo build. The company and content are made up.",
+            "preview": {
+              "kind": "website",
+              "url": "abcmechanical.com",
+              "brand": "ABC Mechanical",
+              "nav": [
+                "About",
+                "Capabilities",
+                "Projects",
+                "Contact"
+              ],
+              "cta": "Get a quote",
+              "ctaShort": "Quote",
+              "eyebrow": "Built to your drawings",
+              "heroTitle": "Precision metalwork for factories",
+              "heroText": "Laser cutting, bending, welding and powder coating, delivered on time.",
+              "stats": [
+                [
+                  "15 yrs",
+                  "experience"
+                ],
+                [
+                  "200+",
+                  "clients"
+                ],
+                [
+                  "24h",
+                  "quote turnaround"
+                ]
+              ],
+              "services": [
+                [
+                  "Laser cutting",
+                  "Steel, inox up to 20mm"
+                ],
+                [
+                  "Welding",
+                  "MIG, TIG to spec"
+                ],
+                [
+                  "Powder coating",
+                  "Weatherproof finish"
+                ]
+              ]
+            }
           }
-        ],
-        "needLabel": "They needed",
-        "didLabel": "What I did",
-        "resultLabel": "Result"
+        ]
       },
       "process": {
         "title": "Working with me",
         "subtitle": "Clear first, build second. At every step you have something in hand.",
         "steps": [
           {
-            "title": "Ask and see it on site",
-            "text": "I ask a lot and look at how people work today and where things get stuck.",
+            "title": "Survey",
+            "text": "In person or online depending on project size, to learn how each person works and where things get stuck.",
             "get": "A clear picture of where things get stuck"
           },
           {
@@ -1535,7 +2138,7 @@
         ],
         "journeySub": "From my first day at university until now, I haven't stopped learning.",
         "cardTitle": "The person you'll work with",
-        "cardText": "I'm Sang, an IT - Business Analyst with over 4 years building software for businesses, mostly in factories. I believe good software starts with understanding what you really need, so I always ask, listen and see things on site before I build.",
+        "cardText": "I'm Sang, an IT - Business Analyst with over 4 years building software for businesses, mostly in factories. I believe good software starts with understanding what you really need, so I always ask, listen and understand the process before building anything.",
         "chips": [
           "~4 years, 3 in manufacturing",
           "ERP, MES, Power Platform, Power BI, Excel",

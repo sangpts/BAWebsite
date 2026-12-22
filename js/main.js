@@ -5,46 +5,39 @@
   // Tên khóa đổi mỗi khi đổi ngôn ngữ mặc định, để lựa chọn cũ không chặn mặc định mới (hiện là tiếng Việt).
   var STORE_KEY = 'lang-pref';
   // Hình minh họa cho hai thẻ ở phần "Bạn đang ở phía nào?".
-  var INK = '#2E2E2C', HONEY = '#E3C77E', CARD = '#FFFEFA', SOFT = '#F2ECDF', SAND = '#EFE4CA', RED = '#E5533D', CORAL = '#F0A99B';
+  // Chỉ đen trắng (bóng dưới chân là xám nhạt trung tính)
+  var INK = '#1E1F22', CARD = '#FFFFFF', SHADOW = '#ECEDEF';
   var S = 'stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
   var ART = {
-    // Giấy tờ, bảng tính có ô lệch, đồng hồ và tin nhắn chưa đọc: đang rối
+    // Một người ôm đầu, trên đầu là cuộn dây rối: đang rối
     stress:
       '<svg viewBox="0 0 120 96" width="120" height="96">' +
-        '<ellipse cx="62" cy="88" rx="40" ry="4.5" fill="' + SAND + '"/>' +
-        '<g transform="rotate(-12 32 42)">' +
-          '<rect x="14" y="18" width="36" height="48" rx="3" fill="' + CARD + '" ' + S + '/>' +
-          '<path d="M20 30h22M20 37h18M20 44h22M20 51h14" fill="none" ' + S + ' opacity=".55"/>' +
-        '</g>' +
-        '<g transform="rotate(6 62 52)">' +
-          '<rect x="38" y="26" width="50" height="52" rx="3" fill="' + CARD + '" ' + S + '/>' +
-          '<path d="M38.8 26.8h48.4v8.4H38.8z" fill="' + HONEY + '"/>' +
-          '<path d="M38 35h50M38 46h50M38 57h50M38 68h50M55 35v43M71 35v43" fill="none" ' + S + ' opacity=".55"/>' +
-          '<rect x="56" y="47" width="14" height="9" fill="' + CORAL + '"/>' +
-        '</g>' +
-        '<circle cx="24" cy="72" r="11" fill="' + CARD + '" ' + S + '/>' +
-        '<path d="M24 65v7l5 3" fill="none" ' + S + '/>' +
-        '<path d="M70 6h22a9 9 0 0 1 0 18H82l-6 5v-5h-6a9 9 0 0 1 0-18z" fill="' + INK + '"/>' +
-        '<circle cx="73" cy="15" r="1.8" fill="' + CARD + '"/><circle cx="81" cy="15" r="1.8" fill="' + CARD + '"/><circle cx="89" cy="15" r="1.8" fill="' + CARD + '"/>' +
-        '<circle cx="99" cy="6" r="5" fill="' + RED + '" stroke="' + CARD + '" stroke-width="1.5"/>' +
-        '<path d="M99 3.5v3" stroke="' + CARD + '" stroke-width="1.5" stroke-linecap="round"/><circle cx="99" cy="8.6" r=".8" fill="' + CARD + '"/>' +
+        '<ellipse cx="60" cy="90" rx="40" ry="4.5" fill="' + SHADOW + '"/>' +
+        '<path class="tangle" d="M91.0 24.0 91.3 27.2 90.9 30.3 89.9 33.3 88.3 36.1 86.0 38.5 83.3 40.7 80.1 42.4 76.5 43.7 72.7 44.5 68.8 45.0 64.7 44.9 60.7 44.5 56.9 43.6 53.3 42.4 50.0 40.9 47.0 39.2 44.5 37.2 42.4 35.0 40.7 32.8 39.5 30.5 38.8 28.3 38.4 26.1 38.4 24.0 38.8 22.0 39.5 20.2 40.4 18.6 41.6 17.1 43.0 15.9 44.6 14.9 46.3 14.2 48.1 13.6 50.0 13.3 52.1 13.2 54.2 13.2 56.3 13.5 58.5 13.8 60.6 14.4 62.8 15.0 64.8 15.8 66.8 16.6 68.7 17.5 70.3 18.5 71.8 19.5 73.0 20.5 73.8 21.5 74.4 22.6 74.5 23.6 74.3 24.6 73.6 25.6 72.6 26.5 71.1 27.4 69.3 28.2 67.2 28.9 64.7 29.6 62.0 30.2 59.1 30.7 56.1 31.1 53.1 31.4 50.0 31.5 47.1 31.6 44.2 31.5 41.6 31.2 39.2 30.9 37.1 30.3 35.3 29.6 33.9 28.8 32.8 27.7 32.1 26.6 31.7 25.3 31.7 23.9 32.1 22.3 32.8 20.7 33.9 19.0 35.3 17.3 37.0 15.6 39.0 14.0 41.3 12.4 43.9 11.0 46.7 9.7 49.7 8.7 52.8 7.9 56.1 7.4 59.5 7.2 63.0 7.4 66.4 8.0 69.7 8.9 72.9 10.2 75.9 11.9 78.5 13.9 80.9 16.2 82.8 18.8 84.3 21.6 85.2 24.5 85.7 27.5 85.6 30.5 84.9 33.4 83.7 36.1 82.1 38.7 80.0 40.9 77.5 42.9 74.7 44.4 71.8 45.5 68.7 46.2 65.6 46.5 62.5 46.2 59.6 45.6 56.9 44.5 54.5 43.0 52.5 41.2 50.8 39.1 49.5 36.8 48.6 34.3 48.2 31.7 48.0 29.0 48.3 26.4 48.8 23.8 49.6 21.3 50.5 18.9 51.7 16.7 53.0 14.8 54.3 13.1 55.8 11.6 57.3 10.5 58.9 9.6 60.5 8.9 62.2 8.6 63.9 8.5 65.8 8.7 67.7 9.1 69.8 9.7 72.0 10.4 74.2 11.4 76.5 12.5 78.9 13.7 81.2 14.9 83.4 16.3 85.5 17.7 87.4 19.1 88.9 20.5 90.1 21.9 90.8 23.2 90.9 24.5 90.5 25.7 89.4 26.8 87.7 27.8 85.4 28.8 82.5 29.6 79.0 30.2 75.1 30.8 70.8 31.2 66.2 31.5 61.6 31.6 56.9 31.6 52.4 31.5 48.1 31.2 44.2 30.8 40.8 30.2 38.0 29.5 35.8 28.7 34.3 27.8 33.5 26.8 33.3 25.7 33.7 24.5 34.7 23.3 36.2 22.0 38.0 20.7 40.2 19.3 42.5 18.1 45.0 16.8 47.4 15.7 49.8 14.6 52.0 13.7 54.1 12.9 55.9 12.3 57.6 12.0 59.0 11.9 60.2 12.0 61.3 12.4 62.3 13.1 63.2 14.1 64.0 15.4 64.8 16.9 65.6 18.7 66.5 20.7 67.3 22.8 68.1 25.1 68.8 27.5 69.4 30.0 69.9 32.4 70.1 34.8 70.1 37.0 69.7 39.0 68.9 40.8 67.7 42.2 66.0 43.4 63.9 44.2 61.3 44.6 58.4 44.6 55.0 44.2 51.5 43.4 47.7 42.2 44.0 40.7 40.3 38.9 36.8 36.7 33.7 34.4 31.0 31.9 28.8 29.2 27.3 26.5 26.5 23.8 26.4 21.1 27.1 18.5 28.5 16.1 30.6 13.8 33.3 11.7 36.5 9.9 40.2 8.4 44.1 7.1 48.3 6.1 52.5 5.5 56.7 5.1 60.7 5.0 64.5 5.2 67.9 5.7 71.0 6.4 73.6 7.4 75.8 8.6 77.6 9.9 79.0 11.4 79.9 13.0 80.5 14.7 80.9 16.5 80.9 18.3 80.8 20.2 80.4 22.0 80.0 23.7 79.4 25.4 78.7 27.0 77.9 28.5 77.0 29.9 76.0 31.1 74.8 32.2 73.5 33.1 72.1 33.8 70.4 34.3 68.6 34.6 66.5 34.7 64.4 34.6 62.0 34.3 59.6 33.8 57.1 33.2 54.6 32.4 52.2 31.4 50.0 30.4 48.0 29.2 46.3 27.9 45.0 26.5 44.1 25.1 43.8 23.7 43.9 22.3 44.6 21.0 45.9 19.7 47.6 18.5 49.9 17.4 52.5 16.4 55.5 15.6 58.8 15.0 62.2 14.6 65.7 14.4 69.2 14.4 72.5 14.6 75.7 15.1 78.6 15.8 81.2 16.6 83.3 17.8 85.0 19.1 86.3 20.5 87.1 22.2 87.4 23.9 87.3 25.7 86.7 27.6 85.7 29.5 84.4 31.4 82.7 33.2 80.7 34.9 78.5 36.5 76.0 37.9 73.4 39.0 70.6 40.0 67.8 40.6 64.8 41.0 61.8 41.0 58.8 40.7 55.8 40.2 52.9 39.3 50.1 38.1 47.4 36.6 44.8 34.9 42.5 33.0 40.4 30.9 38.6 28.6 37.2 26.2 36.1 23.8 35.4 21.4 35.1 19.0 35.2 16.7 35.8 14.5 36.8 12.4 38.2 10.5 39.9 8.8 42.0 7.4 44.3 6.2 46.9 5.3 49.7 4.7 52.5 4.3 55.4 4.3 58.2 4.5 60.9 5.0 63.5 5.7 65.9 6.7 68.1 8.0 70.0 9.4 71.6 11.0 72.8 12.8 73.8 14.7 74.5 16.7 74.8 18.7 74.9 20.8 74.6 22.9 74.1 25.0 73.3 27.0 72.3 29.0 71.0 30.8 69.5 32.5 67.7 34.0 65.8 35.3 63.6 36.5 61.3 37.4 58.9 38.0 56.3 38.5 53.6 38.6 50.8 38.5 48.1 38.2 45.4 37.6 42.8 36.8 40.4 35.7 38.3 34.4 36.5 33.0 35.0 31.4 34.1 29.8 33.6 28.0 33.7 26.2 34.3 24.4 35.5 22.6 37.3 20.9 39.6 19.3 42.4 17.8 45.6 16.6 49.1 15.5 53.0 14.7 56.9 14.1 60.9 13.8 64.9 13.8 68.6 14.0 72.2 14.5 75.3 15.3 78.1 16.3 80.4 17.5 82.1 18.9 83.4 20.4 84.1 22.1 84.4 23.8 84.2 25.6 83.6 27.4 82.6 29.2 81.4 30.8 80.0 32.4 78.3 33.9 76.6 35.1 74.9 36.2 73.1 37.1 71.3 37.7 69.5 38.1 67.8 38.3 66.1 38.2 64.3 37.8 62.6 37.2 60.8 36.4 58.9 35.3 57.0 34.0 55.0 32.6 52.9 31.0 50.9 29.2 48.8 27.4 46.8 25.4 44.9 23.4 43.1 21.4 41.7 19.4 40.5 17.5 39.8 15.6 39.6 13.9 39.9 12.2 40.7 10.7 42.1 9.4 44.1 8.3 46.7 7.4 49.8 6.7 53.2 6.2 57.0 6.0 61.0 6.0 65.1 6.3 69.2 6.8 73.1 7.5 76.7 8.5 79.8 9.6 82.4 11.0 84.4 12.5 85.7 14.2 86.3 16.1 86.2 18.0 85.4 20.0" fill="none" stroke="' + INK + '" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M40 90C40 78 49 74 60 74S80 78 80 90z" fill="' + CARD + '" ' + S + '/>' +
+        '<path d="M46 82C41 73 43 64 50 59M74 82C79 73 77 64 70 59" fill="none" ' + S + '/>' +
+        '<circle cx="60" cy="61" r="10" fill="' + CARD + '" ' + S + '/>' +
+        '<circle cx="50" cy="59" r="3.2" fill="' + CARD + '" ' + S + '/><circle cx="70" cy="59" r="3.2" fill="' + CARD + '" ' + S + '/>' +
+        '<path d="M55.5 58.5l2 1M64.5 58.5l-2 1" fill="none" ' + S + '/>' +
+        '<circle cx="56.8" cy="61.6" r="1.1" fill="' + INK + '"/><circle cx="63.2" cy="61.6" r="1.1" fill="' + INK + '"/>' +
+        '<path d="M56 66.5q2-1.6 4 0t4 0" fill="none" ' + S + '/>' +
       '</svg>',
     // Bìa kẹp có danh sách đã tick và biểu đồ đi lên: có kế hoạch
     plan:
       '<svg viewBox="0 0 120 96" width="120" height="96">' +
-        '<ellipse cx="62" cy="88" rx="40" ry="4.5" fill="' + SAND + '"/>' +
+        '<ellipse cx="62" cy="88" rx="40" ry="4.5" fill="' + SHADOW + '"/>' +
         '<rect x="18" y="14" width="46" height="68" rx="4" fill="' + CARD + '" ' + S + '/>' +
-        '<rect x="31" y="9" width="20" height="10" rx="2.5" fill="' + HONEY + '" ' + S + '/>' +
-        '<rect x="25" y="29" width="8" height="8" rx="1.5" fill="' + CARD + '" ' + S + '/><path d="M26.5 33l2 2 3.5-4" fill="none" stroke="' + '#8E6A14' + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<rect x="25" y="44" width="8" height="8" rx="1.5" fill="' + CARD + '" ' + S + '/><path d="M26.5 48l2 2 3.5-4" fill="none" stroke="' + '#8E6A14' + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="31" y="9" width="20" height="10" rx="2.5" fill="' + INK + '" ' + S + '/>' +
+        '<rect x="25" y="29" width="8" height="8" rx="1.5" fill="' + CARD + '" ' + S + '/><path d="M26.5 33l2 2 3.5-4" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="25" y="44" width="8" height="8" rx="1.5" fill="' + CARD + '" ' + S + '/><path d="M26.5 48l2 2 3.5-4" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
         '<rect x="25" y="59" width="8" height="8" rx="1.5" fill="' + CARD + '" ' + S + '/>' +
         '<path d="M39 33h18M39 48h18M39 63h14" fill="none" ' + S + '/>' +
         '<rect x="70" y="36" width="34" height="46" rx="4" fill="' + INK + '"/>' +
-        '<rect x="76" y="64" width="5" height="12" rx="1" fill="' + HONEY + '"/>' +
-        '<rect x="84.5" y="58" width="5" height="18" rx="1" fill="' + HONEY + '"/>' +
-        '<rect x="93" y="50" width="5" height="26" rx="1" fill="' + HONEY + '"/>' +
-        '<path d="M76 56l8-7 5 3 9-9" fill="none" stroke="' + HONEY + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M93 43h5v5" fill="none" stroke="' + HONEY + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="76" y="64" width="5" height="12" rx="1" fill="' + CARD + '"/>' +
+        '<rect x="84.5" y="58" width="5" height="18" rx="1" fill="' + CARD + '"/>' +
+        '<rect x="93" y="50" width="5" height="26" rx="1" fill="' + CARD + '"/>' +
+        '<path d="M76 56l8-7 5 3 9-9" fill="none" stroke="' + CARD + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M93 43h5v5" fill="none" stroke="' + CARD + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '</svg>'
   };
 
@@ -572,7 +565,10 @@
       next.focus();
     });
     if (svcNarrowMq) {
-      var onChange = function () { selectService(state.svc, false); processMode(); forkMode(); };
+      var onChange = function () {
+        selectService(state.svc, false); processMode(); forkMode();
+        if (!svcNarrow()) closeSheet($('pj-sheet'), { instant: true, keepFocus: true });
+      };
       if (svcNarrowMq.addEventListener) svcNarrowMq.addEventListener('change', onChange);
       else if (svcNarrowMq.addListener) svcNarrowMq.addListener(onChange);
     }
@@ -843,15 +839,8 @@
     }
   };
 
-  // Làm việc với mình: danh sách bước bên trái, nội dung và hình minh họa của bước đang chọn bên phải.
+  // Làm việc với mình: danh sách bước bên trái, nội dung của bước đang chọn bên phải (chỉ chữ, không hình).
   // Thanh tiến trình dưới bước đang chọn chạy hết thì tự chuyển sang bước sau (dừng khi rê chuột vào khung).
-  var PROCESS_ART = [
-    'assets/illustrations/process/survey.svg',
-    'assets/illustrations/process/proposal.svg',
-    'assets/illustrations/process/requirements.svg',
-    'assets/illustrations/process/golive.svg'
-  ];
-  PROCESS_ART.forEach(function (src) { new Image().src = src; });
 
   function renderProcess(t) {
     var steps = t.process.steps;
@@ -981,17 +970,13 @@
       $('pp-title').textContent = shown(s.title);
       $('pp-text').textContent = shown(s.text);
       $('pp-get').textContent = shown(s.get);
-      $('pp-img').src = PROCESS_ART[i] || PROCESS_ART[0];
     };
     if (!animate || !motionOn) { apply(); return; }
-    // Đổi bước: nội dung mờ đi rồi hiện lại, hình trượt nhẹ vào
-    var body = document.querySelector('.pp-body'), art = document.querySelector('.pp-art');
-    var out = { duration: 180, easing: 'ease-in', fill: 'forwards' };
-    body.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], out);
-    art.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(' + (-10 * dir) + 'px)' }], out).onfinish = function () {
+    // Đổi bước: nội dung trượt ra theo hướng đi rồi trượt vào lại
+    var body = document.querySelector('.pp-body');
+    body.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(' + (-10 * dir) + 'px)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
       apply();
-      body.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
-      art.animate([{ opacity: 0, transform: 'translateX(' + (18 * dir) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      body.animate([{ opacity: 0, transform: 'translateX(' + (18 * dir) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
     };
   }
 
@@ -1008,48 +993,330 @@
     }
   }
 
-  function shot(img, size) {
-    var box = el('div', 'shot ' + size);
-    var empty = function () { box.replaceChildren(el('span', 'shot-empty', img.caption)); };
-    if (!img.src) { empty(); return box; }
-    var i = el('img');
-    i.src = img.src;
-    i.alt = shown(img.caption);
-    i.loading = 'lazy';
-    i.decoding = 'async';
-    i.addEventListener('error', empty);
-    box.appendChild(i);
+  // ---------- Dự án đã làm ----------
+  // Ảnh minh họa vẽ bằng HTML trên khung 646 x 438 (giống phần dịch vụ), thu nhỏ theo chỗ trống.
+  var PJ_TONE = { amber: 'is-amber', blue: 'is-blue', green: 'is-green' };
+  function pvTable(v) {
+    var table = el('div', 'pv-table');
+    table.style.gridTemplateColumns = v.widths;
+    v.cols.forEach(function (c) { table.appendChild(el('span', 'pv-th', c)); });
+    v.rows.forEach(function (r, i) {
+      var tone = PJ_TONE[v.tones[r[5]]];
+      var prog = el('span', 'pv-td pv-prog-cell');
+      var track = el('span', 'pv-prog');
+      var bar = el('i', r[4] >= 100 || tone === 'is-green' ? 'is-done' : '');
+      bar.style.width = r[4] + '%';
+      bar.style.setProperty('--d', i * 70 + 'ms');
+      track.appendChild(bar);
+      prog.append(track, el('small', null, r[4] + '%'));
+      var stc = el('span', 'pv-td');
+      stc.appendChild(pvPill(v.statuses[r[5]], tone));
+      table.append(el('span', 'pv-td pv-strong', r[0]), el('span', 'pv-td', r[1]), el('span', 'pv-td', r[2]), el('span', 'pv-td', r[3]), prog, stc);
+    });
+    return table;
+  }
+  function pvBoard(v) {
+    var board = el('div', 'pv-board');
+    var dots = ['', 'is-amber', 'is-green'];
+    v.columns.forEach(function (c, ci) {
+      var col = el('div', 'pv-col');
+      col.style.setProperty('--d', ci * 90 + 'ms');
+      var h = el('div', 'pv-col-head');
+      h.append(el('i', dots[ci] || ''), el('span', null, c.name), el('em', null, c.count));
+      col.appendChild(h);
+      c.cards.forEach(function (k) {
+        var card = el('div', 'pv-card' + (ci === v.columns.length - 1 ? ' is-done' : ''));
+        card.append(el('strong', null, k[0]), el('span', null, k[1]));
+        var foot = el('div', 'pv-card-foot');
+        foot.appendChild(el('small', null, k[2]));
+        if (ci === v.columns.length - 1) {
+          var ok = el('b', 'pv-card-ok');
+          ok.innerHTML = CHECK_SVG;
+          foot.appendChild(ok);
+        }
+        card.appendChild(foot);
+        if (typeof k[3] === 'number') {
+          var track = el('span', 'pv-prog');
+          var bar = el('i');
+          bar.style.width = k[3] + '%';
+          track.appendChild(bar);
+          card.appendChild(track);
+        }
+        col.appendChild(card);
+      });
+      board.appendChild(col);
+    });
+    return board;
+  }
+  function pvApp(p, v) {
+    var st = pvStage('app');
+    var w = pvWindow(v.url);
+    var side = el('div', 'pv-side');
+    var logo = el('div', 'pv-logo');
+    logo.append(el('span', 'pv-logo-mark', 'ABC'), el('strong', null, p.company));
+    side.appendChild(logo);
+    p.nav.forEach(function (n, i) {
+      var item = el('div', 'pv-nav' + (i === v.nav ? ' is-on' : ''));
+      item.append(navIcon(i), el('span', null, n));
+      if (i === 1) item.appendChild(el('b', 'pv-count', '5'));
+      side.appendChild(item);
+    });
+    var main = el('div', 'pv-main');
+    var head = el('div', 'pv-head');
+    head.append(el('strong', 'pv-title', v.title), el('span', 'pv-btn', v.button));
+    main.appendChild(head);
+    if (v.type === 'board') {
+      main.appendChild(pvBoard(v));
+    } else {
+      var tabs = el('div', 'pv-tabs');
+      v.filters.forEach(function (f, i) {
+        var x = el('span', i === 0 ? 'is-on' : null);
+        x.append(document.createTextNode(shown(f[0]) + ' '), el('em', null, f[1]));
+        tabs.appendChild(x);
+      });
+      main.append(tabs, pvTable(v));
+    }
+    w.body.append(side, main);
+    st.append(w.win, pvToast(v));
+    return st;
+  }
+
+  var SITE_ICONS = [
+    '<path d="M7 17L17 7M9 7h8v8"/>',
+    '<path d="M5 19L12 5l7 14M8.5 13h7"/>',
+    '<circle cx="12" cy="12" r="6"/>'
+  ];
+  function siteGear() {
+    var g = el('span', 'ps-gear');
+    g.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="11 8.9"/><circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="50" cy="50" r="10" fill="currentColor"/></svg>';
+    return g;
+  }
+  function siteBrand(p) {
+    var b = el('strong', 'ps-brand');
+    b.append(el('i'), document.createTextNode(shown(p.brand)));
+    return b;
+  }
+  function siteHero(p, mini) {
+    var hero = el('div', 'ps-hero' + (mini ? ' is-mini' : ''));
+    var tx = el('div', 'ps-hero-text');
+    tx.append(el('small', null, p.eyebrow), el('strong', null, p.heroTitle), el('span', null, p.heroText));
+    hero.append(tx, siteGear());
+    return hero;
+  }
+  function siteStats(p, n) {
+    var box = el('div', 'ps-stats');
+    p.stats.slice(0, n).forEach(function (s) {
+      var c = el('div');
+      c.append(el('strong', null, s[0]), el('span', null, s[1]));
+      box.appendChild(c);
+    });
     return box;
+  }
+  function siteServices(p) {
+    var box = el('div', 'ps-svcs');
+    p.services.forEach(function (s, i) {
+      var c = el('div', 'ps-svc');
+      var ic = el('span', 'ps-ico');
+      ic.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + SITE_ICONS[i % SITE_ICONS.length] + '</svg>';
+      c.append(ic, el('strong', null, s[0]), el('span', null, s[1]));
+      box.appendChild(c);
+    });
+    return box;
+  }
+  function pvSite(p) {
+    var st = pvStage('site');
+    var w = pvWindow(p.url);
+    var top = el('div', 'ps-top');
+    var nav = el('span', 'ps-nav');
+    p.nav.forEach(function (n) { nav.appendChild(el('span', null, n)); });
+    top.append(siteBrand(p), nav, el('span', 'ps-cta', p.cta));
+    w.body.append(top, siteHero(p), siteStats(p, 3), siteServices(p));
+    // Điện thoại: nội dung tự cuộn lên xuống liên tục như đang lướt xem
+    var phone = el('div', 'ps-phone');
+    var screen = el('div', 'ps-screen');
+    var inner = el('div', 'ps-scroll');
+    var ptop = el('div', 'ps-top');
+    ptop.append(siteBrand(p), el('span', 'ps-cta', p.ctaShort));
+    inner.append(ptop, siteHero(p, true), siteStats(p, 2), siteServices(p));
+    screen.appendChild(inner);
+    phone.append(el('span', 'ps-notch'), screen);
+    st.append(w.win, phone);
+    return st;
+  }
+
+  function pjStage(p) {
+    var pv = p.preview;
+    if (pv.kind === 'website') return pvSite(pv);
+    var i = Math.min(state.pjView[p.id] || 0, pv.views.length - 1);
+    return pvApp(pv, pv.views[i]);
+  }
+
+  // Phần chữ của một dự án. full = false: chỉ phần đầu (trên điện thoại, phần còn lại mở trong bảng nổi).
+  function pjText(t, p, titleId) {
+    var P = t.projects;
+    var frag = [];
+    var kick = el('p', 'pj-kicker');
+    kick.appendChild(el('span', 'pj-tag', p.tag));
+    if (shown(p.year)) kick.appendChild(el('span', 'pj-year', p.year));
+    var h = el('h3', 'pj-title', p.title);
+    if (titleId) h.id = titleId;
+    frag.push(kick, h, el('p', 'pj-label', P.needLabel), el('p', 'pj-need', p.need));
+    var more = el('div', 'pj-more');
+    if (p.steps && p.steps.length) {
+      var ol = el('ol', 'pj-steps');
+      p.steps.forEach(function (s, i) {
+        var li = el('li');
+        li.append(el('span', 'pj-num', String(i + 1)), el('span', null, s));
+        ol.appendChild(li);
+      });
+      more.append(el('p', 'pj-label', P.stepsLabel), ol);
+    }
+    if (p.facts && p.facts.length) {
+      var facts = el('dl', 'pj-facts');
+      p.facts.forEach(function (f) {
+        var c = el('div');
+        c.append(el('dt', null, f[0]), el('dd', null, f[1]));
+        facts.appendChild(c);
+      });
+      more.append(el('p', 'pj-label', P.resultLabel), facts);
+    }
+    if (shown(p.team)) more.append(el('p', 'pj-label', P.teamLabel), el('p', 'pj-team', p.team));
+    frag.push(more);
+    return frag;
   }
 
   function renderProjects(t) {
-    var anyShots = false;
-    fill('project-list', t.projects.items, function (p) {
-      var a = el('article', 'project');
-      // Ảnh chụp màn hình đang tắt; bật lại bằng "showProjectScreenshots": true trong content.json.
-      var imgs = data.showProjectScreenshots ? (p.images || []) : [];
-      if (imgs.length) { a.classList.add('has-shots'); anyShots = true; }
-      if (imgs[0]) a.appendChild(shot(imgs[0], 'shot-main'));
-      if (imgs.length > 1) {
-        var pair = el('div', 'shots-pair');
-        imgs.slice(1, 3).forEach(function (im) { pair.appendChild(shot(im, 'shot-small')); });
-        a.appendChild(pair);
+    var P = t.projects;
+    state.pjView = state.pjView || {};
+    fill('project-list', P.items, function (p, idx) {
+      var a = el('article', 'pj' + (idx % 2 ? ' is-flip' : ''));
+      a.dataset.id = p.id;
+      var media = el('div', 'pj-media');
+      var views = p.preview.views || [];
+      if (views.length > 1) {
+        var tabs = el('div', 'pj-tabs');
+        tabs.setAttribute('role', 'group');
+        tabs.setAttribute('aria-label', shown(P.screensLabel));
+        views.forEach(function (v, i) {
+          var b = el('button', 'pj-tab', v.tab);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String(i === (state.pjView[p.id] || 0)));
+          b.addEventListener('click', function () { pjAuto.stopped = true; pjShow(p.id, i); });
+          tabs.appendChild(b);
+        });
+        media.appendChild(tabs);
       }
-      var head = el('div', 'project-head');
-      if (shown(p.tag)) head.appendChild(el('span', 'project-tag', p.tag));
-      head.appendChild(el('h3', null, p.title));
-      var dl = el('dl', 'project-rows');
-      [['need', t.projects.needLabel], ['did', t.projects.didLabel], ['result', t.projects.resultLabel]].forEach(function (r) {
-        if (!shown(p[r[0]])) return;
-        var row = el('div', 'project-row' + (r[0] === 'result' ? ' is-result' : ''));
-        row.append(el('dt', null, r[1]), el('dd', null, p[r[0]]));
-        dl.appendChild(row);
-      });
-      a.append(head, dl);
+      var box = el('div', 'pj-shot');
+      box.setAttribute('aria-hidden', 'true');
+      box.appendChild(pjStage(p));
+      media.append(box, el('p', 'pj-caption', p.caption));
+      var info = el('div', 'pj-info');
+      info.append.apply(info, pjText(t, p));
+      var open = el('button', 'btn btn-ghost btn-pill pj-open', P.open);
+      open.type = 'button';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.addEventListener('click', function () { pjOpen(p.id, open); });
+      info.appendChild(open);
+      a.append(media, info);
+      if (views.length > 1) pjWatch(a);
       return a;
     });
-    // Ghi chú về bản demo chỉ hiện khi đang có ảnh dự án.
-    document.querySelector('[data-section="projects"] .note').hidden = !anyShots;
+    document.querySelectorAll('.pj-shot').forEach(fitStage);
+    // Bảng nổi đang mở lúc đổi ngôn ngữ: dựng lại chữ
+    if ($('pj-sheet').open) pjFillSheet(t);
+    pjSwitch(t);
+  }
+
+  // Đổi màn hình demo của một dự án (bấm nút hoặc tự chạy)
+  function pjShow(id, i) {
+    var p = T().projects.items.filter(function (x) { return x.id === id; })[0];
+    var card = document.querySelector('.pj[data-id="' + id + '"]');
+    if (!p || !card || (state.pjView[id] || 0) === i) return;
+    state.pjView[id] = i;
+    card.querySelectorAll('.pj-tab').forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+    var box = card.querySelector('.pj-shot');
+    var swap = function () { box.replaceChildren(pjStage(p)); fitStage(box); };
+    var old = box.firstElementChild;
+    if (motionOn && old && old.animate) {
+      old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
+        swap();
+        box.firstElementChild.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      };
+    } else {
+      swap();
+    }
+  }
+
+  // Tự chuyển màn hình demo mỗi 5 giây khi thẻ đang trên màn hình; dừng hẳn khi khách tự bấm, tạm dừng khi rê chuột vào.
+  var pjAuto = { stopped: false, timer: null, seen: {}, hover: {} };
+  var pjIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) { pjAuto.seen[e.target.dataset.id] = e.isIntersecting; });
+  }, { threshold: 0.4 }) : null;
+  function pjWatch(card) {
+    if (!pjIO) return;
+    pjIO.observe(card);
+    var id = card.dataset.id;
+    card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pjAuto.hover[id] = true; });
+    card.addEventListener('pointerleave', function () { pjAuto.hover[id] = false; });
+    card.addEventListener('focusin', function () { pjAuto.hover[id] = true; });
+    card.addEventListener('focusout', function () { pjAuto.hover[id] = false; });
+    if (pjAuto.timer) return;
+    pjAuto.timer = setInterval(function () {
+      if (!motionOn || pjAuto.stopped || document.hidden) return;
+      T().projects.items.forEach(function (p) {
+        var n = (p.preview.views || []).length;
+        if (n < 2 || !pjAuto.seen[p.id] || pjAuto.hover[p.id]) return;
+        pjShow(p.id, ((state.pjView[p.id] || 0) + 1) % n);
+      });
+    }, 5000);
+  }
+
+  // ---------- Bảng nổi chi tiết dự án (điện thoại) ----------
+  function pjFillSheet(t) {
+    var p = t.projects.items.filter(function (x) { return x.id === state.pjOpen; })[0] || t.projects.items[0];
+    var box = el('div', 'pj-sheet-content');
+    box.append.apply(box, pjText(t, p, 'pj-sheet-title'));
+    var ask = el('a', 'btn btn-solid btn-pill pj-ask', t.projects.ask);
+    ask.href = '#' + SECTION_IDS.contact[state.lang];
+    ask.dataset.goto = 'contact';
+    box.appendChild(ask);
+    $('pj-sheet-body').replaceChildren(box);
+    pjSwitch(t);
+  }
+  function pjSwitch(t) {
+    var sw = $('pj-switch');
+    fill('pj-switch', t.projects.items, function (p) {
+      var b = el('button', 'fork-switch-btn', p.short || p.tag);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(p.id === (state.pjOpen || t.projects.items[0].id)));
+      b.addEventListener('click', function () { pjPick(p.id); });
+      return b;
+    });
+    return sw;
+  }
+  function pjOpen(id, opener) {
+    state.pjOpen = id;
+    pjFillSheet(T());
+    openSheet($('pj-sheet'), opener);
+  }
+  function pjPick(id) {
+    if (id === state.pjOpen) return;
+    var ids = T().projects.items.map(function (x) { return x.id; });
+    var d = ids.indexOf(id) > ids.indexOf(state.pjOpen) ? 1 : -1;
+    state.pjOpen = id;
+    var body = $('pj-sheet-body');
+    var cur = body.firstElementChild;
+    if (motionOn && cur && cur.animate) {
+      pjSwitch(T());
+      cur.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-14 * d) + 'px)' }], { duration: 150, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
+        pjFillSheet(T());
+        body.scrollTop = 0;
+        body.firstElementChild.animate([{ opacity: 0, transform: 'translateX(' + (18 * d) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      };
+    } else {
+      pjFillSheet(T());
+      body.scrollTop = 0;
+    }
   }
 
   function renderAbout(t) {
@@ -1325,6 +1592,7 @@
     setupSheet($('svc-sheet'));
     setupSheet($('step-sheet'));
     setupSheet($('fork-sheet'));
+    setupSheet($('pj-sheet'));
     setupStepSheet();
     setupMotion();
     // Tới phần liên hệ cuối trang (đã có sẵn các ô Zalo / điện thoại / email) thì ẩn nút nổi để không bị trùng
