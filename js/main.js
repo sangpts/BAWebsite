@@ -479,6 +479,7 @@
   function render() {
     var t = T();
     renderStatic(t);
+    syncFlowLabel(false);
     renderFork(t);
     renderStats(t);
     renderServices(t);
@@ -502,6 +503,23 @@
         if (n.animate) n.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
       });
     }
+  }
+
+  // ---------- Dòng chữ trên khay luồng ở đầu trang ----------
+  // Mảnh giấy còn rời rạc: câu "Hiện tại". Đã gom vào khay: câu "Sau khi sắp xếp".
+  // Máy tắt chuyển động thì khay luôn đầy nên luôn là câu "Sau".
+  var flowGathered = true;
+  function syncFlowLabel(animate) {
+    var node = $('flow-label'), h = T().hero;
+    var txt = shown(flowGathered ? h.flowLabel : (h.flowLabelBefore || h.flowLabel));
+    node._want = txt;
+    if (node.textContent === txt) return;
+    if (!animate || !motionOn || !node.animate) { node.textContent = txt; return; }
+    node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
+      if (node._want !== txt) return;
+      node.textContent = txt;
+      node.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+    };
   }
 
   // ---------- Mở / thu nội dung cho mượt ----------
@@ -559,12 +577,12 @@
       var n = 0;
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        e.target.style.animationDelay = Math.min(n, 5) * 90 + 'ms';
+        e.target.style.animationDelay = Math.min(n, 3) * 60 + 'ms';
         e.target.classList.add('is-in');
         io.unobserve(e.target);
         n++;
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
+    }, { rootMargin: '0px 0px 12% 0px' });
     items.forEach(function (it) { it.setAttribute('data-reveal', ''); io.observe(it); });
     document.documentElement.classList.add('motion');
     var pbox = document.querySelector('.process-box');
@@ -582,8 +600,10 @@
     var scatter = document.querySelector('.hero-scatter');
     if (!flowBox || !scatter || !Element.prototype.animate) return;
     flowBox.classList.add('is-waiting');
+    flowGathered = false;
+    syncFlowLabel(false);
     var slots = flowBox.querySelectorAll('.flow li');
-    var FLY = 900, GAP = 160, FIRST = 1300, HOLD_TOGETHER = 3200, HOLD_APART = 2200;
+    var FLY = 650, GAP = 100, HOLD_TOGETHER = 2600, HOLD_APART = 1600;
     var EASE = 'cubic-bezier(.55,0,.25,1)';
     var token = 0, running = false, visible = false, flyers = [];
 
@@ -637,11 +657,14 @@
           later(function () { p.slot.classList.add('is-placed'); }, FLY * 0.74);
         }, i * GAP);
       });
+      later(function () { flowGathered = true; syncFlowLabel(true); }, (list.length - 1) * GAP + FLY * 0.8);
       later(scatterBack, (list.length - 1) * GAP + FLY + HOLD_TOGETHER);
     }
 
     function scatterBack() {
       var list = pairs().reverse();
+      flowGathered = false;
+      syncFlowLabel(true);
       list.forEach(function (p, i) {
         later(function () {
           var f = flyer(p), t = token;
@@ -660,23 +683,29 @@
       later(gather, (list.length - 1) * GAP + FLY + HOLD_APART);
     }
 
+    // Vừa mở trang: chờ chút cho người xem thấy cảnh rối. Lướt tới: chạy gần như ngay.
+    var opened = Date.now();
+    function firstDelay() { return Math.max(250, 900 - (Date.now() - opened)); }
+
     function reset() {
       token++;
       flyers.forEach(function (f) { f.remove(); });
       flyers = [];
       scatter.querySelectorAll('.hero-chip').forEach(function (c) { c.style.visibility = ''; });
       slots.forEach(function (s) { s.classList.remove('is-placed'); });
+      flowGathered = false;
+      syncFlowLabel(false);
     }
     function update() {
       var on = visible && !document.hidden;
-      if (on && !running) { running = true; token++; later(gather, FIRST); }
+      if (on && !running) { running = true; token++; later(gather, firstDelay()); }
       else if (!on && running) { running = false; reset(); }
     }
 
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
       update();
-    }, { threshold: 0.6 }).observe(flowBox.querySelector('.flow'));
+    }, { threshold: 0.25 }).observe(flowBox.querySelector('.flow'));
     document.addEventListener('visibilitychange', update);
   }
 

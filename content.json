@@ -42,27 +42,28 @@
       "hero": {
         "role": "IT - Business Analyst",
         "title": "Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay.",
-        "text": "Bạn kể cách đang làm, mình khảo sát rồi làm phần mềm theo đúng quy trình của bạn: ít nhập tay, số liệu khớp, báo cáo tự ra. Bạn có đề xuất và báo giá rõ ràng trước khi bắt đầu.",
+        "text": "Mình khảo sát cách bạn đang làm, rồi xây hệ thống theo đúng quy trình đó. Ít nhập tay, số liệu khớp, báo cáo tự ra. Có đề xuất và báo giá rõ ràng trước khi bắt đầu.",
         "ctaPrimary": "Nhận báo giá",
         "ctaSecondary": "Xem dịch vụ",
         "titleMain": "Hệ thống, website và báo cáo",
         "titleSub": "để shop, xưởng bớt việc làm tay.",
-        "flowLabel": "Sau khi sắp xếp, mọi thứ chạy thành một luồng"
+        "flowLabelBefore": "Hiện tại: dữ liệu mỗi nơi một ít, không ai nắm hết",
+        "flowLabel": "Sau khi sắp xếp: dùng chung một phần mềm, theo cùng một quy trình"
       },
       "fork": {
         "title": "Bạn đang ở phía nào?",
-        "subtitle": "Chọn một bên, mình nói tiếp cho đúng chuyện của bạn.",
+        "subtitle": "Chọn tình huống giống bạn nhất để xem mình bắt đầu từ đâu.",
         "firstStepTitle": "Bước đầu tiên",
         "options": [
           {
             "id": "stress",
             "cardTitle": "Mình đang rối quá",
             "cardText": "Việc ngày càng nhiều, số liệu không khớp, ai cũng chạy đến hỏi mình.",
-            "answerTitle": "Hít một hơi đã. Chuyện này gỡ được.",
-            "answerText": "Thường không phải do mọi người làm sai, mà do công việc đã lớn hơn cái file Excel lúc đầu. Mình sẽ nghe bạn kể, tìm chỗ đang kẹt nhất và gỡ chỗ đó trước. Không cần làm lại mọi thứ cùng một lúc.",
+            "answerTitle": "Bình tĩnh, chuyện này gỡ được.",
+            "answerText": "Thường không phải do ai làm sai, mà vì công việc đã vượt quá file Excel ban đầu. Mình tìm chỗ kẹt nhất và gỡ trước, không cần làm lại mọi thứ cùng lúc.",
             "listTitle": "Nghe có quen không?",
             "list": [
-              "Mỗi người giữ một file Excel, số không ai khớp ai",
+              "Mỗi người một file Excel, số liệu không khớp",
               "Muốn biết tồn kho phải gọi điện xuống kho",
               "Cuối tháng làm báo cáo mất mấy ngày",
               "Đơn hàng nằm trong Zalo và trong đầu một người"
@@ -88,9 +89,9 @@
           {
             "id": "plan",
             "cardTitle": "Mình có kế hoạch rồi",
-            "cardText": "Ý tưởng đang hừng hực, giờ cần một người làm cùng cho ra hình ra dạng.",
-            "answerTitle": "Hay đấy! Kể mình nghe kế hoạch đi.",
-            "answerText": "Lúc đang hào hứng là lúc dễ muốn làm mọi thứ cùng lúc. Mình sẽ cùng bạn chọn phần nào cần có trước, làm gọn để chạy được sớm, phần còn lại thêm dần sau.",
+            "cardText": "Đã có ý tưởng, cần người cùng làm cho ra sản phẩm.",
+            "answerTitle": "Hay đấy, kể mình nghe kế hoạch nhé.",
+            "answerText": "Lúc hào hứng thường muốn làm mọi thứ cùng lúc. Mình cùng bạn chọn phần cần có trước, làm gọn để dùng sớm, phần còn lại bổ sung dần.",
             "listTitle": "Bạn đang tính chuyện nào?",
             "list": [
               "Mở shop và cần website trước ngày ra mắt",
@@ -98,7 +99,7 @@
               "Cần báo cáo rõ ràng cho buổi họp sắp tới",
               "Công ty dùng Microsoft 365 và muốn tự động việc duyệt"
             ],
-            "firstStep": "Gửi mình bản kế hoạch, vài dòng ghi chú cũng được. Mình sẽ đề xuất làm gì trước, bao lâu và chi phí bao nhiêu.",
+            "firstStep": "Gửi mình kế hoạch, vài dòng ghi chú cũng được. Mình gửi lại đề xuất: làm gì trước, bao lâu, chi phí bao nhiêu.",
             "cta": "Kể mình nghe kế hoạch",
             "pathIntro": "Với kế hoạch của bạn, mình gợi ý bắt đầu như thế này:",
             "suggestedPath": [
@@ -108,11 +109,11 @@
               },
               {
                 "service": "website",
-                "why": "có mặt trên mạng sớm để khách biết đến bạn ngay từ ngày đầu."
+                "why": "lên website sớm để khách biết đến bạn từ ngày đầu."
               },
               {
                 "service": "powerplatform",
-                "why": "khi việc nhiều lên, cho máy tự lo phần duyệt và thông báo."
+                "why": "khi việc nhiều lên, tự động hóa việc duyệt và thông báo."
               }
             ]
           }
@@ -148,7 +149,7 @@
       },
       "services": {
         "title": "Dịch vụ",
-        "intro": "Mỗi việc một khác nên mình báo giá sau khi khảo sát. Bạn biết rõ phạm vi, thời gian và chi phí trước khi quyết định.",
+        "intro": "Báo giá sau khảo sát, ghi rõ phạm vi, thời gian và chi phí để bạn cân nhắc trước khi quyết định.",
         "whenLabel": "Khi nào cần",
         "getLabel": "Bạn nhận được",
         "items": [
@@ -157,7 +158,7 @@
             "title": "Hệ thống quản lý đơn hàng, sản xuất, kho",
             "when": "Đơn hàng, tồn kho đang theo dõi bằng Excel, giấy, Zalo, hay sai và khó tìm.",
             "get": "Phần mềm chạy trên web, làm theo quy trình xưởng của bạn, phân quyền theo bộ phận, kèm hướng dẫn sử dụng.",
-            "summary": "Thay Excel, giấy, Zalo bằng một phần mềm làm theo quy trình xưởng bạn.",
+            "summary": "Gom đơn hàng, sản xuất, kho về một hệ thống, thay cho Excel, giấy tờ và Zalo.",
             "fit": "Hợp với xưởng sản xuất",
             "tools": []
           },
@@ -166,7 +167,7 @@
             "title": "Website cho shop",
             "when": "Mới mở shop, đang bán qua Facebook hay sàn và muốn có trang riêng để khách tin hơn.",
             "get": "Website giới thiệu và sản phẩm, xem tốt trên điện thoại, có hướng dẫn để tự sửa chữ và ảnh.",
-            "summary": "Trang riêng cho shop, xem tốt trên điện thoại, bạn tự sửa nội dung được.",
+            "summary": "Website riêng, hiển thị tốt trên điện thoại, tự cập nhật nội dung được.",
             "fit": "Hợp với shop, cửa hàng",
             "tools": []
           },
@@ -175,7 +176,7 @@
             "title": "Viết tài liệu và vẽ quy trình",
             "when": "Định làm phần mềm (tự làm hay thuê bên khác) nhưng chưa rõ cần những gì.",
             "get": "Tài liệu yêu cầu (BRD, SRS) rõ ràng để giao cho bên lập trình, kèm kế hoạch và theo dõi tiến độ.",
-            "summary": "BRD, SRS, user story, sơ đồ quy trình và hướng dẫn sử dụng. Viết rõ để đội lập trình làm đúng, người dùng làm theo được.",
+            "summary": "BRD, SRS, user story, sơ đồ quy trình, hướng dẫn sử dụng. Đội lập trình làm đúng, người dùng dễ làm theo.",
             "fit": "Hợp với công ty, đội phần mềm cần thêm BA",
             "tools": []
           },
@@ -184,7 +185,7 @@
             "title": "Báo cáo tự động (Power BI)",
             "when": "Cuối tháng mất nhiều ngày tổng hợp số, sếp hỏi số phải chờ.",
             "get": "Báo cáo biểu đồ lấy từ dữ liệu bạn đang có, tự cập nhật theo lịch.",
-            "summary": "Số liệu tự cập nhật, không phải ngồi tổng hợp tay cuối tháng.",
+            "summary": "Số liệu tự cập nhật, không còn tổng hợp tay mỗi cuối tháng.",
             "fit": "Hợp với chủ doanh nghiệp, người quản lý",
             "tools": [
               "power-bi"
@@ -195,7 +196,7 @@
             "title": "App nội bộ trên Microsoft 365",
             "when": "Công ty đã dùng Microsoft 365, việc duyệt mua hàng, đề xuất vẫn làm qua email hoặc giấy.",
             "get": "App dùng trên điện thoại và máy tính, tự chuyển duyệt và gửi thông báo, dữ liệu lưu trên SharePoint.",
-            "summary": "Duyệt mua hàng, đề xuất chạy trên điện thoại, không cần giấy tờ.",
+            "summary": "Đề xuất, duyệt mua hàng ngay trên điện thoại, không cần giấy tờ.",
             "fit": "Hợp với công ty đang dùng Microsoft 365",
             "tools": [
               "power-apps",
@@ -208,7 +209,7 @@
             "title": "Sửa và làm file Excel",
             "when": "File chạy chậm, công thức rối, chỉ một người hiểu.",
             "get": "File gọn, công thức rõ ràng, hoặc file mới làm đúng việc bạn cần, kèm hướng dẫn.",
-            "summary": "File chậm, công thức rối thành file gọn, ai cũng dùng được.",
+            "summary": "Sửa file chậm, công thức rối thành file gọn gàng, dễ dùng.",
             "fit": "Hợp với ai đang làm việc nhiều trên Excel",
             "tools": [
               "excel"
@@ -216,11 +217,11 @@
           }
         ],
         "badge": "Gợi ý cho bạn",
-        "notSure": "Chưa chắc cần cái nào? Kể mình nghe"
+        "notSure": "Chưa biết chọn gì? Nhắn mình"
       },
       "projects": {
-        "title": "Việc mình đã làm cho khách",
-        "intro": "Tên khách được giữ kín. Mỗi việc gồm khách cần gì, mình làm gì và kết quả ra sao.",
+        "title": "Dự án đã làm",
+        "intro": "Tên khách hàng được giữ kín.",
         "note": "Ảnh chụp từ bản demo với công ty giả định Cơ khí ABC. Không chứa dữ liệu hay thông tin của khách hàng thật.",
         "items": [
           {
@@ -242,8 +243,8 @@
             ],
             "tag": "Hệ thống quản lý",
             "need": "Một hệ thống quản lý chung cho cả xưởng, chạy theo đúng quy trình của từng phòng ban.",
-            "did": "Lấy yêu cầu từ giám đốc và giám đốc tài chính, khảo sát từng phòng ban tại xưởng, viết BRD và SRS để duyệt, xây hệ thống, demo và đưa vào dùng lần lượt từng phòng.",
-            "result": "Đang được hơn 10 người dùng hằng ngày. Làm trong 6 tháng (03 đến 09/2026), nhóm 3 người."
+            "did": "Lấy yêu cầu từ giám đốc và giám đốc tài chính, khảo sát từng phòng ban tại xưởng, viết BRD và SRS để duyệt, xây hệ thống, demo rồi go-live lần lượt từng phòng.",
+            "result": "Hơn 10 người dùng hằng ngày. Hoàn thành trong 6 tháng (03 đến 09/2026), nhóm 3 người."
           },
           {
             "id": "company-website",
@@ -264,7 +265,7 @@
             ],
             "tag": "Website",
             "need": "Một website để giới thiệu công ty với khách hàng.",
-            "did": "Làm trọn gói một mình: bố cục, nội dung, rồi đưa lên mạng."
+            "did": "Tự làm trọn gói, từ bố cục, nội dung đến khi đưa lên mạng."
           }
         ],
         "needLabel": "Khách cần",
@@ -273,26 +274,26 @@
       },
       "process": {
         "title": "Làm việc với mình",
-        "subtitle": "Làm rõ trước, làm sau. Ở mỗi bước bạn đều có thứ cầm trong tay.",
+        "subtitle": "Làm rõ trước, làm sau. Bước nào cũng có kết quả cụ thể.",
         "steps": [
           {
-            "title": "Hỏi và xem tận nơi",
-            "text": "Mình hỏi khá nhiều, xem mọi người đang làm ra sao, chỗ nào hay bị kẹt.",
-            "get": "Bức tranh rõ chỗ nào đang kẹt"
+            "title": "Khảo sát tận nơi",
+            "text": "Trao đổi, xem từng người làm việc thế nào và chỗ nào hay bị kẹt.",
+            "get": "Bản tổng hợp hiện trạng"
           },
           {
             "title": "Gửi đề xuất",
-            "text": "Ghi rõ làm những gì, bao lâu, bao nhiêu tiền. Bạn đồng ý rồi mới bắt đầu.",
+            "text": "Nêu rõ phạm vi, thời gian và chi phí. Bạn đồng ý thì mới bắt đầu.",
             "get": "Đề xuất kèm báo giá"
           },
           {
-            "title": "Viết yêu cầu rồi mới làm",
-            "text": "Tài liệu yêu cầu để hai bên hiểu giống nhau. Xong phần nào, người dùng thử phần đó.",
+            "title": "Viết yêu cầu, rồi xây dựng",
+            "text": "Chốt tài liệu yêu cầu để hai bên hiểu như nhau. Xong phần nào, người dùng thử phần đó.",
             "get": "Tài liệu yêu cầu, bản chạy thử"
           },
           {
             "title": "Go-live (chạy thật) và theo dõi vận hành",
-            "text": "Đưa vào dùng, hướng dẫn sử dụng, rồi vẫn theo thêm để sửa những chỗ chưa ổn.",
+            "text": "Đưa vào sử dụng, hướng dẫn người dùng và theo dõi để chỉnh những chỗ chưa ổn.",
             "get": "Go-live, hướng dẫn sử dụng"
           }
         ],
@@ -302,7 +303,7 @@
       "contactSection": {
         "title1": "Hãy kể cho mình nghe",
         "title2": "câu chuyện của bạn",
-        "text": "Bạn chưa cần biết mình cần phần mềm gì. Cứ kể đang kẹt ở đâu hay đang muốn làm gì, phần tìm ra cách là việc của mình. Nếu chưa cần tới phần mềm, mình cũng sẽ nói thật.",
+        "text": "Không cần biết trước phải làm phần mềm gì. Cứ kể đang kẹt ở đâu hoặc muốn làm gì, tìm cách giải quyết là việc của mình. Nếu chưa cần phần mềm, mình sẽ nói thẳng.",
         "listening": "Sang đang nghe đây",
         "emailSubject": "Câu chuyện của mình",
         "samplesTitle": "Tin nhắn mẫu, để bạn biết nên kể gì",
@@ -322,13 +323,13 @@
             "sang": "Hay quá. Bạn gửi mình vài website bạn thích và danh sách sản phẩm, mình làm đề xuất phạm vi và chi phí để bạn xem trước."
           }
         ],
-        "afterFirst": "Sau tin nhắn đầu tiên: một cuộc gọi ngắn, rồi mình gửi đề xuất. Bạn đồng ý rồi mình mới bắt đầu làm.",
+        "afterFirst": "Sau tin nhắn đầu tiên là một cuộc gọi ngắn, rồi mình gửi đề xuất. Bạn đồng ý thì mới bắt đầu.",
         "footer": "© 2026 Phùng Tấn Sang. Cảm ơn bạn đã ghé qua.",
         "stepsTitle": "Chỉ cần kể 3 ý",
         "steps": [
-          "Bạn làm ngành gì, khoảng bao nhiêu người",
-          "Việc gì bạn muốn tối ưu nhất",
-          "Bạn muốn mọi thứ chạy thế nào"
+          "Ngành nghề và quy mô",
+          "Việc muốn tối ưu nhất",
+          "Kết quả bạn mong muốn"
         ],
         "channelsTitle": "Nhắn hoặc gọi mình qua kênh bạn quen",
         "zaloName": "Zalo",
@@ -401,7 +402,7 @@
         ],
         "journeySub": "Từ ngày vào đại học tới giờ, mình chưa ngừng học.",
         "cardTitle": "Người sẽ làm cùng bạn",
-        "cardText": "Mình là Sang, IT - Business Analyst, khoảng 4 năm làm hệ thống trong doanh nghiệp, phần lớn ở nhà máy. Mình tin phần mềm tốt bắt đầu từ việc hiểu đúng bạn cần gì, nên lúc nào mình cũng hỏi, nghe và xem tận nơi trước khi làm.",
+        "cardText": "Mình là Sang, IT - Business Analyst với hơn 4 năm xây hệ thống cho doanh nghiệp, phần lớn trong nhà máy. Với mình, phần mềm tốt bắt đầu từ việc hiểu đúng nhu cầu, nên mình luôn hỏi kỹ và xem tận nơi trước khi làm.",
         "chips": [
           "~4 năm, 3 năm trong sản xuất",
           "ERP, MES, Power Platform, Power BI, Excel",
@@ -413,15 +414,15 @@
       "stats": [
         {
           "value": "+4 năm",
-          "text": "làm hệ thống doanh nghiệp, 3 năm trong nhà máy"
+          "text": "xây hệ thống cho doanh nghiệp, 3 năm trong nhà máy"
         },
         {
           "value": "+10 người",
-          "text": "đang dùng hằng ngày hệ thống mình làm cho một xưởng"
+          "text": "dùng hằng ngày hệ thống mình xây cho một xưởng"
         },
         {
           "value": "6 tháng",
-          "text": "từ khảo sát đến go-live, đưa vào dùng từng phòng ban"
+          "text": "từ khảo sát đến go-live, triển khai lần lượt từng phòng ban"
         }
       ]
     },
@@ -455,7 +456,8 @@
         "ctaSecondary": "See services",
         "titleMain": "Systems, websites and reports",
         "titleSub": "so shops and workshops do less by hand.",
-        "flowLabel": "Once it's sorted, everything runs in one flow"
+        "flowLabelBefore": "Now: bits of data everywhere, no one sees the whole picture",
+        "flowLabel": "After sorting: one shared software, one process"
       },
       "fork": {
         "title": "Which side are you on?",

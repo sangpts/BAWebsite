@@ -215,10 +215,12 @@ h3 { letter-spacing: 0; }
 
 /* Dải số liệu */
 .stats { list-style: none; margin: 0 auto; padding-top: 30px; padding-bottom: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.stat { display: flex; align-items: baseline; gap: 14px; padding: 0 26px; }
+/* Số lớn nằm trên, chữ mô tả bên dưới: ba số luôn cùng một hàng, mô tả cùng một mép trái */
+.stat { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 32px; }
+.stat:first-child { padding-left: 0; }
 .stat + .stat { border-left: 1px solid var(--rule); }
 .stat-value { flex: none; font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); white-space: nowrap; }
-.stat-text { flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.stat-text { min-width: 0; max-width: 30ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 /* Bạn đang ở phía nào */
 .fork-cards {
@@ -830,6 +832,30 @@ h3 { letter-spacing: 0; }
   .about-card { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; }
   .project-row { grid-template-columns: minmax(0, 1fr); }
   .section-head { align-items: flex-start; }
+  /* Điện thoại: link "Chưa biết chọn gì?" xuống dưới danh sách dịch vụ */
+  .sec-services .section { display: flex; flex-direction: column; align-items: flex-start; }
+  .sec-services .section-head { display: contents; }
+  .sec-services .svc-grid { align-self: stretch; }
+  .sec-services .services-ask { order: 2; margin-top: 28px; }
+  /* Điện thoại: thẻ dịch vụ thành dạng danh sách gọn để nhìn được tổng quan */
+  .svc-grid { margin-top: 28px; gap: 10px; }
+  .svc-card {
+    grid-row: auto;
+    grid-template-rows: auto;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+  .svc-icon { grid-column: 1; grid-row: 1 / span 2; height: 36px; padding-top: 2px; }
+  .svc-icon img { width: 30px; height: 30px; }
+  .svc-icon img.line-ico { width: 28px; height: 28px; }
+  .svc-card h3 { grid-column: 2; align-self: start; margin-top: 0; font-size: 17px; line-height: 1.35; }
+  .svc-text { grid-column: 2; margin-top: 0; font-size: 14px; line-height: 1.5; }
+  .svc-fit-row { display: none; }
+  .service-badge { position: static; grid-column: 2; justify-self: start; margin-bottom: 4px; }
 }
 
 /* Điện thoại */
@@ -844,7 +870,8 @@ h3 { letter-spacing: 0; }
   .hero-flow { margin-top: 52px; }
   .actions .btn-pill { padding: 0 20px; font-size: 15px; }
   .actions { gap: 10px; padding-right: 0; }
-  .flow-label { font-size: 14px; padding: 0 44px; }
+  /* Hai câu trên khay dài ngắn khác nhau: giữ sẵn chỗ 2 dòng để khay không nhảy khi đổi câu */
+  .flow-label { font-size: 14px; line-height: 1.6; padding: 0 8px; min-height: 3.2em; }
   .flow li { padding: 9px 10px; font-size: 15px; gap: 10px; }
   .contact-inner { padding-top: 72px; }
   .compose, .samples { padding: 22px 18px; }
@@ -853,7 +880,7 @@ h3 { letter-spacing: 0; }
   .fork-answer { padding: 22px 20px; }
   .fork-answer-side { padding: 22px 20px; }
   .answer-title { font-size: 21px; }
-  .svc-card { padding: 26px 24px; }
+  .svc-card { padding: 14px 16px; }
   .project-head { padding: 22px 20px 18px; }
   .project-row { padding: 16px 20px; }
   .journey li { grid-template-columns: minmax(0, 1fr); }
@@ -885,20 +912,20 @@ h3 { letter-spacing: 0; }
 }
 
 /* ---------- Hiệu ứng chuyển động (chỉ bật khi JS thêm .motion, tức máy không yêu cầu giảm chuyển động) ---------- */
-@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 /* Lướt tới đâu, chữ và thẻ nổi lên tới đó; 'backwards' để sau khi xong, hiệu ứng rê chuột của thẻ vẫn chạy bình thường */
 .motion [data-reveal]:not(.is-in) { opacity: 0; }
-.motion [data-reveal].is-in { animation: rise .75s cubic-bezier(.2, .7, .2, 1) backwards; }
+.motion [data-reveal].is-in { animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
 /* Phần đầu trang hiện lần lượt khi vừa mở */
 .motion .hero-inner > h1,
 .motion .hero-inner > .hero-lead,
 .motion .hero-inner > .actions,
-.motion .hero-flow .flow-label { animation: rise .8s cubic-bezier(.2, .7, .2, 1) backwards; }
-.motion .hero-inner > .hero-lead { animation-delay: .1s; }
-.motion .hero-inner > .actions { animation-delay: .2s; }
-.motion .hero-flow .flow-label { animation-delay: .35s; }
+.motion .hero-flow .flow-label { animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+.motion .hero-inner > .hero-lead { animation-delay: .06s; }
+.motion .hero-inner > .actions { animation-delay: .12s; }
+.motion .hero-flow .flow-label { animation-delay: .18s; }
 /* Ô "chạy thành một luồng" ban đầu chỉ có khung trống; mấy mảnh giấy rời bay vào thì từng ô mới hiện */
 .motion .flow li { transition: background .35s ease, box-shadow .35s ease, outline-color .35s ease; }
 .motion .flow li > * { transition: opacity .35s ease, transform .35s ease; }
@@ -911,10 +938,10 @@ h3 { letter-spacing: 0; }
 /* Bản sao của mảnh giấy đang bay */
 .chip-flyer { position: absolute; z-index: 60; margin: 0; pointer-events: none; animation: none !important; }
 /* Mấy mảnh giấy rời trôi lơ lửng, mỗi mảnh một nhịp */
-.motion .hero-chip { animation: fade-in .9s ease .3s backwards, drift 6s ease-in-out 1.2s infinite; }
-.motion .hero-chip.c2 { animation-duration: .9s, 7s; animation-delay: .4s, 1.6s; }
-.motion .hero-chip.c3 { animation-duration: .9s, 6.5s; animation-delay: .5s, 2s; }
-.motion .hero-chip.c4 { animation-duration: .9s, 7.5s; animation-delay: .6s, 1.4s; }
+.motion .hero-chip { animation: fade-in .5s ease .1s backwards, drift 6s ease-in-out .8s infinite; }
+.motion .hero-chip.c2 { animation-duration: .5s, 7s; animation-delay: .15s, 1.2s; }
+.motion .hero-chip.c3 { animation-duration: .5s, 6.5s; animation-delay: .2s, 1.6s; }
+.motion .hero-chip.c4 { animation-duration: .5s, 7.5s; animation-delay: .25s, 1s; }
 /* Thẻ dịch vụ nhấc lên khi rê chuột */
 @media (hover: hover) {
   .svc-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -28px rgba(30, 31, 34, .45); }
