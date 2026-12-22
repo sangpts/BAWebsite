@@ -30,7 +30,8 @@
         "fabPhone": "Gọi cho Sang: 0355 381 362",
         "barZalo": "Zalo",
         "barPhone": "Gọi",
-        "barEmail": "Email"
+        "barEmail": "Email",
+        "close": "Đóng"
       },
       "nav": {
         "name": "Phùng Tấn Sang",
@@ -39,7 +40,7 @@
         "projects": "Dự án",
         "about": "Về mình",
         "contact": "Liên hệ",
-        "tagline": "Nhận làm phần mềm, website, báo cáo",
+        "tagline": "Freelance phần mềm, website, báo cáo",
         "cta": "Nhận báo giá"
       },
       "hero": {
@@ -48,10 +49,43 @@
         "text": "Mình khảo sát cách bạn đang làm, rồi làm phần mềm theo đúng quy trình đó. Ít nhập tay, số liệu khớp, báo cáo tự ra. Có đề xuất và báo giá rõ ràng trước khi bắt đầu.",
         "ctaPrimary": "Nhận báo giá",
         "ctaSecondary": "Xem dịch vụ",
+        "badge": "Nhận dự án trọn gói",
         "titleMain": "Phần mềm, website và báo cáo",
-        "titleSub": "để shop, xưởng bớt việc làm tay.",
-        "flowLabelBefore": "Hiện tại: dữ liệu mỗi nơi một ít, không ai nắm hết",
-        "flowLabel": "Sau khi sắp xếp: dùng chung một phần mềm, theo cùng một quy trình"
+        "titleSub": "cho shop, xưởng",
+        "art": {
+          "url": "quanly.congtyabc.vn",
+          "kpis": [
+            [
+              "Doanh thu",
+              "1,2 tỷ",
+              "+12%"
+            ],
+            [
+              "Đơn hàng",
+              "348",
+              "+8%"
+            ],
+            [
+              "Tồn kho",
+              "1.240",
+              "Khớp"
+            ]
+          ],
+          "statuses": [
+            "Sản xuất",
+            "Chờ xuất kho",
+            "Đã giao"
+          ],
+          "orderButton": "Đặt hàng",
+          "notice": [
+            "Đề xuất mua hàng",
+            "Đã duyệt trên điện thoại"
+          ],
+          "report": [
+            "Báo cáo tháng 12",
+            "Tự cập nhật lúc 8:00"
+          ]
+        }
       },
       "fork": {
         "title": "Bạn đang ở phía nào?",
@@ -123,33 +157,6 @@
         ],
         "pathTitle": "Mình sẽ đi theo thứ tự này"
       },
-      "beforeAfter": {
-        "title": "Trước và sau khi sắp xếp",
-        "text": "Phần lớn việc mình làm là gom những thứ đang nằm rải rác lại thành một luồng, để ai cũng biết việc đang ở đâu.",
-        "showAfter": "Sắp xếp lại xem",
-        "showBefore": "Trả lại như cũ",
-        "before": [
-          "Sổ tay ghi tay",
-          "Excel mỗi người một file",
-          "Tin nhắn Zalo",
-          "Email qua lại"
-        ],
-        "after": [
-          "Đơn hàng",
-          "Sản xuất",
-          "Kho",
-          "Báo cáo"
-        ],
-        "label": "Trước và sau khi sắp xếp",
-        "tabBefore": "Trước",
-        "tabAfter": "Sau khi sắp xếp",
-        "afterSub": [
-          "Đơn mới tự vào hệ thống",
-          "Biết lệnh nào đang chạy",
-          "Tồn kho khớp từng ngày",
-          "Tự ra, không cộng tay"
-        ]
-      },
       "services": {
         "title": "Dịch vụ",
         "intro": "Báo giá sau khảo sát, ghi rõ phạm vi, thời gian và chi phí để bạn cân nhắc trước khi quyết định.",
@@ -163,7 +170,98 @@
             "get": "Phần mềm chạy trên web, làm theo quy trình xưởng của bạn, phân quyền theo bộ phận, kèm hướng dẫn sử dụng.",
             "summary": "Gom đơn hàng, sản xuất, kho về một phần mềm, thay cho Excel, giấy tờ và Zalo.",
             "fit": "Hợp với xưởng sản xuất",
-            "tools": []
+            "tools": [],
+            "preview": {
+              "url": "quanly.congtyabc.vn/don-hang",
+              "company": "Cơ khí ABC",
+              "nav": [
+                "Tổng quan",
+                "Đơn hàng",
+                "Sản xuất",
+                "Kho",
+                "Báo cáo",
+                "Khách hàng"
+              ],
+              "title": "Đơn hàng",
+              "create": "+ Tạo đơn",
+              "tabs": [
+                [
+                  "Tất cả",
+                  "48"
+                ],
+                [
+                  "Đang sản xuất",
+                  "12"
+                ],
+                [
+                  "Chờ giao",
+                  "5"
+                ],
+                [
+                  "Đã giao",
+                  "31"
+                ]
+              ],
+              "cols": [
+                "Mã đơn",
+                "Khách hàng",
+                "SL",
+                "Hạn",
+                "Tiến độ",
+                "Trạng thái"
+              ],
+              "statuses": [
+                "Sản xuất",
+                "Chờ xuất kho",
+                "Đã giao"
+              ],
+              "rows": [
+                [
+                  "DH-1024",
+                  "Cty Tân Phú",
+                  "120 bộ",
+                  "26/12",
+                  60,
+                  0
+                ],
+                [
+                  "DH-1023",
+                  "Cty Minh Long",
+                  "80 cái",
+                  "24/12",
+                  100,
+                  1
+                ],
+                [
+                  "DH-1022",
+                  "Cty An Phát",
+                  "300 kg",
+                  "20/12",
+                  100,
+                  2
+                ],
+                [
+                  "DH-1021",
+                  "Cty Hòa Bình",
+                  "1.500 hộp",
+                  "28/12",
+                  25,
+                  0
+                ],
+                [
+                  "DH-1020",
+                  "Cty Phú Thịnh",
+                  "45 cái",
+                  "30/12",
+                  10,
+                  0
+                ]
+              ],
+              "toast": [
+                "DH-1023 đã sản xuất xong",
+                "Kho đã nhận thông báo xuất hàng"
+              ]
+            }
           },
           {
             "id": "website",
@@ -172,7 +270,42 @@
             "get": "Website giới thiệu và sản phẩm, xem tốt trên điện thoại, có hướng dẫn để tự sửa chữ và ảnh.",
             "summary": "Website riêng, hiển thị tốt trên điện thoại, tự cập nhật nội dung được.",
             "fit": "Hợp với shop, cửa hàng",
-            "tools": []
+            "tools": [],
+            "preview": {
+              "url": "hoamai.vn",
+              "brand": "Hoa Mai",
+              "nav": [
+                "Sản phẩm",
+                "Bộ sưu tập",
+                "Giới thiệu",
+                "Liên hệ"
+              ],
+              "heroTitle": "Bộ sưu tập mùa Tết",
+              "heroText": "Giao trong ngày tại TP.HCM",
+              "heroButton": "Mua ngay",
+              "products": [
+                [
+                  "Giỏ quà Tết",
+                  "450.000 đ"
+                ],
+                [
+                  "Hộp mứt",
+                  "180.000 đ"
+                ],
+                [
+                  "Trà sen",
+                  "220.000 đ"
+                ],
+                [
+                  "Bánh quy",
+                  "150.000 đ"
+                ]
+              ],
+              "toast": [
+                "Đơn mới từ website",
+                "2 sản phẩm · 630.000 đ"
+              ]
+            }
           },
           {
             "id": "ba",
@@ -181,7 +314,36 @@
             "get": "Tài liệu yêu cầu (BRD, SRS) rõ ràng để giao cho bên lập trình, kèm kế hoạch và theo dõi tiến độ.",
             "summary": "BRD, SRS, user story, sơ đồ quy trình, hướng dẫn sử dụng. Đội lập trình làm đúng, người dùng dễ làm theo.",
             "fit": "Hợp với công ty, đội phần mềm cần thêm BA",
-            "tools": []
+            "tools": [],
+            "preview": {
+              "url": "tailieu / SRS_Phan_mem_xuong_v1.2",
+              "tocTitle": "Mục lục",
+              "toc": [
+                "1. Mục tiêu",
+                "2. Phạm vi",
+                "3. Quy trình đặt hàng",
+                "4. Yêu cầu chức năng",
+                "5. Yêu cầu phi chức năng",
+                "6. Phụ lục"
+              ],
+              "heading": "3. Quy trình đặt hàng",
+              "flow": [
+                "Nhận đơn",
+                "Kiểm tra kho",
+                "Đủ hàng?",
+                "Xuất kho",
+                "Lên lệnh sản xuất"
+              ],
+              "yes": "Có",
+              "no": "Không",
+              "storyId": "US-07",
+              "story": "Là nhân viên kho, mình muốn thấy đơn chờ xuất ngay khi sản xuất xong, để giao hàng đúng hẹn.",
+              "storyTag": "Đã duyệt",
+              "toast": [
+                "Giám đốc đã duyệt tài liệu",
+                "Bản 1.2 · 18/12"
+              ]
+            }
           },
           {
             "id": "powerbi",
@@ -192,7 +354,79 @@
             "fit": "Hợp với chủ doanh nghiệp, người quản lý",
             "tools": [
               "power-bi"
-            ]
+            ],
+            "preview": {
+              "url": "app.powerbi.com",
+              "title": "Báo cáo kinh doanh · Tháng 12",
+              "filters": [
+                "2026",
+                "Tất cả chi nhánh"
+              ],
+              "kpis": [
+                [
+                  "Doanh thu",
+                  "1,2 tỷ",
+                  "+12%"
+                ],
+                [
+                  "Đơn hàng",
+                  "348",
+                  "+8%"
+                ],
+                [
+                  "Khách mới",
+                  "27",
+                  "+5"
+                ],
+                [
+                  "Tồn kho",
+                  "1.240",
+                  "Khớp"
+                ]
+              ],
+              "chartTitle": "Doanh thu theo tháng",
+              "months": [
+                "T1",
+                "T2",
+                "T3",
+                "T4",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T11",
+                "T12"
+              ],
+              "groupTitle": "Theo nhóm hàng",
+              "groups": [
+                [
+                  "Cơ khí",
+                  "520 tr",
+                  86
+                ],
+                [
+                  "Bao bì",
+                  "310 tr",
+                  58
+                ],
+                [
+                  "Phụ tùng",
+                  "240 tr",
+                  44
+                ],
+                [
+                  "Khác",
+                  "130 tr",
+                  24
+                ]
+              ],
+              "toast": [
+                "Đã làm mới dữ liệu lúc 8:00",
+                "Lấy từ phần mềm bán hàng và file kho"
+              ]
+            }
           },
           {
             "id": "powerplatform",
@@ -205,7 +439,52 @@
               "power-apps",
               "power-automate",
               "sharepoint"
-            ]
+            ],
+            "preview": {
+              "app": "Đề xuất mua hàng",
+              "fields": [
+                [
+                  "Món hàng",
+                  "Máy in văn phòng"
+                ],
+                [
+                  "Số lượng",
+                  "1"
+                ],
+                [
+                  "Số tiền",
+                  "4.500.000 đ"
+                ],
+                [
+                  "Lý do",
+                  "Máy cũ hỏng, cần thay"
+                ]
+              ],
+              "submit": "Gửi duyệt",
+              "flowTitle": "Quy trình duyệt",
+              "steps": [
+                [
+                  "Nhân viên gửi đề xuất",
+                  "8:30"
+                ],
+                [
+                  "Trưởng phòng duyệt",
+                  "9:12"
+                ],
+                [
+                  "Kế toán ghi nhận",
+                  "9:40"
+                ],
+                [
+                  "Lưu vào SharePoint",
+                  "Đang chạy"
+                ]
+              ],
+              "toast": [
+                "Đề xuất đã được duyệt",
+                "Đã báo qua Outlook và Teams"
+              ]
+            }
           },
           {
             "id": "excel",
@@ -216,11 +495,89 @@
             "fit": "Hợp với ai đang làm việc nhiều trên Excel",
             "tools": [
               "excel"
-            ]
+            ],
+            "preview": {
+              "file": "Ton_kho_2026.xlsx",
+              "ribbon": [
+                "Trang đầu",
+                "Chèn",
+                "Công thức",
+                "Dữ liệu"
+              ],
+              "formula": "=SUMIFS(Nhap!C:C,Nhap!A:A,A4)-SUMIFS(Xuat!C:C,Xuat!A:A,A4)",
+              "cols": [
+                "Mã",
+                "Tên hàng",
+                "Tồn đầu",
+                "Nhập",
+                "Xuất",
+                "Tồn cuối",
+                "Ghi chú"
+              ],
+              "rows": [
+                [
+                  "VT01",
+                  "Thép tấm 2mm",
+                  "320",
+                  "120",
+                  "150",
+                  "290",
+                  ""
+                ],
+                [
+                  "VT02",
+                  "Ốc M8",
+                  "5.000",
+                  "2.000",
+                  "3.400",
+                  "3.600",
+                  ""
+                ],
+                [
+                  "VT03",
+                  "Sơn chống gỉ",
+                  "40",
+                  "0",
+                  "32",
+                  "8",
+                  "low"
+                ],
+                [
+                  "VT04",
+                  "Thùng carton",
+                  "800",
+                  "500",
+                  "620",
+                  "680",
+                  ""
+                ],
+                [
+                  "VT05",
+                  "Dây hàn",
+                  "60",
+                  "0",
+                  "48",
+                  "12",
+                  "low"
+                ]
+              ],
+              "low": "Sắp hết",
+              "ok": "Đủ",
+              "sheets": [
+                "Tồn kho",
+                "Nhập",
+                "Xuất"
+              ],
+              "toast": [
+                "Gộp 6 sheet thành 1 bảng",
+                "Tính lại xong trong 1 giây"
+              ]
+            }
           }
         ],
         "badge": "Gợi ý cho bạn",
-        "notSure": "Chưa biết chọn gì? Nhắn mình"
+        "notSure": "Chưa biết chọn gì? Nhắn mình",
+        "ask": "Hỏi về dịch vụ này"
       },
       "projects": {
         "title": "Dự án đã làm",
@@ -301,7 +658,9 @@
           }
         ],
         "getLabel": "Bạn nhận",
-        "stepOf": "Bước {n} / {total}"
+        "stepOf": "Bước {n} / {total}",
+        "prev": "Bước trước",
+        "next": "Bước tiếp"
       },
       "contactSection": {
         "title1": "Hãy kể cho mình nghe",
@@ -442,7 +801,8 @@
         "fabPhone": "Call Sang: 0355 381 362",
         "barZalo": "Zalo",
         "barPhone": "Call",
-        "barEmail": "Email"
+        "barEmail": "Email",
+        "close": "Close"
       },
       "nav": {
         "name": "Phung Tan Sang",
@@ -451,7 +811,7 @@
         "projects": "Projects",
         "about": "About",
         "contact": "Contact",
-        "tagline": "Software, websites and reports, built for you",
+        "tagline": "Freelance software, websites, reports",
         "cta": "Get a quote"
       },
       "hero": {
@@ -460,10 +820,43 @@
         "text": "Tell me how you work today. I look at it on site, then build software around your process: less manual entry, numbers that match, reports that build themselves. You get a clear proposal and quote before anything starts.",
         "ctaPrimary": "Get a quote",
         "ctaSecondary": "See services",
+        "badge": "Taking on end-to-end projects",
         "titleMain": "Software, websites and reports",
-        "titleSub": "so shops and workshops do less by hand.",
-        "flowLabelBefore": "Now: bits of data everywhere, no one sees the whole picture",
-        "flowLabel": "After sorting: one shared software, one process"
+        "titleSub": "for shops and workshops",
+        "art": {
+          "url": "app.abccompany.com",
+          "kpis": [
+            [
+              "Revenue",
+              "₫1.2B",
+              "+12%"
+            ],
+            [
+              "Orders",
+              "348",
+              "+8%"
+            ],
+            [
+              "Stock",
+              "1,240",
+              "Matched"
+            ]
+          ],
+          "statuses": [
+            "In production",
+            "To ship",
+            "Delivered"
+          ],
+          "orderButton": "Place order",
+          "notice": [
+            "Purchase request",
+            "Approved on phone"
+          ],
+          "report": [
+            "December report",
+            "Updated at 8:00"
+          ]
+        }
       },
       "fork": {
         "title": "Which side are you on?",
@@ -535,33 +928,6 @@
         ],
         "pathTitle": "Here's the order I'd go in"
       },
-      "beforeAfter": {
-        "title": "Before and after sorting things out",
-        "text": "Most of my work is pulling scattered pieces into one flow, so everyone can see where each job stands.",
-        "showAfter": "Sort it out",
-        "showBefore": "Put it back",
-        "before": [
-          "Handwritten notebook",
-          "One Excel file per person",
-          "Chat messages",
-          "Email threads"
-        ],
-        "after": [
-          "Orders",
-          "Production",
-          "Inventory",
-          "Reports"
-        ],
-        "label": "Before and after sorting things out",
-        "tabBefore": "Before",
-        "tabAfter": "After sorting",
-        "afterSub": [
-          "New orders land in the system",
-          "See which jobs are running",
-          "Stock matches every day",
-          "Built for you, no hand sums"
-        ]
-      },
       "services": {
         "title": "Services",
         "intro": "Every job is different, so I quote after a short survey. You know the scope, timeline and cost before you decide.",
@@ -575,7 +941,98 @@
             "get": "Web-based software built around how your workshop runs, with access set by department and a user guide.",
             "summary": "Swap Excel, paper and chat for software that follows how your workshop runs.",
             "fit": "For manufacturing workshops",
-            "tools": []
+            "tools": [],
+            "preview": {
+              "url": "app.abccompany.com/orders",
+              "company": "ABC Engineering",
+              "nav": [
+                "Overview",
+                "Orders",
+                "Production",
+                "Warehouse",
+                "Reports",
+                "Customers"
+              ],
+              "title": "Orders",
+              "create": "+ New order",
+              "tabs": [
+                [
+                  "All",
+                  "48"
+                ],
+                [
+                  "In production",
+                  "12"
+                ],
+                [
+                  "To ship",
+                  "5"
+                ],
+                [
+                  "Delivered",
+                  "31"
+                ]
+              ],
+              "cols": [
+                "Order",
+                "Customer",
+                "Qty",
+                "Due",
+                "Progress",
+                "Status"
+              ],
+              "statuses": [
+                "In production",
+                "To ship",
+                "Delivered"
+              ],
+              "rows": [
+                [
+                  "DH-1024",
+                  "Tan Phu Co.",
+                  "120 sets",
+                  "26/12",
+                  60,
+                  0
+                ],
+                [
+                  "DH-1023",
+                  "Minh Long Co.",
+                  "80 pcs",
+                  "24/12",
+                  100,
+                  1
+                ],
+                [
+                  "DH-1022",
+                  "An Phat Co.",
+                  "300 kg",
+                  "20/12",
+                  100,
+                  2
+                ],
+                [
+                  "DH-1021",
+                  "Hoa Binh Co.",
+                  "1,500 pcs",
+                  "28/12",
+                  25,
+                  0
+                ],
+                [
+                  "DH-1020",
+                  "Phu Thinh Co.",
+                  "45 pcs",
+                  "30/12",
+                  10,
+                  0
+                ]
+              ],
+              "toast": [
+                "DH-1023 is done",
+                "The warehouse got the shipping notice"
+              ]
+            }
           },
           {
             "id": "website",
@@ -584,7 +1041,42 @@
             "get": "A site for your shop and products that looks good on phones, with a guide so you can change the text and photos yourself.",
             "summary": "Your own site for your shop, easy to read on a phone, and you can edit it yourself.",
             "fit": "For shops and stores",
-            "tools": []
+            "tools": [],
+            "preview": {
+              "url": "hoamai.vn",
+              "brand": "Hoa Mai",
+              "nav": [
+                "Products",
+                "Collections",
+                "About",
+                "Contact"
+              ],
+              "heroTitle": "Lunar New Year collection",
+              "heroText": "Same-day delivery in HCMC",
+              "heroButton": "Shop now",
+              "products": [
+                [
+                  "Gift basket",
+                  "450,000 ₫"
+                ],
+                [
+                  "Candied fruit",
+                  "180,000 ₫"
+                ],
+                [
+                  "Lotus tea",
+                  "220,000 ₫"
+                ],
+                [
+                  "Cookies",
+                  "150,000 ₫"
+                ]
+              ],
+              "toast": [
+                "New order from the website",
+                "2 items · 630,000 ₫"
+              ]
+            }
           },
           {
             "id": "ba",
@@ -593,7 +1085,36 @@
             "get": "Clear requirement documents (BRD, SRS) to hand to the developers, plus a plan and progress tracking.",
             "summary": "BRD, SRS, user stories, process diagrams and user guides. Written clearly so developers build it right and users can follow it.",
             "fit": "For companies and software teams that need a BA",
-            "tools": []
+            "tools": [],
+            "preview": {
+              "url": "docs / SRS_Workshop_software_v1.2",
+              "tocTitle": "Contents",
+              "toc": [
+                "1. Goals",
+                "2. Scope",
+                "3. Order process",
+                "4. Functional requirements",
+                "5. Non-functional requirements",
+                "6. Appendix"
+              ],
+              "heading": "3. Order process",
+              "flow": [
+                "Receive order",
+                "Check stock",
+                "In stock?",
+                "Ship",
+                "Start production"
+              ],
+              "yes": "Yes",
+              "no": "No",
+              "storyId": "US-07",
+              "story": "As a warehouse clerk, I want to see orders ready to ship as soon as production ends, so deliveries stay on time.",
+              "storyTag": "Approved",
+              "toast": [
+                "The director approved the document",
+                "Version 1.2 · 18/12"
+              ]
+            }
           },
           {
             "id": "powerbi",
@@ -604,7 +1125,79 @@
             "fit": "For owners and managers",
             "tools": [
               "power-bi"
-            ]
+            ],
+            "preview": {
+              "url": "app.powerbi.com",
+              "title": "Sales report · December",
+              "filters": [
+                "2026",
+                "All branches"
+              ],
+              "kpis": [
+                [
+                  "Revenue",
+                  "₫1.2B",
+                  "+12%"
+                ],
+                [
+                  "Orders",
+                  "348",
+                  "+8%"
+                ],
+                [
+                  "New customers",
+                  "27",
+                  "+5"
+                ],
+                [
+                  "Stock",
+                  "1,240",
+                  "Matched"
+                ]
+              ],
+              "chartTitle": "Revenue by month",
+              "months": [
+                "J",
+                "F",
+                "M",
+                "A",
+                "M",
+                "J",
+                "J",
+                "A",
+                "S",
+                "O",
+                "N",
+                "D"
+              ],
+              "groupTitle": "By product group",
+              "groups": [
+                [
+                  "Machining",
+                  "₫520M",
+                  86
+                ],
+                [
+                  "Packaging",
+                  "₫310M",
+                  58
+                ],
+                [
+                  "Spare parts",
+                  "₫240M",
+                  44
+                ],
+                [
+                  "Other",
+                  "₫130M",
+                  24
+                ]
+              ],
+              "toast": [
+                "Data refreshed at 8:00",
+                "From the sales software and the stock file"
+              ]
+            }
           },
           {
             "id": "powerplatform",
@@ -617,7 +1210,52 @@
               "power-apps",
               "power-automate",
               "sharepoint"
-            ]
+            ],
+            "preview": {
+              "app": "Purchase request",
+              "fields": [
+                [
+                  "Item",
+                  "Office printer"
+                ],
+                [
+                  "Quantity",
+                  "1"
+                ],
+                [
+                  "Amount",
+                  "4,500,000 ₫"
+                ],
+                [
+                  "Reason",
+                  "The old one broke"
+                ]
+              ],
+              "submit": "Send for approval",
+              "flowTitle": "Approval flow",
+              "steps": [
+                [
+                  "Staff sends the request",
+                  "8:30"
+                ],
+                [
+                  "Manager approves",
+                  "9:12"
+                ],
+                [
+                  "Accounting records it",
+                  "9:40"
+                ],
+                [
+                  "Saved to SharePoint",
+                  "Running"
+                ]
+              ],
+              "toast": [
+                "Request approved",
+                "Notified via Outlook and Teams"
+              ]
+            }
           },
           {
             "id": "excel",
@@ -628,11 +1266,89 @@
             "fit": "For anyone who works in Excel all day",
             "tools": [
               "excel"
-            ]
+            ],
+            "preview": {
+              "file": "Stock_2026.xlsx",
+              "ribbon": [
+                "Home",
+                "Insert",
+                "Formulas",
+                "Data"
+              ],
+              "formula": "=SUMIFS(In!C:C,In!A:A,A4)-SUMIFS(Out!C:C,Out!A:A,A4)",
+              "cols": [
+                "Code",
+                "Item",
+                "Opening",
+                "In",
+                "Out",
+                "Closing",
+                "Note"
+              ],
+              "rows": [
+                [
+                  "VT01",
+                  "Steel sheet 2mm",
+                  "320",
+                  "120",
+                  "150",
+                  "290",
+                  ""
+                ],
+                [
+                  "VT02",
+                  "M8 bolts",
+                  "5,000",
+                  "2,000",
+                  "3,400",
+                  "3,600",
+                  ""
+                ],
+                [
+                  "VT03",
+                  "Primer paint",
+                  "40",
+                  "0",
+                  "32",
+                  "8",
+                  "low"
+                ],
+                [
+                  "VT04",
+                  "Cartons",
+                  "800",
+                  "500",
+                  "620",
+                  "680",
+                  ""
+                ],
+                [
+                  "VT05",
+                  "Welding wire",
+                  "60",
+                  "0",
+                  "48",
+                  "12",
+                  "low"
+                ]
+              ],
+              "low": "Low",
+              "ok": "OK",
+              "sheets": [
+                "Stock",
+                "In",
+                "Out"
+              ],
+              "toast": [
+                "6 sheets merged into 1 table",
+                "Recalculates in 1 second"
+              ]
+            }
           }
         ],
         "badge": "Suggested for you",
-        "notSure": "Not sure which one? Tell me"
+        "notSure": "Not sure which one? Tell me",
+        "ask": "Ask about this service"
       },
       "projects": {
         "title": "Work I've done for clients",
@@ -713,7 +1429,9 @@
           }
         ],
         "getLabel": "You get",
-        "stepOf": "Step {n} of {total}"
+        "stepOf": "Step {n} of {total}",
+        "prev": "Previous",
+        "next": "Next"
       },
       "contactSection": {
         "title1": "Tell me",
