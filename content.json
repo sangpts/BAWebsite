@@ -20,7 +20,7 @@
     "vi": {
       "meta": {
         "title": "Phùng Tấn Sang | IT - Business Analyst",
-        "description": "Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay."
+        "description": "Mình làm phần mềm, website và báo cáo để shop, xưởng bớt việc làm tay."
       },
       "ui": {
         "menuLabel": "Menu",
@@ -39,16 +39,16 @@
         "projects": "Dự án",
         "about": "Về mình",
         "contact": "Liên hệ",
-        "tagline": "Nhận làm hệ thống, website, báo cáo",
+        "tagline": "Nhận làm phần mềm, website, báo cáo",
         "cta": "Nhận báo giá"
       },
       "hero": {
         "role": "IT - Business Analyst",
-        "title": "Mình làm hệ thống, website và báo cáo để shop, xưởng bớt việc làm tay.",
-        "text": "Mình khảo sát cách bạn đang làm, rồi xây hệ thống theo đúng quy trình đó. Ít nhập tay, số liệu khớp, báo cáo tự ra. Có đề xuất và báo giá rõ ràng trước khi bắt đầu.",
+        "title": "Mình làm phần mềm, website và báo cáo để shop, xưởng bớt việc làm tay.",
+        "text": "Mình khảo sát cách bạn đang làm, rồi làm phần mềm theo đúng quy trình đó. Ít nhập tay, số liệu khớp, báo cáo tự ra. Có đề xuất và báo giá rõ ràng trước khi bắt đầu.",
         "ctaPrimary": "Nhận báo giá",
         "ctaSecondary": "Xem dịch vụ",
-        "titleMain": "Hệ thống, website và báo cáo",
+        "titleMain": "Phần mềm, website và báo cáo",
         "titleSub": "để shop, xưởng bớt việc làm tay.",
         "flowLabelBefore": "Hiện tại: dữ liệu mỗi nơi một ít, không ai nắm hết",
         "flowLabel": "Sau khi sắp xếp: dùng chung một phần mềm, theo cùng một quy trình"
@@ -81,7 +81,7 @@
               },
               {
                 "service": "system",
-                "why": "đưa những việc chạy hằng ngày lên một hệ thống chung, ai cũng xem được."
+                "why": "đưa những việc chạy hằng ngày lên một phần mềm chung, ai cũng xem được."
               },
               {
                 "service": "powerbi",
@@ -158,10 +158,10 @@
         "items": [
           {
             "id": "system",
-            "title": "Hệ thống quản lý đơn hàng, sản xuất, kho",
+            "title": "Phần mềm quản lý đơn hàng, sản xuất, kho",
             "when": "Đơn hàng, tồn kho đang theo dõi bằng Excel, giấy, Zalo, hay sai và khó tìm.",
             "get": "Phần mềm chạy trên web, làm theo quy trình xưởng của bạn, phân quyền theo bộ phận, kèm hướng dẫn sử dụng.",
-            "summary": "Gom đơn hàng, sản xuất, kho về một hệ thống, thay cho Excel, giấy tờ và Zalo.",
+            "summary": "Gom đơn hàng, sản xuất, kho về một phần mềm, thay cho Excel, giấy tờ và Zalo.",
             "fit": "Hợp với xưởng sản xuất",
             "tools": []
           },
@@ -229,7 +229,7 @@
         "items": [
           {
             "id": "management-system",
-            "title": "Hệ thống quản lý cho một xưởng sản xuất",
+            "title": "Phần mềm quản lý cho một xưởng sản xuất",
             "images": [
               {
                 "src": "images/projects/system-main.webp",
@@ -297,7 +297,7 @@
           {
             "title": "Go-live (chạy thật) và theo dõi vận hành",
             "text": "Đưa vào sử dụng, hướng dẫn người dùng và theo dõi để chỉnh những chỗ chưa ổn.",
-            "get": "Go-live, hướng dẫn sử dụng"
+            "get": "Phần mềm go-live, hướng dẫn sử dụng"
           }
         ],
         "getLabel": "Bạn nhận",
@@ -405,7 +405,7 @@
         ],
         "journeySub": "Từ ngày vào đại học tới giờ, mình chưa ngừng học.",
         "cardTitle": "Người sẽ làm cùng bạn",
-        "cardText": "Mình là Sang, IT - Business Analyst với hơn 4 năm xây hệ thống cho doanh nghiệp, phần lớn trong nhà máy. Với mình, phần mềm tốt bắt đầu từ việc hiểu đúng nhu cầu, nên mình luôn hỏi kỹ và xem tận nơi trước khi làm.",
+        "cardText": "Mình là Sang, IT - Business Analyst với hơn 4 năm làm phần mềm cho doanh nghiệp, phần lớn trong nhà máy. Với mình, phần mềm tốt bắt đầu từ việc hiểu đúng nhu cầu, nên mình luôn hỏi kỹ và xem tận nơi trước khi làm.",
         "chips": [
           "~4 năm, 3 năm trong sản xuất",
           "ERP, MES, Power Platform, Power BI, Excel",
@@ -417,11 +417,11 @@
       "stats": [
         {
           "value": "+4 năm",
-          "text": "xây hệ thống cho doanh nghiệp, 3 năm trong nhà máy"
+          "text": "làm phần mềm cho doanh nghiệp, 3 năm trong nhà máy"
         },
         {
           "value": "+10 người",
-          "text": "dùng hằng ngày hệ thống mình xây cho một xưởng"
+          "text": "dùng hằng ngày phần mềm mình làm cho một xưởng"
         },
         {
           "value": "6 tháng",
@@ -432,7 +432,7 @@
     "en": {
       "meta": {
         "title": "Phung Tan Sang | IT - Business Analyst",
-        "description": "I build systems, websites and reports so shops and workshops do less by hand."
+        "description": "I build software, websites and reports so shops and workshops do less by hand."
       },
       "ui": {
         "menuLabel": "Menu",
@@ -451,16 +451,16 @@
         "projects": "Projects",
         "about": "About",
         "contact": "Contact",
-        "tagline": "Systems, websites and reports, built for you",
+        "tagline": "Software, websites and reports, built for you",
         "cta": "Get a quote"
       },
       "hero": {
         "role": "IT - Business Analyst",
-        "title": "I build systems, websites and reports so shops and workshops do less by hand.",
+        "title": "I build software, websites and reports so shops and workshops do less by hand.",
         "text": "Tell me how you work today. I look at it on site, then build software around your process: less manual entry, numbers that match, reports that build themselves. You get a clear proposal and quote before anything starts.",
         "ctaPrimary": "Get a quote",
         "ctaSecondary": "See services",
-        "titleMain": "Systems, websites and reports",
+        "titleMain": "Software, websites and reports",
         "titleSub": "so shops and workshops do less by hand.",
         "flowLabelBefore": "Now: bits of data everywhere, no one sees the whole picture",
         "flowLabel": "After sorting: one shared software, one process"
@@ -493,7 +493,7 @@
               },
               {
                 "service": "system",
-                "why": "move the daily work onto one shared system everyone can see."
+                "why": "move the daily work onto one shared piece of software everyone can see."
               },
               {
                 "service": "powerbi",
@@ -570,7 +570,7 @@
         "items": [
           {
             "id": "system",
-            "title": "Order, production and inventory system",
+            "title": "Order, production and inventory software",
             "when": "You track orders and stock in Excel, on paper or in chat, and things go wrong or get hard to find.",
             "get": "Web-based software built around how your workshop runs, with access set by department and a user guide.",
             "summary": "Swap Excel, paper and chat for software that follows how your workshop runs.",
@@ -641,7 +641,7 @@
         "items": [
           {
             "id": "management-system",
-            "title": "A management system for a manufacturing workshop",
+            "title": "Management software for a manufacturing workshop",
             "images": [
               {
                 "src": "images/projects/system-main.webp",
@@ -709,7 +709,7 @@
           {
             "title": "Go-live and monitor operations",
             "text": "Put it to use, show people how, and keep following up to fix what isn't right yet.",
-            "get": "Go-live and a user guide"
+            "get": "Software go-live and a user guide"
           }
         ],
         "getLabel": "You get",
@@ -817,7 +817,7 @@
         ],
         "journeySub": "From my first day at university until now, I haven't stopped learning.",
         "cardTitle": "The person you'll work with",
-        "cardText": "I'm Sang, an IT - Business Analyst with about 4 years building systems for businesses, mostly in factories. I believe good software starts with understanding what you really need, so I always ask, listen and see things on site before I build.",
+        "cardText": "I'm Sang, an IT - Business Analyst with over 4 years building software for businesses, mostly in factories. I believe good software starts with understanding what you really need, so I always ask, listen and see things on site before I build.",
         "chips": [
           "~4 years, 3 in manufacturing",
           "ERP, MES, Power Platform, Power BI, Excel",
@@ -829,11 +829,11 @@
       "stats": [
         {
           "value": "4+ years",
-          "text": "building business systems, 3 of them in factories"
+          "text": "building business software, 3 of them in factories"
         },
         {
           "value": "10+ people",
-          "text": "use a system I built for a workshop every day"
+          "text": "use software I built for a workshop every day"
         },
         {
           "value": "6 months",
