@@ -732,8 +732,8 @@
     });
     var hashKey = render();
     setupMotion();
-    // Các ô Zalo / điện thoại / email ở cuối trang đang hiện thì ẩn nút nổi để không bị trùng
-    var channels = document.querySelector('.channels');
+    // Tới phần liên hệ cuối trang (đã có sẵn các ô Zalo / điện thoại / email) thì ẩn nút nổi để không bị trùng
+    var channels = document.getElementById('lien-he');
     if (channels && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (en) {
         $('fab').classList.toggle('is-away', en[0].isIntersecting);
