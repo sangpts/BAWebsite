@@ -190,7 +190,9 @@
   function renderStats(t) {
     fill('stats', t.stats || [], function (x) {
       var li = el('li', 'stat');
-      li.append(el('span', 'stat-value', x.value), el('span', 'stat-text', x.text));
+      var v = el('span', 'stat-value', x.value);
+      v.dataset.final = shown(x.value);
+      li.append(v, el('span', 'stat-text', x.text));
       return li;
     });
   }
@@ -565,6 +567,8 @@
   var REVEAL_GROUP = '#stats, #service-list, #fork-cards, #project-list';
 
   function setupMotion() {
+    // Safari trên iPhone chỉ bật trạng thái :active khi trang có lắng nghe sự kiện chạm
+    document.addEventListener('touchstart', function () {}, { passive: true });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) return;
     motionOn = true;
@@ -591,6 +595,36 @@
       new IntersectionObserver(function (en) { pbox.classList.toggle('is-offscreen', !en[0].isIntersecting); }, { threshold: 0.4 }).observe(pbox);
     }
     setupGather();
+    setupCountUp();
+  }
+
+  // Ba con số ở dải số liệu chạy từ 0 lên khi lướt tới (mỗi lần dải này vào màn hình)
+  function setupCountUp() {
+    var band = $('stats');
+    if (!band || !window.requestAnimationFrame) return;
+    var run = 0;
+    function play() {
+      var my = ++run;
+      band.querySelectorAll('.stat-value').forEach(function (v, i) {
+        var m = /^(\D*)(\d+)(.*)$/.exec(v.dataset.final || '');
+        if (!m) return;
+        var target = parseInt(m[2], 10), start = null, delay = i * 150, dur = 1100;
+        v.textContent = m[1] + '0' + m[3];
+        function frame(ts) {
+          if (my !== run) return;
+          if (start === null) start = ts + delay;
+          var k = Math.min(1, Math.max(0, (ts - start) / dur));
+          var eased = 1 - Math.pow(1 - k, 3);
+          v.textContent = m[1] + Math.round(target * eased) + m[3];
+          if (k < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+    new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) play();
+      else run++; // ra khỏi màn hình: dừng, lần sau vào lại thì chạy lại từ đầu
+    }, { threshold: 0.5 }).observe(band);
   }
 
   // Mấy mảnh giấy rời (sổ tay, Excel, Zalo, email) bay vào ô "chạy thành một luồng", giữ một lúc rồi bay trả về,

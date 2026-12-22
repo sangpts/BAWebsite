@@ -219,7 +219,7 @@ h3 { letter-spacing: 0; }
 .stat { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 32px; }
 .stat:first-child { padding-left: 0; }
 .stat + .stat { border-left: 1px solid var(--rule); }
-.stat-value { flex: none; font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.stat-value { font-variant-numeric: tabular-nums; flex: none; font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); white-space: nowrap; }
 .stat-text { min-width: 0; max-width: 30ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 /* Bạn đang ở phía nào */
@@ -935,6 +935,21 @@ h3 { letter-spacing: 0; }
   .fab-phone .fab-ico { width: 18px; height: 18px; }
   .fab-mail .fab-ico { width: 20px; height: 15px; }
   .fab-tip { display: none; }
+}
+
+/* Điện thoại (không rê chuột được): chạm vào là có phản hồi ngay */
+@media (hover: none) {
+  .btn-solid:active, .btn-ghost:active { background-position: 0 0; transition-duration: .25s, .1s, .1s; }
+  .btn:active { transform: scale(.96); }
+  .svc-card, .fork-card, .ptab, .channel, .fab-btn, .sample-tab, .journey-toggle, .services-ask, .lang button {
+    -webkit-tap-highlight-color: transparent;
+    transition-property: transform, background, background-color, border-color, box-shadow, color;
+    transition-duration: .15s;
+  }
+  .svc-card:active, .fork-card:active, .channel:active { transform: scale(.98); border-color: var(--ink); }
+  .ptab:active, .sample-tab:active, .lang button:active { transform: scale(.96); }
+  .fab-btn:active { transform: scale(.95); filter: brightness(.95); }
+  .journey-toggle:active, .services-ask:active { color: var(--bronze); }
 }
 
 /* ---------- Hiệu ứng chuyển động (chỉ bật khi JS thêm .motion, tức máy không yêu cầu giảm chuyển động) ---------- */
