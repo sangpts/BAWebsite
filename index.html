@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261223d">
-<script src="js/main.js?v=20261223d" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261223n">
+<script src="js/main.js?v=20261223n" defer></script>
 </head>
 <body>
 
@@ -88,29 +88,6 @@
     </div>
   </section>
 
-  <section class="band sec-fork">
-    <div class="wrap section">
-      <h2 data-t="fork.title"></h2>
-      <p class="sub" data-t="fork.subtitle"></p>
-      <div class="fork-cards" id="fork-cards" role="group"></div>
-      <div class="fork-answer" id="fork-answer" hidden>
-        <div class="fork-answer-main">
-          <h3 class="answer-title" id="answer-title"></h3>
-          <p id="answer-text"></p>
-          <p class="answer-sub" id="answer-list-title"></p>
-          <ul class="answer-list" id="answer-list"></ul>
-          <p class="answer-sub" data-t="fork.pathTitle"></p>
-          <ol class="answer-path" id="path-list"></ol>
-        </div>
-        <div class="fork-answer-side">
-          <p class="answer-sub" data-t="fork.firstStepTitle"></p>
-          <p id="answer-step"></p>
-          <a class="btn btn-solid" href="#lien-he" data-goto="contact" id="answer-cta"></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="cach-lam-viec" data-section="process" class="band sec-process">
     <div class="wrap section">
       <h2 data-t="process.title"></h2>
@@ -133,7 +110,10 @@
     <div class="wrap section">
       <h2 data-t="projects.title"></h2>
       <p class="sub" data-t="projects.intro"></p>
-      <div class="pj-list" id="project-list"></div>
+      <div class="pj-layout" id="pj-layout">
+        <div class="pj-list" id="project-list"></div>
+        <div class="pj-device" id="pj-device" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
@@ -211,27 +191,16 @@
   </div>
 </dialog>
 
-<!-- Điện thoại: câu trả lời phần "Bạn đang ở phía nào?" mở thành bảng nổi, có nút gạt chuyển giữa hai phía -->
-<dialog class="svc-sheet fork-sheet" id="fork-sheet" aria-labelledby="answer-title">
-  <div class="sheet-inner">
-    <div class="sheet-top">
-      <span class="sheet-handle" aria-hidden="true"></span>
-      <button type="button" class="sheet-close" data-aria="ui.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="fork-switch" id="fork-switch" role="group" data-aria="fork.title"></div>
-    <div class="sheet-body" id="fork-sheet-body"></div>
-  </div>
-</dialog>
-
 <!-- Điện thoại: chi tiết dự án (yêu cầu, công việc, kết quả) mở thành bảng nổi, gạt để đổi dự án -->
 <dialog class="svc-sheet pj-sheet" id="pj-sheet" aria-labelledby="pj-sheet-title">
   <div class="sheet-inner">
     <div class="sheet-top">
       <span class="sheet-handle" aria-hidden="true"></span>
+      <h3 class="pj-sheet-title" id="pj-sheet-title"></h3>
       <button type="button" class="sheet-close" data-aria="ui.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </div>
-    <div class="fork-switch" id="pj-switch" role="group" data-aria="projects.title"></div>
     <div class="sheet-body" id="pj-sheet-body"></div>
+    <button type="button" class="pj-next" id="pj-next"><span><small id="pj-next-label"></small><strong id="pj-next-title"></strong></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </dialog>
 

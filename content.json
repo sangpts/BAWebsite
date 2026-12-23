@@ -86,76 +86,6 @@
           ]
         }
       },
-      "fork": {
-        "title": "Bạn đang ở phía nào?",
-        "subtitle": "Chọn tình huống giống bạn nhất để xem mình bắt đầu từ đâu.",
-        "firstStepTitle": "Bước đầu tiên",
-        "options": [
-          {
-            "id": "stress",
-            "cardTitle": "Mình đang rối quá",
-            "cardText": "Việc ngày càng nhiều, số liệu không khớp, ai cũng chạy đến hỏi mình.",
-            "answerTitle": "Bình tĩnh, chuyện này gỡ được.",
-            "answerText": "Thường không phải do ai làm sai, mà vì công việc đã vượt quá file Excel ban đầu. Mình tìm chỗ kẹt nhất và gỡ trước, không cần làm lại mọi thứ cùng lúc.",
-            "listTitle": "Nghe có quen không?",
-            "list": [
-              "Mỗi người một file Excel, số liệu không khớp",
-              "Muốn biết tồn kho phải gọi điện xuống kho",
-              "Cuối tháng làm báo cáo mất mấy ngày",
-              "Đơn hàng nằm trong Zalo và trong đầu một người"
-            ],
-            "firstStep": "Gửi mình file Excel đang dùng, hoặc vài tấm ảnh cách bạn đang làm. Mình xem trước rồi hẹn bạn nói chuyện.",
-            "cta": "Gửi mình xem thử",
-            "pathIntro": "Với trường hợp của bạn, mình sẽ đi theo thứ tự này:",
-            "suggestedPath": [
-              {
-                "service": "excel",
-                "why": "gom và dọn lại các file đang dùng, để số liệu khớp với nhau trước đã."
-              },
-              {
-                "service": "system",
-                "why": "đưa những việc chạy hằng ngày lên một phần mềm chung, ai cũng xem được."
-              },
-              {
-                "service": "powerbi",
-                "why": "báo cáo tự cập nhật, không phải ngồi tổng hợp tay cuối tháng nữa."
-              }
-            ]
-          },
-          {
-            "id": "plan",
-            "cardTitle": "Mình có kế hoạch rồi",
-            "cardText": "Đã có ý tưởng, cần người cùng làm cho ra sản phẩm.",
-            "answerTitle": "Hay đấy, kể mình nghe kế hoạch nhé.",
-            "answerText": "Lúc hào hứng thường muốn làm mọi thứ cùng lúc. Mình cùng bạn chọn phần cần có trước, làm gọn để dùng sớm, phần còn lại bổ sung dần.",
-            "listTitle": "Bạn đang tính chuyện nào?",
-            "list": [
-              "Mở shop và cần website trước ngày ra mắt",
-              "Đưa xưởng lên hệ thống trong năm nay",
-              "Cần báo cáo rõ ràng cho buổi họp sắp tới",
-              "Công ty dùng Microsoft 365 và muốn tự động việc duyệt"
-            ],
-            "firstStep": "Gửi mình kế hoạch, vài dòng ghi chú cũng được. Mình gửi lại đề xuất: làm gì trước, bao lâu, chi phí bao nhiêu.",
-            "cta": "Kể mình nghe kế hoạch",
-            "pathIntro": "Với kế hoạch của bạn, mình gợi ý bắt đầu như thế này:",
-            "suggestedPath": [
-              {
-                "service": "ba",
-                "why": "ngồi lại cùng bạn chốt phạm vi: làm gì trước, làm gì sau, bao lâu."
-              },
-              {
-                "service": "website",
-                "why": "lên website sớm để khách biết đến bạn từ ngày đầu."
-              },
-              {
-                "service": "powerplatform",
-                "why": "khi việc nhiều lên, tự động hóa việc duyệt và thông báo."
-              }
-            ]
-          }
-        ],
-        "pathTitle": "Mình sẽ đi theo thứ tự này"
-      },
       "services": {
         "title": "Dịch vụ",
         "intro": "Báo giá sau khảo sát, ghi rõ phạm vi, thời gian và chi phí để bạn cân nhắc trước khi quyết định.",
@@ -333,7 +263,7 @@
               "yes": "Có",
               "no": "Không",
               "storyId": "US-07",
-              "story": "Là nhân viên kho, mình muốn thấy đơn chờ xuất ngay khi sản xuất xong, để giao hàng đúng hẹn.",
+              "story": "Là nhân viên kho, tôi muốn thấy đơn chờ xuất ngay khi sản xuất xong, để giao hàng đúng hẹn.",
               "storyTag": "Đã duyệt",
               "toast": [
                 "Giám đốc đã duyệt tài liệu",
@@ -568,27 +498,39 @@
             }
           }
         ],
-        "badge": "Gợi ý cho bạn",
         "notSure": "Chưa biết chọn gì? Nhắn mình",
         "ask": "Hỏi về dịch vụ này"
       },
       "projects": {
-        "title": "Dự án đã làm",
-        "intro": "Tên khách hàng được giữ kín. Ảnh minh họa lấy từ bản demo, dùng công ty mô phỏng.",
+        "title": "Dự án freelance đã làm",
+        "intro": "Tên khách hàng được giữ kín. Ảnh dùng công ty và số liệu mô phỏng.",
+        "open": "Xem chi tiết",
+        "goalLabel": "Mục tiêu",
         "needLabel": "Yêu cầu",
         "stepsLabel": "Công việc",
-        "resultLabel": "Kết quả",
-        "teamLabel": "Team size",
-        "screensLabel": "Màn hình trong bản demo",
-        "open": "Xem chi tiết dự án",
-        "ask": "Hỏi về dự án tương tự",
+        "fitLabel": "Phù hợp khi",
+        "next": "Dự án tiếp theo",
         "items": [
           {
             "id": "management-system",
-            "tag": "Phần mềm quản lý",
-            "short": "Phần mềm quản lý",
-            "year": "2026",
-            "title": "Phần mềm quản lý cho một xưởng sản xuất",
+            "title": "Phần mềm quản lý",
+            "fullTitle": "Phần mềm quản lý cho một xưởng sản xuất",
+            "summary": "Dành cho công ty có nhiều phòng ban, cần dùng chung số liệu và quy trình.",
+            "facts": [
+              [
+                "Người dùng",
+                "+10 người mỗi ngày"
+              ],
+              [
+                "Thời gian",
+                "6 tháng"
+              ],
+              [
+                "Team size",
+                "3 người"
+              ]
+            ],
+            "goal": "Các phòng ban làm việc trên cùng một phần mềm, theo một quy trình thống nhất.",
             "need": "Phần mềm quản lý dùng chung cho các phòng ban, theo đúng quy trình đang vận hành.",
             "steps": [
               "Thu thập yêu cầu từ giám đốc và giám đốc tài chính",
@@ -597,331 +539,577 @@
               "Phát triển phần mềm, demo cho từng phòng ban",
               "Go-live lần lượt từng phòng ban"
             ],
-            "facts": [
+            "details": [
               [
-                "+10 người",
-                "dùng hằng ngày"
+                "Kết quả",
+                "Đã go-live, +10 người dùng hằng ngày"
               ],
               [
-                "6 tháng",
-                "từ khảo sát đến go-live"
+                "Thời gian",
+                "03 – 09/2026"
               ],
               [
-                "3 người",
-                "team size"
+                "Team size",
+                "3 người"
               ]
             ],
-            "caption": "Ảnh từ bản demo, công ty và số liệu đều là mô phỏng.",
+            "fits": [
+              [
+                "Mỗi phòng ban đang lưu số liệu một nơi",
+                "Các phòng ban dùng chung một phần mềm và xem cùng một số liệu."
+              ],
+              [
+                "Công việc phải qua nhiều phòng ban",
+                "Phần mềm được làm theo đúng quy trình công ty đang vận hành."
+              ],
+              [
+                "Bạn không muốn thay đổi tất cả cùng lúc",
+                "Phần mềm được đưa vào sử dụng lần lượt từng phòng ban."
+              ]
+            ],
             "preview": {
               "kind": "system",
               "company": "Cơ khí ABC",
               "nav": [
                 "Tổng quan",
-                "Đơn hàng",
-                "Sản xuất",
+                "Dự án",
+                "Mua hàng",
                 "Kho",
+                "Sản xuất",
+                "Kế toán",
                 "Báo cáo",
-                "Khách hàng"
+                "Cài đặt"
               ],
-              "views": [
-                {
-                  "tab": "Đơn hàng",
-                  "type": "table",
-                  "nav": 1,
-                  "url": "quanly.congtyabc.vn/don-hang",
-                  "title": "Đơn hàng",
-                  "button": "+ Tạo đơn",
-                  "filters": [
-                    [
-                      "Tất cả",
-                      "48"
-                    ],
-                    [
-                      "Đang sản xuất",
-                      "12"
-                    ],
-                    [
-                      "Chờ giao",
-                      "5"
-                    ],
-                    [
-                      "Đã giao",
-                      "31"
-                    ]
-                  ],
-                  "cols": [
-                    "Mã đơn",
-                    "Khách hàng",
-                    "SL",
-                    "Hạn",
-                    "Tiến độ",
-                    "Trạng thái"
-                  ],
-                  "widths": "56px minmax(0, 1fr) 64px 38px 90px 94px",
-                  "rows": [
-                    [
-                      "DH-1024",
-                      "Cty Tân Phú",
-                      "120 bộ",
-                      "26/12",
-                      60,
-                      0
-                    ],
-                    [
-                      "DH-1023",
-                      "Cty Minh Long",
-                      "80 cái",
-                      "24/12",
-                      100,
-                      1
-                    ],
-                    [
-                      "DH-1022",
-                      "Cty An Phát",
-                      "300 kg",
-                      "20/12",
-                      100,
-                      2
-                    ],
-                    [
-                      "DH-1021",
-                      "Cty Hòa Bình",
-                      "1.500 hộp",
-                      "28/12",
-                      25,
-                      0
-                    ],
-                    [
-                      "DH-1020",
-                      "Cty Phú Thịnh",
-                      "45 cái",
-                      "19/12",
-                      100,
-                      2
-                    ]
-                  ],
-                  "statuses": [
-                    "Sản xuất",
-                    "Chờ xuất kho",
-                    "Đã giao"
-                  ],
-                  "tones": [
-                    "amber",
-                    "blue",
-                    "green"
-                  ],
-                  "toast": [
-                    "DH-1023 đã sản xuất xong",
-                    "Kho đã nhận thông báo xuất hàng"
-                  ]
-                },
-                {
-                  "tab": "Sản xuất",
-                  "type": "board",
-                  "nav": 2,
-                  "url": "quanly.congtyabc.vn/san-xuat",
-                  "title": "Lệnh sản xuất",
-                  "button": "+ Lệnh mới",
-                  "columns": [
-                    {
-                      "name": "Chờ gia công",
-                      "count": "3",
-                      "cards": [
-                        [
-                          "LSX-0418",
-                          "Khung thép, 120 bộ",
-                          "DH-1024 · hạn 26/12"
-                        ],
-                        [
-                          "LSX-0419",
-                          "Giá đỡ inox, 45 cái",
-                          "DH-1020 · hạn 19/12"
-                        ]
-                      ]
-                    },
-                    {
-                      "name": "Đang gia công",
-                      "count": "4",
-                      "cards": [
-                        [
-                          "LSX-0415",
-                          "Cắt laser thép 3mm",
-                          "Tổ cắt",
-                          70
-                        ],
-                        [
-                          "LSX-0416",
-                          "Hàn khung, 1.500 hộp",
-                          "Tổ hàn",
-                          25
-                        ]
-                      ]
-                    },
-                    {
-                      "name": "Hoàn thành",
-                      "count": "5",
-                      "cards": [
-                        [
-                          "LSX-0412",
-                          "Vỏ tủ điện, 80 cái",
-                          "Đã chuyển kho"
-                        ],
-                        [
-                          "LSX-0410",
-                          "Thép tấm, 300 kg",
-                          "Đã chuyển kho"
-                        ]
-                      ]
-                    }
-                  ],
-                  "toast": [
-                    "LSX-0415 đã cắt xong",
-                    "Đã chuyển sang tổ hàn"
-                  ]
-                },
-                {
-                  "tab": "Kho",
-                  "type": "table",
-                  "nav": 3,
-                  "url": "quanly.congtyabc.vn/kho",
-                  "title": "Tồn kho",
-                  "button": "+ Nhập kho",
-                  "filters": [
-                    [
-                      "Tất cả",
-                      "126"
-                    ],
-                    [
-                      "Sắp hết",
-                      "4"
-                    ],
-                    [
-                      "Nhập hôm nay",
-                      "3"
-                    ]
-                  ],
-                  "cols": [
-                    "Mã hàng",
-                    "Tên hàng",
-                    "Tồn",
-                    "Tối thiểu",
-                    "Mức tồn",
-                    "Trạng thái"
-                  ],
-                  "widths": "52px minmax(0, 1fr) 62px 56px 76px 76px",
-                  "rows": [
-                    [
-                      "VT-001",
-                      "Thép tấm 3mm",
-                      "1.240 kg",
-                      "500 kg",
-                      100,
-                      0
-                    ],
-                    [
-                      "VT-014",
-                      "Que hàn 2.6",
-                      "38 hộp",
-                      "50 hộp",
-                      35,
-                      1
-                    ],
-                    [
-                      "VT-022",
-                      "Sơn tĩnh điện xám",
-                      "210 kg",
-                      "100 kg",
-                      90,
-                      0
-                    ],
-                    [
-                      "VT-031",
-                      "Bulong M10",
-                      "4.500 cái",
-                      "2.000 cái",
-                      100,
-                      0
-                    ],
-                    [
-                      "VT-045",
-                      "Inox 304 1.5mm",
-                      "180 kg",
-                      "300 kg",
-                      28,
-                      1
-                    ]
-                  ],
-                  "statuses": [
-                    "Đủ hàng",
-                    "Sắp hết"
-                  ],
-                  "tones": [
-                    "green",
-                    "amber"
-                  ],
-                  "toast": [
-                    "Đã tạo đề xuất mua que hàn",
-                    "Tự động khi tồn dưới mức tối thiểu"
-                  ]
-                }
+              "search": "Tìm dự án, đơn hàng, vật tư...",
+              "title": "Tổng quan",
+              "sub": "Tháng 12/2026 · cập nhật lúc 08:30",
+              "button": "Xuất báo cáo",
+              "kpis": [
+                [
+                  "Dự án đang chạy",
+                  "8",
+                  "+2 so với tháng trước"
+                ],
+                [
+                  "Doanh thu tháng",
+                  "2,4 tỷ",
+                  "+12% so với tháng trước"
+                ],
+                [
+                  "Đơn mua chờ duyệt",
+                  "5",
+                  "2 đơn quá 3 ngày"
+                ],
+                [
+                  "Vật tư cần nhập",
+                  "3",
+                  "Dưới mức tồn tối thiểu"
+                ]
+              ],
+              "chartTitle": "Doanh thu 6 tháng (tỷ đồng)",
+              "chart": [
+                [
+                  "T7",
+                  "1,6",
+                  64
+                ],
+                [
+                  "T8",
+                  "1,9",
+                  76
+                ],
+                [
+                  "T9",
+                  "1,7",
+                  68
+                ],
+                [
+                  "T10",
+                  "2,1",
+                  84
+                ],
+                [
+                  "T11",
+                  "2,2",
+                  88
+                ],
+                [
+                  "T12",
+                  "2,4",
+                  96
+                ]
+              ],
+              "listTitle": "Dự án sắp đến hạn",
+              "list": [
+                [
+                  "Trung tâm thương mại F",
+                  "30/12/2026",
+                  90
+                ],
+                [
+                  "Xưởng may E",
+                  "15/01/2027",
+                  80
+                ],
+                [
+                  "Bệnh viện C - khu 02",
+                  "15/01/2027",
+                  68
+                ],
+                [
+                  "Tòa văn phòng B",
+                  "31/01/2027",
+                  52
+                ]
               ]
             }
           },
           {
             "id": "company-website",
-            "tag": "Website",
-            "title": "Website giới thiệu cho một công ty",
+            "title": "Website",
+            "fullTitle": "Website giới thiệu cho một công ty",
+            "summary": "Dành cho shop, công ty cần website chính thức để giới thiệu với khách hàng.",
+            "facts": [
+              [
+                "Công việc",
+                "Thiết kế, nội dung, lập trình"
+              ],
+              [
+                "Team size",
+                "1 người"
+              ]
+            ],
+            "goal": "Giới thiệu công ty đến khách hàng và cung cấp thông tin liên hệ.",
             "need": "Website giới thiệu công ty.",
             "steps": [
               "Thiết kế bố cục các trang",
               "Viết nội dung",
               "Lập trình website",
-              "Đưa website lên mạng"
+              "Đưa website lên Internet"
             ],
-            "team": "1 người",
-            "caption": "Ảnh từ bản demo, công ty và nội dung đều là mô phỏng.",
+            "details": [
+              [
+                "Kết quả",
+                "Đã đưa lên Internet"
+              ],
+              [
+                "Team size",
+                "1 người"
+              ]
+            ],
+            "fits": [
+              [
+                "Công ty bạn chưa có website",
+                "Website trình bày công ty, sản phẩm, dịch vụ và thông tin liên hệ."
+              ],
+              [
+                "Bạn chỉ có Facebook hoặc Zalo",
+                "Có thêm một địa chỉ chính thức để gửi cho khách hàng."
+              ],
+              [
+                "Bạn chưa chuẩn bị nội dung",
+                "Nội dung các trang được viết trong quá trình làm website."
+              ]
+            ],
             "preview": {
               "kind": "website",
-              "url": "cokhiabc.vn",
               "brand": "Cơ khí ABC",
               "nav": [
                 "Giới thiệu",
-                "Năng lực",
+                "Sản phẩm",
                 "Dự án",
                 "Liên hệ"
               ],
               "cta": "Nhận báo giá",
-              "ctaShort": "Báo giá",
-              "eyebrow": "Gia công theo bản vẽ",
-              "heroTitle": "Gia công cơ khí chính xác cho nhà máy",
-              "heroText": "Cắt laser, chấn, hàn và sơn tĩnh điện, giao đúng hẹn.",
-              "stats": [
+              "heroTitle": "Ống gió và phụ kiện HVAC",
+              "heroText": "Sản xuất và lắp đặt ống gió cho nhà xưởng, tòa nhà và công trình kỹ thuật.",
+              "heroButton": "Xem sản phẩm",
+              "products": [
                 [
-                  "15 năm",
-                  "kinh nghiệm"
+                  "Ống gió chống cháy",
+                  "Theo tiêu chuẩn công trình."
                 ],
                 [
-                  "200+",
-                  "khách hàng"
+                  "Quạt công nghiệp",
+                  "Hút, cấp gió cho nhà xưởng."
                 ],
                 [
-                  "24h",
-                  "gửi báo giá"
+                  "Phụ kiện HVAC",
+                  "Co, tê, van gió, miệng gió."
+                ],
+                [
+                  "Lắp đặt",
+                  "Thi công tại công trình."
+                ]
+              ]
+            }
+          },
+          {
+            "id": "offline-stock",
+            "title": "Phần mềm kho offline",
+            "fullTitle": "Phần mềm nhập xuất tồn cho một công ty thương mại",
+            "summary": "Dành cho shop, công ty đang theo dõi kho bằng sổ hoặc Excel. Không cần Internet.",
+            "facts": [
+              [
+                "Thời gian",
+                "3 ngày"
+              ],
+              [
+                "Team size",
+                "1 người"
+              ]
+            ],
+            "goal": "Theo dõi được số lượng nhập, xuất, tồn và giá trị tồn kho của từng mặt hàng.",
+            "need": "Quản lý nhập, xuất, tồn hàng hóa. Phiếu nhập ghi rõ nhà cung cấp, phiếu xuất ghi rõ khách hàng.",
+            "steps": [
+              "Lấy yêu cầu",
+              "Tư vấn công nghệ phù hợp",
+              "Làm phần mềm nhập xuất tồn theo nghiệp vụ của khách",
+              "Hướng dẫn cách sử dụng"
+            ],
+            "details": [
+              [
+                "Kết quả",
+                "Đã bàn giao"
+              ],
+              [
+                "Thời gian",
+                "3 ngày, 2026"
+              ],
+              [
+                "Team size",
+                "1 người"
+              ],
+              [
+                "Internet",
+                "Không cần"
+              ],
+              [
+                "Cài đặt",
+                "Không cần"
+              ]
+            ],
+            "fits": [
+              [
+                "Bạn đang theo dõi kho bằng sổ hoặc Excel",
+                "Nhập phiếu nhập, phiếu xuất, phần mềm tự tính số tồn."
+              ],
+              [
+                "Bạn cần biết mặt hàng nào sắp hết",
+                "Phần mềm cảnh báo khi tồn kho xuống mức tối thiểu."
+              ],
+              [
+                "Bạn cần phần mềm không phụ thuộc Internet",
+                "Không cần Internet, không cần cài đặt. Mở bằng trình duyệt trên máy tính."
+              ]
+            ],
+            "preview": {
+              "kind": "stock",
+              "app": "Sổ nhập xuất tồn",
+              "appSub": "Nhập · Xuất · Tồn · Giá trị",
+              "sample": "Đang dùng dữ liệu mẫu",
+              "save": "Lưu vào file",
+              "groups": [
+                [
+                  "Tổng quan",
+                  [
+                    "Tổng quan",
+                    "Cần chú ý",
+                    "Báo cáo tổng hợp"
+                  ]
+                ],
+                [
+                  "Số liệu nhập",
+                  [
+                    "Danh mục hàng hóa",
+                    "Nhà cung cấp",
+                    "Khách hàng",
+                    "Nhập, xuất kho"
+                  ]
+                ],
+                [
+                  "Thiết lập",
+                  [
+                    "Cài đặt"
+                  ]
+                ],
+                [
+                  "Hệ thống",
+                  [
+                    "Dữ liệu & sao lưu"
+                  ]
                 ]
               ],
-              "services": [
-                [
-                  "Cắt laser",
-                  "Thép, inox đến 20mm"
-                ],
-                [
-                  "Hàn",
-                  "MIG, TIG theo yêu cầu"
-                ],
-                [
-                  "Sơn tĩnh điện",
-                  "Bền màu ngoài trời"
-                ]
+              "views": [
+                {
+                  "type": "overview",
+                  "tab": "Tổng quan",
+                  "nav": 0,
+                  "title": "Tổng quan",
+                  "sub": "Chỉ tiêu chính, biểu đồ và các dòng cần chú ý",
+                  "ok": "Không có dòng nào cần chú ý.",
+                  "kpis": [
+                    [
+                      "Số mặt hàng",
+                      "6",
+                      ""
+                    ],
+                    [
+                      "Giá trị nhập",
+                      "149 tr",
+                      "148.500.000 đ"
+                    ],
+                    [
+                      "Giá trị xuất",
+                      "97,8 tr",
+                      "97.760.000 đ"
+                    ],
+                    [
+                      "Giá trị tồn",
+                      "240 tr",
+                      "240.355.000 đ"
+                    ],
+                    [
+                      "Sắp hết",
+                      "0",
+                      ""
+                    ]
+                  ],
+                  "stockTitle": "Tồn theo mặt hàng",
+                  "stock": [
+                    [
+                      "HH-01",
+                      "750",
+                      40
+                    ],
+                    [
+                      "HH-02",
+                      "1.850",
+                      100
+                    ],
+                    [
+                      "HH-03",
+                      "8",
+                      2
+                    ],
+                    [
+                      "HH-04",
+                      "300",
+                      16
+                    ],
+                    [
+                      "HH-05",
+                      "140",
+                      8
+                    ],
+                    [
+                      "HH-06",
+                      "32",
+                      3
+                    ]
+                  ],
+                  "donutTitle": "Giá trị xuất theo khách hàng",
+                  "donutValue": "97,8 tr",
+                  "split": [
+                    [
+                      "Khách hàng A",
+                      "49.160.000",
+                      "50,3%",
+                      50.3
+                    ],
+                    [
+                      "Khách hàng B",
+                      "48.600.000",
+                      "49,7%",
+                      49.7
+                    ]
+                  ],
+                  "donutUnit": "tổng",
+                  "buttons": [
+                    [
+                      "Xuất Excel",
+                      1
+                    ],
+                    [
+                      "In",
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "moves",
+                  "tab": "Nhập, xuất kho",
+                  "nav": 6,
+                  "title": "Nhập, xuất kho",
+                  "sub": "Phiếu nhập ghi nhà cung cấp, phiếu xuất ghi khách hàng",
+                  "buttons": [
+                    [
+                      "+ Phiếu nhập",
+                      1
+                    ],
+                    [
+                      "+ Phiếu xuất",
+                      0
+                    ]
+                  ],
+                  "cols": [
+                    "Số phiếu",
+                    "Ngày",
+                    "Loại",
+                    "Nhà cung cấp / Khách hàng",
+                    "Mặt hàng",
+                    "Số lượng",
+                    "Thành tiền"
+                  ],
+                  "kinds": [
+                    "Nhập",
+                    "Xuất"
+                  ],
+                  "rows": [
+                    [
+                      "PX-0014",
+                      "22/12/2026",
+                      1,
+                      "Khách hàng A",
+                      "HH-02 · Co nối PVC 21",
+                      "400",
+                      "3.600.000"
+                    ],
+                    [
+                      "PN-0009",
+                      "21/12/2026",
+                      0,
+                      "Nhà cung cấp Minh An",
+                      "HH-01 · Ống nhựa PVC 21",
+                      "300",
+                      "15.600.000"
+                    ],
+                    [
+                      "PX-0013",
+                      "20/12/2026",
+                      1,
+                      "Khách hàng B",
+                      "HH-05 · Dây điện 2x1.5",
+                      "40",
+                      "40.800.000"
+                    ],
+                    [
+                      "PX-0012",
+                      "19/12/2026",
+                      1,
+                      "Khách hàng A",
+                      "HH-03 · Máy bơm mini",
+                      "12",
+                      "19.800.000"
+                    ],
+                    [
+                      "PN-0008",
+                      "18/12/2026",
+                      0,
+                      "Nhà cung cấp Phú Thành",
+                      "HH-05 · Dây điện 2x1.5",
+                      "100",
+                      "87.000.000"
+                    ],
+                    [
+                      "PX-0011",
+                      "17/12/2026",
+                      1,
+                      "Khách hàng B",
+                      "HH-06 · Ổ cắm 3 lỗ",
+                      "60",
+                      "7.800.000"
+                    ],
+                    [
+                      "PN-0007",
+                      "16/12/2026",
+                      0,
+                      "Nhà cung cấp Minh An",
+                      "HH-02 · Co nối PVC 21",
+                      "1.000",
+                      "6.500.000"
+                    ],
+                    [
+                      "PX-0010",
+                      "15/12/2026",
+                      1,
+                      "Khách hàng A",
+                      "HH-04 · Băng keo cách điện",
+                      "120",
+                      "1.440.000"
+                    ]
+                  ]
+                },
+                {
+                  "type": "items",
+                  "tab": "Hàng hóa",
+                  "nav": 3,
+                  "title": "Danh mục hàng hóa",
+                  "sub": "Mã hàng, đơn vị tính và mức tồn tối thiểu",
+                  "buttons": [
+                    [
+                      "+ Thêm hàng hóa",
+                      1
+                    ],
+                    [
+                      "Xuất Excel",
+                      0
+                    ]
+                  ],
+                  "cols": [
+                    "Mã hàng",
+                    "Tên hàng",
+                    "Đơn vị",
+                    "Tồn",
+                    "Tồn tối thiểu",
+                    "Trạng thái"
+                  ],
+                  "ok": "Đủ hàng",
+                  "rows": [
+                    [
+                      "HH-01",
+                      "Ống nhựa PVC 21",
+                      "cây",
+                      "750",
+                      "100"
+                    ],
+                    [
+                      "HH-02",
+                      "Co nối PVC 21",
+                      "cái",
+                      "1.850",
+                      "200"
+                    ],
+                    [
+                      "HH-03",
+                      "Máy bơm mini",
+                      "cái",
+                      "8",
+                      "5"
+                    ],
+                    [
+                      "HH-04",
+                      "Băng keo cách điện",
+                      "cuộn",
+                      "300",
+                      "50"
+                    ],
+                    [
+                      "HH-05",
+                      "Dây điện 2x1.5",
+                      "cuộn",
+                      "140",
+                      "30"
+                    ],
+                    [
+                      "HH-06",
+                      "Ổ cắm 3 lỗ",
+                      "cái",
+                      "32",
+                      "20"
+                    ]
+                  ]
+                }
               ]
             }
           }
@@ -962,21 +1150,21 @@
         "title2": "câu chuyện của bạn",
         "text": "Không cần biết trước phải làm phần mềm gì. Cứ kể đang kẹt ở đâu hoặc muốn làm gì, tìm cách giải quyết là việc của mình. Nếu chưa cần phần mềm, mình sẽ nói thẳng.",
         "listening": "Sang đang nghe đây",
-        "emailSubject": "Câu chuyện của mình",
+        "emailSubject": "Câu chuyện của tôi",
         "samplesTitle": "Tin nhắn mẫu, để bạn biết nên kể gì",
         "youLabel": "Bạn",
         "sangLabel": "Sang",
         "samples": [
           {
             "id": "stress",
-            "tab": "Khi đang rối",
-            "you": "Chào Sang, xưởng mình khoảng 15 người. Đơn hàng thì nằm trong Zalo, kho mỗi người ghi một file Excel, cuối tháng ngồi khớp số mất mấy ngày.",
+            "tab": "Cần sắp xếp quản lý",
+            "you": "Chào Sang, xưởng bên tôi khoảng 15 người. Đơn hàng thì nằm trong Zalo, kho mỗi người ghi một file Excel, cuối tháng ngồi khớp số mất mấy ngày.",
             "sang": "Chào bạn, mình hình dung được rồi. Bạn gửi mình file Excel đang dùng nhé, mai mình gọi khoảng 15 phút để xem chỗ nào kẹt nhất."
           },
           {
             "id": "plan",
-            "tab": "Khi có kế hoạch",
-            "you": "Chào Sang, shop mình muốn làm website giới thiệu sản phẩm và nhận đơn, sau này nối với file quản lý kho. Logo với ảnh sản phẩm mình có sẵn rồi.",
+            "tab": "Cần làm website",
+            "you": "Chào Sang, shop tôi muốn làm website giới thiệu sản phẩm và nhận đơn, sau này nối với file quản lý kho. Logo với ảnh sản phẩm tôi có sẵn rồi.",
             "sang": "Hay quá. Bạn gửi mình vài website bạn thích và danh sách sản phẩm, mình làm đề xuất phạm vi và chi phí để bạn xem trước."
           }
         ],
@@ -1152,76 +1340,6 @@
             "Updated at 8:00"
           ]
         }
-      },
-      "fork": {
-        "title": "Which side are you on?",
-        "subtitle": "Pick one and I'll tell you how I'd go about it.",
-        "firstStepTitle": "First step",
-        "options": [
-          {
-            "id": "stress",
-            "cardTitle": "Things are a mess",
-            "cardText": "More work every week, numbers that don't match, and everyone comes to you for answers.",
-            "answerTitle": "Take a breath. This can be sorted.",
-            "answerText": "Usually nobody is doing it wrong. The work has simply outgrown the spreadsheet it started in. I'll listen, find the spot that hurts most, and fix that first. No need to rebuild everything at once.",
-            "listTitle": "Sound familiar?",
-            "list": [
-              "Everyone keeps their own Excel file and the numbers never match",
-              "Checking stock means calling the warehouse",
-              "The monthly report takes days",
-              "Orders live in chat apps and in one person's head"
-            ],
-            "firstStep": "Send me the Excel file you use now, or a few photos of how you work. I'll look first, then we set up a call.",
-            "cta": "Send it over",
-            "pathIntro": "For your case, this is the order I'd go in:",
-            "suggestedPath": [
-              {
-                "service": "excel",
-                "why": "clean up and merge the files you use now, so the numbers finally match."
-              },
-              {
-                "service": "system",
-                "why": "move the daily work onto one shared piece of software everyone can see."
-              },
-              {
-                "service": "powerbi",
-                "why": "reports that update themselves, no more pulling numbers together by hand."
-              }
-            ]
-          },
-          {
-            "id": "plan",
-            "cardTitle": "I've got a plan",
-            "cardText": "The idea is burning. Now you need someone to help turn it into something real.",
-            "answerTitle": "Love it! Tell me about the plan.",
-            "answerText": "When you're fired up it's tempting to do everything at once. We'll pick what needs to exist first, build it lean so it runs early, and add the rest step by step.",
-            "listTitle": "Which one is yours?",
-            "list": [
-              "Opening a shop and need a website before launch day",
-              "Moving the workshop onto a system this year",
-              "Need clear reports for an upcoming meeting",
-              "Already on Microsoft 365 and want approvals to run themselves"
-            ],
-            "firstStep": "Send me the plan, even a few lines of notes. I'll propose what to build first, how long it takes and what it costs.",
-            "cta": "Tell me the plan",
-            "pathIntro": "For your plan, here's where I'd start:",
-            "suggestedPath": [
-              {
-                "service": "ba",
-                "why": "sit down together and agree the scope: what first, what later, how long."
-              },
-              {
-                "service": "website",
-                "why": "get online early so customers find you from day one."
-              },
-              {
-                "service": "powerplatform",
-                "why": "as work grows, let the machine handle approvals and alerts."
-              }
-            ]
-          }
-        ],
-        "pathTitle": "Here's the order I'd go in"
       },
       "services": {
         "title": "Services",
@@ -1635,27 +1753,39 @@
             }
           }
         ],
-        "badge": "Suggested for you",
         "notSure": "Not sure which one? Tell me",
         "ask": "Ask about this service"
       },
       "projects": {
-        "title": "Work I've done for clients",
-        "intro": "Client names stay private. The screens come from a demo build that uses a made-up company.",
+        "title": "Freelance projects I've done",
+        "intro": "Client names stay private. Screens use a made-up company and figures.",
+        "open": "See details",
+        "goalLabel": "Goal",
         "needLabel": "What they needed",
         "stepsLabel": "What I did",
-        "resultLabel": "Result",
-        "teamLabel": "Team size",
-        "screensLabel": "Screens in the demo",
-        "open": "See project details",
-        "ask": "Ask about a similar project",
+        "fitLabel": "A good fit when",
+        "next": "Next project",
         "items": [
           {
             "id": "management-system",
-            "tag": "Management software",
-            "short": "Software",
-            "year": "2026",
-            "title": "Management software for a manufacturing workshop",
+            "title": "Management software",
+            "fullTitle": "Management software for a manufacturing workshop",
+            "summary": "For companies with several departments that need to share the same data and process.",
+            "facts": [
+              [
+                "Users",
+                "10+ people every day"
+              ],
+              [
+                "Time",
+                "6 months"
+              ],
+              [
+                "Team size",
+                "3 people"
+              ]
+            ],
+            "goal": "Every department works in the same software, following one shared process.",
             "need": "Shared management software for every department, following the process they already run.",
             "steps": [
               "Gathered requirements from the director and finance director",
@@ -1664,331 +1794,577 @@
               "Built the software and demoed it to each department",
               "Went live one department at a time"
             ],
-            "facts": [
+            "details": [
               [
-                "10+ people",
-                "use it every day"
+                "Result",
+                "Live, used by 10+ people every day"
               ],
               [
-                "6 months",
-                "from survey to go-live"
+                "Time",
+                "Mar – Sep 2026"
               ],
               [
-                "3 people",
-                "team size"
+                "Team size",
+                "3 people"
               ]
             ],
-            "caption": "From a demo build. The company and figures are made up.",
+            "fits": [
+              [
+                "Each department keeps its own numbers",
+                "Everyone works in one software and sees the same numbers."
+              ],
+              [
+                "Work passes through several departments",
+                "The software follows the process the company already runs."
+              ],
+              [
+                "You don't want to change everything at once",
+                "It goes live one department at a time."
+              ]
+            ],
             "preview": {
               "kind": "system",
               "company": "ABC Mechanical",
               "nav": [
                 "Overview",
-                "Orders",
-                "Production",
+                "Projects",
+                "Purchasing",
                 "Stock",
+                "Production",
+                "Accounting",
                 "Reports",
-                "Customers"
+                "Settings"
               ],
-              "views": [
-                {
-                  "tab": "Orders",
-                  "type": "table",
-                  "nav": 1,
-                  "url": "app.abccompany.com/orders",
-                  "title": "Orders",
-                  "button": "+ New order",
-                  "filters": [
-                    [
-                      "All",
-                      "48"
-                    ],
-                    [
-                      "In production",
-                      "12"
-                    ],
-                    [
-                      "To ship",
-                      "5"
-                    ],
-                    [
-                      "Delivered",
-                      "31"
-                    ]
-                  ],
-                  "cols": [
-                    "Order",
-                    "Customer",
-                    "Qty",
-                    "Due",
-                    "Progress",
-                    "Status"
-                  ],
-                  "widths": "54px minmax(0, 1fr) 58px 36px 82px 108px",
-                  "rows": [
-                    [
-                      "SO-1024",
-                      "Tan Phu Co.",
-                      "120 sets",
-                      "26/12",
-                      60,
-                      0
-                    ],
-                    [
-                      "SO-1023",
-                      "Minh Long Co.",
-                      "80 pcs",
-                      "24/12",
-                      100,
-                      1
-                    ],
-                    [
-                      "SO-1022",
-                      "An Phat Co.",
-                      "300 kg",
-                      "20/12",
-                      100,
-                      2
-                    ],
-                    [
-                      "SO-1021",
-                      "Hoa Binh Co.",
-                      "1,500 pcs",
-                      "28/12",
-                      25,
-                      0
-                    ],
-                    [
-                      "SO-1020",
-                      "Phu Thinh Co.",
-                      "45 pcs",
-                      "19/12",
-                      100,
-                      2
-                    ]
-                  ],
-                  "statuses": [
-                    "In production",
-                    "To ship",
-                    "Delivered"
-                  ],
-                  "tones": [
-                    "amber",
-                    "blue",
-                    "green"
-                  ],
-                  "toast": [
-                    "SO-1023 finished production",
-                    "The warehouse was told to ship"
-                  ]
-                },
-                {
-                  "tab": "Production",
-                  "type": "board",
-                  "nav": 2,
-                  "url": "app.abccompany.com/production",
-                  "title": "Work orders",
-                  "button": "+ New",
-                  "columns": [
-                    {
-                      "name": "Waiting",
-                      "count": "3",
-                      "cards": [
-                        [
-                          "WO-0418",
-                          "Steel frames, 120 sets",
-                          "SO-1024 · due 26/12"
-                        ],
-                        [
-                          "WO-0419",
-                          "Inox brackets, 45 pcs",
-                          "SO-1020 · due 19/12"
-                        ]
-                      ]
-                    },
-                    {
-                      "name": "In progress",
-                      "count": "4",
-                      "cards": [
-                        [
-                          "WO-0415",
-                          "Laser cut 3mm steel",
-                          "Cutting team",
-                          70
-                        ],
-                        [
-                          "WO-0416",
-                          "Weld 1,500 frames",
-                          "Welding team",
-                          25
-                        ]
-                      ]
-                    },
-                    {
-                      "name": "Done",
-                      "count": "5",
-                      "cards": [
-                        [
-                          "WO-0412",
-                          "Cabinet shells, 80 pcs",
-                          "Moved to stock"
-                        ],
-                        [
-                          "WO-0410",
-                          "Steel sheet, 300 kg",
-                          "Moved to stock"
-                        ]
-                      ]
-                    }
-                  ],
-                  "toast": [
-                    "WO-0415 cutting done",
-                    "Moved to the welding team"
-                  ]
-                },
-                {
-                  "tab": "Stock",
-                  "type": "table",
-                  "nav": 3,
-                  "url": "app.abccompany.com/stock",
-                  "title": "Stock",
-                  "button": "+ Receive",
-                  "filters": [
-                    [
-                      "All",
-                      "126"
-                    ],
-                    [
-                      "Running low",
-                      "4"
-                    ],
-                    [
-                      "In today",
-                      "3"
-                    ]
-                  ],
-                  "cols": [
-                    "Code",
-                    "Item",
-                    "Stock",
-                    "Min",
-                    "Level",
-                    "Status"
-                  ],
-                  "widths": "52px minmax(0, 1fr) 62px 56px 76px 76px",
-                  "rows": [
-                    [
-                      "ST-001",
-                      "Steel sheet 3mm",
-                      "1,240 kg",
-                      "500 kg",
-                      100,
-                      0
-                    ],
-                    [
-                      "ST-014",
-                      "Welding rods 2.6",
-                      "38 boxes",
-                      "50 boxes",
-                      35,
-                      1
-                    ],
-                    [
-                      "ST-022",
-                      "Grey powder coat",
-                      "210 kg",
-                      "100 kg",
-                      90,
-                      0
-                    ],
-                    [
-                      "ST-031",
-                      "M10 bolts",
-                      "4,500 pcs",
-                      "2,000 pcs",
-                      100,
-                      0
-                    ],
-                    [
-                      "ST-045",
-                      "Inox 304 1.5mm",
-                      "180 kg",
-                      "300 kg",
-                      28,
-                      1
-                    ]
-                  ],
-                  "statuses": [
-                    "In stock",
-                    "Low"
-                  ],
-                  "tones": [
-                    "green",
-                    "amber"
-                  ],
-                  "toast": [
-                    "Purchase request created",
-                    "Automatic when stock drops below the minimum"
-                  ]
-                }
+              "search": "Find projects, orders, materials...",
+              "title": "Overview",
+              "sub": "December 2026 · updated 08:30",
+              "button": "Export report",
+              "kpis": [
+                [
+                  "Running projects",
+                  "8",
+                  "+2 vs last month"
+                ],
+                [
+                  "Revenue this month",
+                  "2.4B",
+                  "+12% vs last month"
+                ],
+                [
+                  "POs to approve",
+                  "5",
+                  "2 waiting over 3 days"
+                ],
+                [
+                  "Materials to reorder",
+                  "3",
+                  "Below minimum stock"
+                ]
+              ],
+              "chartTitle": "Revenue, last 6 months (VND billion)",
+              "chart": [
+                [
+                  "Jul",
+                  "1.6",
+                  64
+                ],
+                [
+                  "Aug",
+                  "1.9",
+                  76
+                ],
+                [
+                  "Sep",
+                  "1.7",
+                  68
+                ],
+                [
+                  "Oct",
+                  "2.1",
+                  84
+                ],
+                [
+                  "Nov",
+                  "2.2",
+                  88
+                ],
+                [
+                  "Dec",
+                  "2.4",
+                  96
+                ]
+              ],
+              "listTitle": "Projects due soon",
+              "list": [
+                [
+                  "Shopping centre F",
+                  "30/12/2026",
+                  90
+                ],
+                [
+                  "Garment factory E",
+                  "15/01/2027",
+                  80
+                ],
+                [
+                  "Hospital C - block 02",
+                  "15/01/2027",
+                  68
+                ],
+                [
+                  "Office tower B",
+                  "31/01/2027",
+                  52
+                ]
               ]
             }
           },
           {
             "id": "company-website",
-            "tag": "Website",
-            "title": "A company website",
+            "title": "Website",
+            "fullTitle": "A company website",
+            "summary": "For shops and companies that need an official website to show customers.",
+            "facts": [
+              [
+                "Work",
+                "Design, content, build"
+              ],
+              [
+                "Team size",
+                "1 person"
+              ]
+            ],
+            "goal": "Introduce the company to customers and give them its contact details.",
             "need": "A website to introduce the company.",
             "steps": [
               "Designed the page layouts",
               "Wrote the content",
               "Built the website",
-              "Put it online"
+              "Put it on the Internet"
             ],
-            "team": "1 person",
-            "caption": "From a demo build. The company and content are made up.",
+            "details": [
+              [
+                "Result",
+                "Live on the Internet"
+              ],
+              [
+                "Team size",
+                "1 person"
+              ]
+            ],
+            "fits": [
+              [
+                "Your company has no website yet",
+                "The site presents the company, products, services and contact details."
+              ],
+              [
+                "You only have Facebook or Zalo",
+                "You get one official address to send to customers."
+              ],
+              [
+                "You haven't prepared any content",
+                "The page content is written while the website is built."
+              ]
+            ],
             "preview": {
               "kind": "website",
-              "url": "abcmechanical.com",
               "brand": "ABC Mechanical",
               "nav": [
                 "About",
-                "Capabilities",
+                "Products",
                 "Projects",
                 "Contact"
               ],
               "cta": "Get a quote",
-              "ctaShort": "Quote",
-              "eyebrow": "Built to your drawings",
-              "heroTitle": "Precision metalwork for factories",
-              "heroText": "Laser cutting, bending, welding and powder coating, delivered on time.",
-              "stats": [
+              "heroTitle": "Air ducts and HVAC fittings",
+              "heroText": "We make and install air ducts for factories, buildings and engineering projects.",
+              "heroButton": "See products",
+              "products": [
                 [
-                  "15 yrs",
-                  "experience"
+                  "Fire-rated ducts",
+                  "Built to project specs."
                 ],
                 [
-                  "200+",
-                  "clients"
+                  "Industrial fans",
+                  "Supply and exhaust for factories."
                 ],
                 [
-                  "24h",
-                  "quote turnaround"
+                  "HVAC fittings",
+                  "Elbows, tees, dampers, grilles."
+                ],
+                [
+                  "Installation",
+                  "Fitted on site."
+                ]
+              ]
+            }
+          },
+          {
+            "id": "offline-stock",
+            "title": "Offline stock software",
+            "fullTitle": "Stock software for a trading company",
+            "summary": "For shops and companies tracking stock in a notebook or Excel. No Internet needed.",
+            "facts": [
+              [
+                "Time",
+                "3 days"
+              ],
+              [
+                "Team size",
+                "1 person"
+              ]
+            ],
+            "goal": "Track the quantity in, out and on hand, and the stock value, for every item.",
+            "need": "Manage stock in, stock out and stock on hand. Receipts name the supplier, issues name the customer.",
+            "steps": [
+              "Gathered the requirements",
+              "Advised on the right technology",
+              "Built the stock software around how they work",
+              "Showed them how to use it"
+            ],
+            "details": [
+              [
+                "Result",
+                "Handed over"
+              ],
+              [
+                "Time",
+                "3 days, 2026"
+              ],
+              [
+                "Team size",
+                "1 person"
+              ],
+              [
+                "Internet",
+                "Not needed"
+              ],
+              [
+                "Install",
+                "Not needed"
+              ]
+            ],
+            "fits": [
+              [
+                "You track stock in a notebook or Excel",
+                "Enter receipts and issues, and the software works out what's on hand."
+              ],
+              [
+                "You need to know what's running low",
+                "The software warns you when stock falls to the minimum."
+              ],
+              [
+                "You need software that doesn't rely on the Internet",
+                "No Internet, no install. It opens in the browser on your computer."
+              ]
+            ],
+            "preview": {
+              "kind": "stock",
+              "app": "Stock book",
+              "appSub": "In · Out · On hand · Value",
+              "sample": "Using sample data",
+              "save": "Save to file",
+              "groups": [
+                [
+                  "Overview",
+                  [
+                    "Overview",
+                    "Needs attention",
+                    "Summary report"
+                  ]
+                ],
+                [
+                  "Data",
+                  [
+                    "Items",
+                    "Suppliers",
+                    "Customers",
+                    "Stock in / out"
+                  ]
+                ],
+                [
+                  "Setup",
+                  [
+                    "Settings"
+                  ]
+                ],
+                [
+                  "System",
+                  [
+                    "Data & backup"
+                  ]
                 ]
               ],
-              "services": [
-                [
-                  "Laser cutting",
-                  "Steel, inox up to 20mm"
-                ],
-                [
-                  "Welding",
-                  "MIG, TIG to spec"
-                ],
-                [
-                  "Powder coating",
-                  "Weatherproof finish"
-                ]
+              "views": [
+                {
+                  "type": "overview",
+                  "tab": "Overview",
+                  "nav": 0,
+                  "title": "Overview",
+                  "sub": "Key figures, charts and lines that need attention",
+                  "ok": "Nothing needs attention.",
+                  "kpis": [
+                    [
+                      "Items",
+                      "6",
+                      ""
+                    ],
+                    [
+                      "Value in",
+                      "149M",
+                      "148,500,000 ₫"
+                    ],
+                    [
+                      "Value out",
+                      "97.8M",
+                      "97,760,000 ₫"
+                    ],
+                    [
+                      "Stock value",
+                      "240M",
+                      "240,355,000 ₫"
+                    ],
+                    [
+                      "Running low",
+                      "0",
+                      ""
+                    ]
+                  ],
+                  "stockTitle": "Stock by item",
+                  "stock": [
+                    [
+                      "HH-01",
+                      "750",
+                      40
+                    ],
+                    [
+                      "HH-02",
+                      "1,850",
+                      100
+                    ],
+                    [
+                      "HH-03",
+                      "8",
+                      2
+                    ],
+                    [
+                      "HH-04",
+                      "300",
+                      16
+                    ],
+                    [
+                      "HH-05",
+                      "140",
+                      8
+                    ],
+                    [
+                      "HH-06",
+                      "32",
+                      3
+                    ]
+                  ],
+                  "donutTitle": "Value out by customer",
+                  "donutValue": "97.8M",
+                  "split": [
+                    [
+                      "Customer A",
+                      "49,160,000",
+                      "50.3%",
+                      50.3
+                    ],
+                    [
+                      "Customer B",
+                      "48,600,000",
+                      "49.7%",
+                      49.7
+                    ]
+                  ],
+                  "donutUnit": "total",
+                  "buttons": [
+                    [
+                      "Export Excel",
+                      1
+                    ],
+                    [
+                      "Print",
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "moves",
+                  "tab": "Stock in / out",
+                  "nav": 6,
+                  "title": "Stock in / out",
+                  "sub": "Receipts name the supplier, issues name the customer",
+                  "buttons": [
+                    [
+                      "+ Receipt",
+                      1
+                    ],
+                    [
+                      "+ Issue",
+                      0
+                    ]
+                  ],
+                  "cols": [
+                    "No.",
+                    "Date",
+                    "Type",
+                    "Supplier / Customer",
+                    "Item",
+                    "Qty",
+                    "Amount"
+                  ],
+                  "kinds": [
+                    "In",
+                    "Out"
+                  ],
+                  "rows": [
+                    [
+                      "OUT-0014",
+                      "22/12/2026",
+                      1,
+                      "Customer A",
+                      "HH-02 · PVC elbow 21",
+                      "400",
+                      "3,600,000"
+                    ],
+                    [
+                      "IN-0009",
+                      "21/12/2026",
+                      0,
+                      "Minh An Supply",
+                      "HH-01 · PVC pipe 21",
+                      "300",
+                      "15,600,000"
+                    ],
+                    [
+                      "OUT-0013",
+                      "20/12/2026",
+                      1,
+                      "Customer B",
+                      "HH-05 · Cable 2x1.5",
+                      "40",
+                      "40,800,000"
+                    ],
+                    [
+                      "OUT-0012",
+                      "19/12/2026",
+                      1,
+                      "Customer A",
+                      "HH-03 · Mini pump",
+                      "12",
+                      "19,800,000"
+                    ],
+                    [
+                      "IN-0008",
+                      "18/12/2026",
+                      0,
+                      "Phu Thanh Supply",
+                      "HH-05 · Cable 2x1.5",
+                      "100",
+                      "87,000,000"
+                    ],
+                    [
+                      "OUT-0011",
+                      "17/12/2026",
+                      1,
+                      "Customer B",
+                      "HH-06 · 3-pin socket",
+                      "60",
+                      "7,800,000"
+                    ],
+                    [
+                      "IN-0007",
+                      "16/12/2026",
+                      0,
+                      "Minh An Supply",
+                      "HH-02 · PVC elbow 21",
+                      "1,000",
+                      "6,500,000"
+                    ],
+                    [
+                      "OUT-0010",
+                      "15/12/2026",
+                      1,
+                      "Customer A",
+                      "HH-04 · Insulating tape",
+                      "120",
+                      "1,440,000"
+                    ]
+                  ]
+                },
+                {
+                  "type": "items",
+                  "tab": "Items",
+                  "nav": 3,
+                  "title": "Item list",
+                  "sub": "Item codes, units and minimum stock",
+                  "buttons": [
+                    [
+                      "+ New item",
+                      1
+                    ],
+                    [
+                      "Export Excel",
+                      0
+                    ]
+                  ],
+                  "cols": [
+                    "Code",
+                    "Item",
+                    "Unit",
+                    "On hand",
+                    "Minimum",
+                    "Status"
+                  ],
+                  "ok": "In stock",
+                  "rows": [
+                    [
+                      "HH-01",
+                      "PVC pipe 21",
+                      "bar",
+                      "750",
+                      "100"
+                    ],
+                    [
+                      "HH-02",
+                      "PVC elbow 21",
+                      "pc",
+                      "1,850",
+                      "200"
+                    ],
+                    [
+                      "HH-03",
+                      "Mini pump",
+                      "pc",
+                      "8",
+                      "5"
+                    ],
+                    [
+                      "HH-04",
+                      "Insulating tape",
+                      "roll",
+                      "300",
+                      "50"
+                    ],
+                    [
+                      "HH-05",
+                      "Cable 2x1.5",
+                      "roll",
+                      "140",
+                      "30"
+                    ],
+                    [
+                      "HH-06",
+                      "3-pin socket",
+                      "pc",
+                      "32",
+                      "20"
+                    ]
+                  ]
+                }
               ]
             }
           }
@@ -2036,13 +2412,13 @@
         "samples": [
           {
             "id": "stress",
-            "tab": "When it's a mess",
+            "tab": "Organizing operations",
             "you": "Hi Sang, our workshop has about 15 people. Orders live in Zalo, everyone keeps stock in their own Excel file, and matching the numbers takes days at month end.",
             "sang": "Hi, I get the picture. Send me the Excel files you use, and I'll call you tomorrow for about 15 minutes to find where it's most stuck."
           },
           {
             "id": "plan",
-            "tab": "When you have a plan",
+            "tab": "A new website",
             "you": "Hi Sang, my shop wants a website to show products and take orders, and later connect it to our stock file. We already have a logo and product photos.",
             "sang": "Sounds good. Send me a few websites you like and your product list, and I'll put together a proposal with scope and cost for you to review."
           }
