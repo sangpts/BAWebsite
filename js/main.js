@@ -1083,9 +1083,9 @@
     var side = el('div', 'sk-side');
     var app = el('div', 'sk-app');
     var mark = el('span', 'sk-mark');
-    mark.innerHTML = svgIcon(SK_KPI[0], 13);
+    mark.innerHTML = svgIcon(SK_KPI[0], 12);
     var at = el('div');
-    at.append(el('strong', null, pv.app), el('small', null, pv.appSub));
+    at.append(el('strong', null, pv.app));
     app.append(mark, at);
     var sample = el('div', 'sk-sample');
     sample.append(el('i'), document.createTextNode(shown(pv.sample)));
@@ -1125,7 +1125,7 @@
   function pjLaptop() {
     var lt = el('div', 'laptop');
     var lid = el('div', 'lt-lid');
-    lid.append(el('i', 'lt-cam'), el('div', 'lt-screen'));
+    lid.append(el('i', 'lt-cam'), el('div', 'lt-screen'), el('span', 'lt-peek'));
     lt.append(lid, el('div', 'lt-base'));
     return lt;
   }
@@ -1168,6 +1168,10 @@
   }
   function pjScreenIn(host) {
     if (!host.firstElementChild) host.appendChild(pjLaptop());
+    // Nhãn "Xem chi tiết" hiện giữa màn hình khi rê chuột lên laptop
+    var peek = host.querySelector('.lt-peek');
+    peek.textContent = shown(T().projects.open);
+    peek.insertAdjacentHTML('beforeend', ARROW_SVG);
     return host.querySelector('.lt-screen');
   }
 
@@ -1191,7 +1195,6 @@
       body.setAttribute('role', 'region');
       body.setAttribute('aria-labelledby', head.id);
       var inner = el('div', 'pj-body-in');
-      inner.appendChild(el('p', 'pj-sum', p.summary));
       var kv = el('dl', 'pj-kv');
       (p.facts || []).forEach(function (f) {
         var r = el('div');
@@ -1206,12 +1209,20 @@
       more.appendChild(el('span', null, P.open));
       more.insertAdjacentHTML('beforeend', ARROW_SVG);
       more.addEventListener('click', function () { pjOpen(p.id, more); });
-      inner.append(kv, slot, more);
+      var meta = el('div', 'pj-meta');
+      meta.append(el('p', 'pj-sum', p.summary), kv);
+      inner.append(meta, slot, more);
+      // Bấm vào mô tả, các dòng thông tin hoặc laptop của dự án đang mở để xem chi tiết (nút "Xem chi tiết" chỉ hiện khi dùng bàn phím)
+      inner.addEventListener('click', function (e) {
+        if (e.target.closest('.pj-more') || String(window.getSelection && window.getSelection())) return;
+        pjOpen(p.id, head);
+      });
       body.appendChild(inner);
       it.append(el('i', 'pj-bar'), head, body);
       return it;
     });
     pjSetActive(state.pjActive, false);
+    pjEqualize();
     if ($('pj-sheet').open) pjFillSheet();
   }
 
@@ -1233,6 +1244,13 @@
       pjPaint(pjScreenIn($('pj-device')), pjItem(id), 0, animate);
       pjPhone($('pj-device'), pjItem(id));
     }
+  }
+  // Phần chữ của các dự án cao bằng nhau: tự chuyển dự án không làm cả khối đổi chiều cao, trang bên dưới không bị giật
+  function pjEqualize() {
+    var metas = document.querySelectorAll('.pj-meta'), h = 0;
+    metas.forEach(function (m) { m.style.minHeight = ''; });
+    metas.forEach(function (m) { h = Math.max(h, m.offsetHeight); });
+    metas.forEach(function (m) { m.style.minHeight = h + 'px'; });
   }
   function pjSelect(id) {
     if (pjStacked()) {
@@ -1261,12 +1279,12 @@
     b.style.animation = '';
   }
 
-  // Tự chuyển dự án trên máy tính: thanh chạy trên đường kẻ của dự án đang mở (CSS lo thời gian), chạy hết thì sang dự án kế.
+  // Tự chuyển dự án (máy tính và điện thoại): thanh chạy trên đường kẻ của dự án đang mở (CSS lo thời gian), chạy hết thì sang dự án kế.
   // Tạm dừng khi khung ra khỏi màn hình, khi rê chuột lên laptop, khi đang dùng bàn phím trong danh sách hoặc đang mở chi tiết.
   function setupProjects() {
     var layout = $('pj-layout'), device = $('pj-device');
     $('project-list').addEventListener('animationend', function (e) {
-      if (e.animationName !== 'pj-fill' || pjStacked()) return;
+      if (e.animationName !== 'pj-fill' || !state.pjActive) return;
       var ids = T().projects.items.map(function (x) { return x.id; });
       pjSetActive(ids[(ids.indexOf(state.pjActive) + 1) % ids.length], true);
     });
@@ -1287,11 +1305,14 @@
     // Bấm vào laptop cũng mở chi tiết (nút "Xem chi tiết" vẫn là cách chính, dùng được bằng bàn phím)
     device.addEventListener('click', function () {
       var it = document.querySelector('.pj-item.is-on');
-      if (it) pjOpen(it.dataset.id, it.querySelector('.pj-more'));
+      if (it) pjOpen(it.dataset.id, it.querySelector('.pj-head'));
     });
     $('pj-next').addEventListener('click', pjNext);
+    var eqTimer = null;
+    window.addEventListener('resize', function () { clearTimeout(eqTimer); eqTimer = setTimeout(pjEqualize, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pjEqualize);
     if (pjStackMq) {
-      var onChange = function () { pjSetActive(state.pjActive, false); };
+      var onChange = function () { pjSetActive(state.pjActive, false); pjEqualize(); };
       if (pjStackMq.addEventListener) pjStackMq.addEventListener('change', onChange);
       else if (pjStackMq.addListener) pjStackMq.addListener(onChange);
     }
