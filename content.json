@@ -412,10 +412,10 @@
           },
           {
             "id": "excel",
-            "title": "Sửa và làm file Excel",
-            "when": "File chạy chậm, công thức rối, chỉ một người hiểu.",
+            "title": "File Excel theo yêu cầu",
+            "when": "Dành cho shop, công ty đang quản lý bằng Excel",
             "get": "File gọn, công thức rõ ràng, hoặc file mới làm đúng việc bạn cần, kèm hướng dẫn.",
-            "summary": "Sửa file chậm, công thức rối thành file gọn gàng, dễ dùng.",
+            "summary": "Làm file mới hoặc chỉnh lại file đang dùng: công thức tự tính, ít nhập tay, dễ theo dõi.",
             "tools": [
               "excel"
             ],
@@ -1666,10 +1666,10 @@
           },
           {
             "id": "excel",
-            "title": "Fixing and building Excel files",
-            "when": "Your file is slow, the formulas are a tangle, and only one person understands it.",
+            "title": "Custom Excel files",
+            "when": "For shops and companies that run on Excel",
             "get": "A tidy file with clear formulas, or a new file that does exactly what you need, with a guide.",
-            "summary": "Slow files and messy formulas become a tidy file anyone can use.",
+            "summary": "A new file, or improvements to the one you use: automatic formulas, less manual entry, easy to follow.",
             "tools": [
               "excel"
             ],
