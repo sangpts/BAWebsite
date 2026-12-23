@@ -104,19 +104,22 @@ h3 { letter-spacing: 0; }
   background-clip: border-box;
   background-size: 200% 100%;
   background-position: 100% 0;
-  transition: background-position .45s cubic-bezier(.65, 0, .35, 1), transform .2s ease, box-shadow .2s ease;
+  transition: background-position .45s cubic-bezier(.65, 0, .35, 1), color .3s ease, transform .2s ease, box-shadow .2s ease;
 }
 .btn-solid { background-image: linear-gradient(to right, var(--bronze) 50%, var(--ink) 50%); }
-.btn-ghost { background-image: linear-gradient(to right, var(--honey) 50%, #FFFFFF 50%); }
+.btn-ghost { background-image: linear-gradient(to right, var(--bronze) 50%, #FFFFFF 50%); }
 .btn-solid:hover, .btn-solid:focus-visible,
 .btn-ghost:hover, .btn-ghost:focus-visible { background-position: 0 0; }
 .btn-solid:hover { color: #FFFFFF; }
-.btn-ghost:hover { color: var(--ink); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--bronze); color: #FFFFFF; }
+.btn-ghost:hover { box-shadow: 0 10px 18px -12px rgba(134, 105, 31, .6); }
 .btn-sm { min-height: 44px; padding: 0 16px; font-size: 14px; }
 .btn-honey { gap: 8px; border: 0; background: var(--honey); color: var(--ink); }
 .btn-honey:hover { background: #E2CD92; color: var(--ink); }
 .btn-ico { display: flex; line-height: 0; }
 .btn-pill { border-radius: 999px; padding: 0 26px; }
+.btn-arrow { flex: none; margin-left: 10px; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.btn:hover .btn-arrow, .btn:focus-visible .btn-arrow { transform: translateX(4px); }
 .btn-ghost-light { border-color: rgba(250, 247, 240, .35); background: transparent; color: var(--bg); }
 .btn-ghost-light:hover { border-color: var(--bg); background: rgba(250, 247, 240, .08); color: var(--bg); }
 
