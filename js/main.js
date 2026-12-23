@@ -325,6 +325,16 @@
   }
 
   // ---------- Bảng nổi trên điện thoại (dùng chung cho dịch vụ và các bước làm việc) ----------
+  // Các phần nhìn thấy được trong bảng nổi: đi xuống qua các khối chỉ bọc một thứ, lấy tối đa 6 phần con
+  function sheetParts(sh) {
+    var n = sh.querySelector('.sheet-body');
+    while (n && n.children.length === 1) n = n.firstElementChild;
+    if (!n) return [];
+    var parts = Array.prototype.filter.call(n.children, function (c) { return c.offsetHeight > 0; }).slice(0, 6);
+    var foot = sh.querySelector('.pj-next');
+    if (foot) parts.push(foot);
+    return parts;
+  }
   function openSheet(sh, opener) {
     if (!sh || !sh.showModal) return;
     sh._opener = opener || null;
@@ -333,9 +343,15 @@
     document.documentElement.classList.add('sheet-open');
     sh.querySelector('.sheet-body').scrollTop = 0;
     if (motionOn && sh.animate) {
-      if (svcNarrow()) sh.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-      else sh.animate([{ opacity: 0, transform: 'translateY(18px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-      try { sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: '::backdrop' }); } catch (e) { /* trình duyệt cũ */ }
+      // Bảng trượt lên (điện thoại) hoặc nổi lên giữa màn hình (máy tính), chậm dần khi tới nơi
+      if (svcNarrow()) sh.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      else sh.animate([{ opacity: 0, transform: 'translateY(18px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      try { sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, pseudoElement: '::backdrop' }); } catch (e) { /* trình duyệt cũ */ }
+      // Nội dung bên trong trôi lên lần lượt từng phần, theo sau bảng
+      sheetParts(sh).forEach(function (n, i) {
+        n.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 480, delay: 90 + i * 55, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+      });
     }
     sh.querySelector('.sheet-close').focus();
   }
@@ -1267,8 +1283,9 @@
     setTimeout(function () {
       var h = $('pj-h-' + id);
       if (!h) return;
-      var top = h.getBoundingClientRect().top;
-      if (top < 16) window.scrollTo({ top: window.scrollY + top - 16, behavior: motionOn ? 'smooth' : 'auto' });
+      // Cuộn lên thì thanh menu sẽ hiện lại, nên chừa chỗ cho nó
+      var top = h.getBoundingClientRect().top, off = headerHeight() + 16;
+      if (top < off) window.scrollTo({ top: window.scrollY + top - off, behavior: motionOn ? 'smooth' : 'auto' });
     }, 420);
   }
   function pjRestartBar() {
@@ -1407,7 +1424,11 @@
 
   function renderAbout(t) {
     var ab = t.about;
-    fill('about-chips', ab.chips || [], function (c) { return el('li', null, c); });
+    fill('about-chips', ab.chips || [], function (c) {
+      var li = el('li');
+      li.append(el('span', 'chip-k', c[0]), el('span', 'chip-v', c[1]));
+      return li;
+    });
     $('journey-toggle-label').textContent = shown(state.journeyOpen ? ab.journeyClose : ab.journeyOpen);
     $('journey-toggle').setAttribute('aria-expanded', String(state.journeyOpen));
     $('journey-panel').hidden = !state.journeyOpen;
@@ -1540,6 +1561,21 @@
     state.lang = lang;
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* chế độ riêng tư */ }
     render();
+    // Đổi ngôn ngữ: tiêu đề lớn lại trồi lên từng chữ
+    if (heroIn) splitHeadline();
+    // Số liệu vừa dựng lại: đang trong màn hình thì đứng sẵn ở số cuối, không lăn lại
+    var band = $('stats');
+    if (band && motionOn) {
+      band.classList.remove('is-counting');
+      prepCountUp();
+      void band.offsetWidth;
+      if (statsSeen) {
+        band.classList.add('no-roll');
+        band.classList.add('is-counting');
+        void band.offsetWidth;
+        band.classList.remove('no-roll');
+      }
+    }
     // Đổi ngôn ngữ: nội dung mờ đi rồi hiện lại cho mềm, không bị giật chữ
     if (motionOn) {
       document.querySelectorAll('main, footer').forEach(function (n) {
@@ -1622,33 +1658,186 @@
     setupCountUp();
   }
 
-  // Ba con số ở dải số liệu chạy từ 0 lên khi lướt tới (mỗi lần dải này vào màn hình)
+  // Ba con số ở dải số liệu lăn từ 0 lên như đồng hồ số khi lướt tới (mỗi lần dải này vào màn hình).
+  // Cả cột số trượt bằng transform nên chạy êm, không nhảy từng nấc và không làm xô chữ bên cạnh.
+  var statsSeen = false, heroIn = false;
+  function prepCountUp() {
+    var band = $('stats');
+    if (!band || !motionOn) return;
+    band.querySelectorAll('.stat-value').forEach(function (v, i) {
+      var m = /^(\D*)(\d+)(.*)$/.exec(v.dataset.final || '');
+      if (!m || v.querySelector('.roll')) return;
+      var n = parseInt(m[2], 10);
+      if (n > 60) return;
+      var strip = el('span', 'roll-strip');
+      for (var d = 0; d <= n; d++) strip.appendChild(el('span', null, String(d)));
+      strip.style.setProperty('--to', -n * 1.1 + 'em');
+      strip.style.setProperty('--d', i * 120 + 'ms');
+      var roll = el('span', 'roll');
+      roll.appendChild(strip);
+      var look = el('span', null);
+      look.setAttribute('aria-hidden', 'true');
+      look.append(m[1], roll, m[3]);
+      v.textContent = '';
+      v.append(el('span', 'sr-only', v.dataset.final), look);
+    });
+  }
   function setupCountUp() {
     var band = $('stats');
-    if (!band || !window.requestAnimationFrame) return;
-    var run = 0;
-    function play() {
-      var my = ++run;
-      band.querySelectorAll('.stat-value').forEach(function (v, i) {
-        var m = /^(\D*)(\d+)(.*)$/.exec(v.dataset.final || '');
-        if (!m) return;
-        var target = parseInt(m[2], 10), start = null, delay = i * 150, dur = 1100;
-        v.textContent = m[1] + '0' + m[3];
-        function frame(ts) {
-          if (my !== run) return;
-          if (start === null) start = ts + delay;
-          var k = Math.min(1, Math.max(0, (ts - start) / dur));
-          var eased = 1 - Math.pow(1 - k, 3);
-          v.textContent = m[1] + Math.round(target * eased) + m[3];
-          if (k < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      });
-    }
+    if (!band) return;
+    prepCountUp();
+    void band.offsetWidth; // để lần thêm lớp đầu tiên có hiệu ứng chạy
     new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) play();
-      else run++; // ra khỏi màn hình: dừng, lần sau vào lại thì chạy lại từ đầu
+      statsSeen = en[0].isIntersecting;
+      // Ra khỏi màn hình: về 0 ngay (không có hiệu ứng), lần sau vào lại thì lăn lại từ đầu.
+      // Lúc mở trang thì chờ phần đầu trang hiện ra đã (xem startHero).
+      if (heroIn) band.classList.toggle('is-counting', statsSeen);
     }, { threshold: 0.5 }).observe(band);
+  }
+
+  // ---------- Bấm link trong trang: cuộn êm tới phần cần đến ----------
+  // Tự cuộn theo đường cong chậm - nhanh - chậm, thời gian theo quãng đường.
+  // Cuộn sẵn của trình duyệt trên điện thoại thường vọt một phát rồi khựng lại.
+  var glide = null;
+  function glideTo(target) {
+    var root = document.documentElement;
+    function dest() {
+      var y = target ? target.getBoundingClientRect().top + window.scrollY : 0;
+      return Math.max(0, Math.min(root.scrollHeight - window.innerHeight, y));
+    }
+    if (glide) glide();
+    var from = window.scrollY, dist = dest() - from;
+    // Tới một phần trong trang: cất thanh menu đi để không che tiêu đề phần đó
+    var hd = document.querySelector('.site-header');
+    if (target && hd && motionOn) hd.classList.add('is-hidden');
+    root.style.scrollBehavior = 'auto';
+    if (!motionOn || Math.abs(dist) < 2) { window.scrollTo(0, from + dist); root.style.scrollBehavior = ''; return; }
+    var dur = Math.min(950, Math.max(500, Math.abs(dist) * 0.4)), start = null, raf = 0;
+    var stops = ['wheel', 'touchstart', 'keydown'];
+    function stop() {
+      cancelAnimationFrame(raf);
+      root.style.scrollBehavior = '';
+      stops.forEach(function (t) { window.removeEventListener(t, stop); });
+      glide = null;
+    }
+    // Người dùng tự cuộn hoặc chạm vào trang thì nhường lại ngay
+    stops.forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    glide = stop;
+    function step(ts) {
+      if (start === null) start = ts;
+      var k = Math.min(1, (ts - start) / dur);
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, from + (dest() - from) * e); // tính lại đích mỗi khung, phòng trang đổi chiều cao
+      if (k < 1) raf = requestAnimationFrame(step); else stop();
+    }
+    raf = requestAnimationFrame(step);
+  }
+  // ---------- Thanh menu: lướt xuống thì ẩn, lướt lên thì hiện; nút lên đầu trang ----------
+  function headerHeight() {
+    var hd = document.querySelector('.site-header');
+    return hd ? hd.offsetHeight : 0;
+  }
+  function setupHeader() {
+    var hd = document.querySelector('.site-header'), up = $('to-top');
+    var root = document.documentElement, lastY = window.scrollY, ticking = false;
+    function update() {
+      ticking = false;
+      var y = Math.max(0, window.scrollY), dy = y - lastY;
+      if (root.classList.contains('sheet-open')) { lastY = y; return; }
+      if (y < headerHeight() + 8) hd.classList.remove('is-hidden');
+      else if (glide && dy > 0) hd.classList.add('is-hidden'); // đang tự cuộn xuống tới một phần: ẩn luôn để không che tiêu đề
+      else if (dy > 8 && !kbInHeader()) hd.classList.add('is-hidden');
+      else if (dy < -8 && !glide) hd.classList.remove('is-hidden');
+      // Rung nhẹ vài pixel thì cộng dồn, chưa tính là đổi hướng
+      if (Math.abs(dy) > 8 || y < 8) lastY = y;
+      hd.classList.toggle('is-stuck', y > 4);
+      up.classList.toggle('is-on', y > window.innerHeight * 1.2);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    function kbInHeader() {
+      try { return !!hd.querySelector(':focus-visible'); } catch (err) { return false; }
+    }
+    // Dùng bàn phím đi vào menu thì menu hiện ra
+    hd.addEventListener('focusin', function () { hd.classList.remove('is-hidden'); });
+    up.addEventListener('click', function (e) {
+      if (location.hash) history.pushState(null, '', location.pathname + location.search);
+      glideTo(null);
+      if (e.detail === 0) document.querySelector('.brand').focus({ preventScroll: true });
+    });
+    update();
+  }
+  function setupGlide() {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var hash = a.getAttribute('href');
+      var id = decodeURIComponent(hash.slice(1));
+      var target = id === 'top' ? null : document.getElementById(id);
+      if (id !== 'top' && !target) return;
+      e.preventDefault();
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      glideTo(target);
+      // Dùng bàn phím (Enter): chuyển luôn chỗ đang đứng sang phần vừa tới
+      if (e.detail === 0 && target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  // ---------- Mở trang: dựng xong, có font rồi mới hiện, để chữ không nhảy ----------
+  function whenFontsReady(cb) {
+    var called = false;
+    function go() { if (!called) { called = true; cb(); } }
+    setTimeout(go, 700); // mạng chậm thì không chờ quá lâu
+    if (document.fonts && document.fonts.load) {
+      Promise.all(['400', '600', '700'].map(function (w) { return document.fonts.load(w + ' 16px "Space Grotesk"'); }))
+        .then(go, go);
+    } else go();
+  }
+  // Đợi tới khi trình duyệt vẽ đều tay trở lại (2 khung hình liền nhau đều nhanh), tối đa 600ms
+  function whenCalm(cb) {
+    var last = 0, calm = 0, t0 = performance.now();
+    function f(ts) {
+      if (last && ts - last < 25) calm++; else calm = 0;
+      last = ts;
+      if (calm >= 2 || ts - t0 > 600) cb(); else requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  // Tiêu đề lớn đầu trang: tách thành từng chữ để mỗi chữ trồi lên từ dưới một đường cắt, lần lượt từ trái sang phải
+  function splitHeadline() {
+    var k = 0;
+    document.querySelectorAll('.hero-copy h1 > span').forEach(function (line) {
+      var words = line.textContent.trim().split(/\s+/);
+      line.textContent = '';
+      words.forEach(function (w, i) {
+        if (i) line.append(' ');
+        var box = document.createElement('span');
+        box.className = 'hw';
+        var inner = document.createElement('span');
+        inner.textContent = w;
+        inner.style.setProperty('--w', k++);
+        box.appendChild(inner);
+        line.appendChild(box);
+      });
+    });
+  }
+  function startHero() {
+    splitHeadline();
+    heroIn = true;
+    document.documentElement.classList.add('hero-in');
+    // Dải số liệu hiện ra sau phần chữ một chút, hiện rồi số mới lăn
+    setTimeout(function () {
+      var band = $('stats');
+      if (band) band.classList.toggle('is-counting', statsSeen);
+    }, 350);
+  }
+  function showPage() {
+    document.documentElement.classList.remove('is-loading');
   }
 
   function init(json) {
@@ -1679,7 +1868,8 @@
     setupSheet($('pj-sheet'));
     setupProjects();
     setupStepSheet();
-    setupMotion();
+    setupGlide();
+    setupHeader();
     // Tới phần liên hệ cuối trang (đã có sẵn các ô Zalo / điện thoại / email) thì ẩn nút nổi để không bị trùng
     var channels = document.getElementById('lien-he');
     if (channels && 'IntersectionObserver' in window) {
@@ -1697,10 +1887,24 @@
       chat.classList.add('is-visible');
     }
     // Trang mở bằng link có #phần: id chỉ có sau khi dựng, nên cuộn tới đó lúc này.
+    // Trang còn ẩn nên nhảy thẳng tới, không cuộn.
     if (hashKey) {
       var target = document.querySelector('[data-section="' + hashKey + '"]');
-      if (target) target.scrollIntoView();
+      if (target) {
+        document.documentElement.style.scrollBehavior = 'auto';
+        target.scrollIntoView();
+        document.documentElement.style.scrollBehavior = '';
+      }
     }
+    // Có font rồi mới hiện trang và bắt đầu các hiệu ứng, cùng một khung hình
+    whenFontsReady(function () {
+      requestAnimationFrame(function () {
+        setupMotion();
+        showPage();
+        // Khung hình đầu tiên phải vẽ cả trang nên nặng: đợi vẽ xong, máy rảnh rồi mới cho phần đầu trang chạy hiệu ứng
+        if (motionOn) whenCalm(startHero);
+      });
+    });
   }
 
   // Luôn hỏi lại máy chủ để không dùng nhầm nội dung cũ đã lưu trong trình duyệt.
@@ -1712,5 +1916,6 @@
     .then(init)
     .catch(function (err) {
       console.error('Không đọc được content.json:', err);
+      showPage();
     });
 })();

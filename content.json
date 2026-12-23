@@ -30,7 +30,8 @@
         "barZalo": "Zalo",
         "barPhone": "Gọi",
         "barEmail": "Email",
-        "close": "Đóng"
+        "close": "Đóng",
+        "toTop": "Lên đầu trang"
       },
       "nav": {
         "name": "Phùng Tấn Sang",
@@ -1190,7 +1191,7 @@
         "facts": [
           {
             "label": "Kinh nghiệm",
-            "value": "~4 năm, 3 năm trong sản xuất"
+            "value": "+4 năm, 3 năm trong doanh nghiệp sản xuất"
           },
           {
             "label": "Thế mạnh",
@@ -1211,8 +1212,8 @@
           },
           {
             "year": "2026",
-            "title": "Làm trọn một dự án freelance",
-            "text": "Tự đi hết một vòng: khảo sát, BRD, SRS, viết code cùng AI, demo và go-live. Học được cách chịu trách nhiệm cho cả một sản phẩm.",
+            "title": "Nhận dự án freelance",
+            "text": "Làm phần mềm quản lý cho một xưởng sản xuất cùng team 3 người và phần mềm kho cho một công ty thương mại. Làm việc trực tiếp với khách hàng từ lúc lấy yêu cầu đến khi bàn giao và hướng dẫn sử dụng.",
             "dot": "2026",
             "badge": "Freelance, vẫn giữ việc chính",
             "badgeStyle": "soft"
@@ -1248,9 +1249,18 @@
         "cardTitle": "Người sẽ làm cùng bạn",
         "cardText": "Mình là Sang, IT - Business Analyst với hơn 4 năm làm phần mềm cho doanh nghiệp, phần lớn trong nhà máy. Với mình, phần mềm tốt bắt đầu từ việc hiểu đúng nhu cầu, nên mình luôn hỏi kỹ và nắm rõ quy trình trước khi làm.",
         "chips": [
-          "~4 năm, 3 năm trong sản xuất",
-          "ERP, MES, Power Platform, Power BI, Excel",
-          "Cử nhân CNTT, FPT Greenwich"
+          [
+            "Kinh nghiệm",
+            "+4 năm, 3 năm trong doanh nghiệp sản xuất"
+          ],
+          [
+            "Thế mạnh",
+            "ERP, MES, Power Platform, Power BI, Excel"
+          ],
+          [
+            "Học vấn",
+            "Cử nhân CNTT, FPT Greenwich"
+          ]
         ],
         "journeyOpen": "Xem hành trình của mình",
         "journeyClose": "Ẩn hành trình"
@@ -1284,7 +1294,8 @@
         "barZalo": "Zalo",
         "barPhone": "Call",
         "barEmail": "Email",
-        "close": "Close"
+        "close": "Close",
+        "toTop": "Back to top"
       },
       "nav": {
         "name": "Phung Tan Sang",
@@ -2444,7 +2455,7 @@
         "facts": [
           {
             "label": "Experience",
-            "value": "~4 years, 3 in manufacturing"
+            "value": "4+ years, 3 at manufacturing companies"
           },
           {
             "label": "Strengths",
@@ -2465,8 +2476,8 @@
           },
           {
             "year": "2026",
-            "title": "A whole freelance project, end to end",
-            "text": "Went the full loop: survey, BRD, SRS, coding with AI, demos and go-live. Learned to own a whole product.",
+            "title": "Freelance projects",
+            "text": "Management software for a manufacturing workshop, in a team of three, and stock software for a trading company. Worked directly with clients from requirements to handover and user guidance.",
             "dot": "2026",
             "badge": "Freelance, alongside my day job",
             "badgeStyle": "soft"
@@ -2502,9 +2513,18 @@
         "cardTitle": "The person you'll work with",
         "cardText": "I'm Sang, an IT - Business Analyst with over 4 years building software for businesses, mostly in factories. I believe good software starts with understanding what you really need, so I always ask, listen and understand the process before building anything.",
         "chips": [
-          "~4 years, 3 in manufacturing",
-          "ERP, MES, Power Platform, Power BI, Excel",
-          "BSc in IT, FPT Greenwich"
+          [
+            "Experience",
+            "4+ years, 3 at manufacturing companies"
+          ],
+          [
+            "Strengths",
+            "ERP, MES, Power Platform, Power BI, Excel"
+          ],
+          [
+            "Education",
+            "BSc in IT, FPT Greenwich"
+          ]
         ],
         "journeyOpen": "See my journey",
         "journeyClose": "Hide my journey"
