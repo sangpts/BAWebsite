@@ -35,6 +35,7 @@
       },
       "nav": {
         "name": "Phùng Tấn Sang",
+        "home": "Trang chủ",
         "services": "Dịch vụ",
         "process": "Cách làm việc",
         "projects": "Dự án",
@@ -1299,6 +1300,7 @@
       },
       "nav": {
         "name": "Phung Tan Sang",
+        "home": "Home",
         "services": "Services",
         "process": "How I work",
         "projects": "Projects",

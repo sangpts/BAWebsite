@@ -1458,6 +1458,11 @@ html.sheet-open { overflow: hidden; }
   .hero-art { justify-self: center; }
 }
 
+/* Màn hình hẹp: bỏ mục Trang chủ cho thanh menu khỏi chật (bấm logo, tên ở bên trái cũng về đầu trang) */
+@media (max-width: 999px) {
+  .nav a[href="#top"] { display: none; }
+}
+
 @media (max-width: 860px) {
   .nav { display: none; }
   .header-inner { justify-content: space-between; }

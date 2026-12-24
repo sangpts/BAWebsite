@@ -1701,15 +1701,15 @@
   var glide = null;
   function glideTo(target) {
     var root = document.documentElement;
+    // Dừng ngay dưới thanh menu (thanh menu đứng yên suốt lúc cuộn, không vụt lên vụt xuống)
     function dest() {
-      var y = target ? target.getBoundingClientRect().top + window.scrollY : 0;
+      var y = target ? target.getBoundingClientRect().top + window.scrollY - headerHeight() : 0;
       return Math.max(0, Math.min(root.scrollHeight - window.innerHeight, y));
     }
     if (glide) glide();
     var from = window.scrollY, dist = dest() - from;
-    // Tới một phần trong trang: cất thanh menu đi để không che tiêu đề phần đó
     var hd = document.querySelector('.site-header');
-    if (target && hd && motionOn) hd.classList.add('is-hidden');
+    if (hd) hd.classList.remove('is-hidden');
     root.style.scrollBehavior = 'auto';
     if (!motionOn || Math.abs(dist) < 2) { window.scrollTo(0, from + dist); root.style.scrollBehavior = ''; return; }
     var dur = Math.min(950, Math.max(500, Math.abs(dist) * 0.4)), start = null, raf = 0;
@@ -1744,8 +1744,8 @@
       ticking = false;
       var y = Math.max(0, window.scrollY), dy = y - lastY;
       if (root.classList.contains('sheet-open')) { lastY = y; return; }
-      if (y < headerHeight() + 8) hd.classList.remove('is-hidden');
-      else if (glide && dy > 0) hd.classList.add('is-hidden'); // đang tự cuộn xuống tới một phần: ẩn luôn để không che tiêu đề
+      if (glide) { hd.classList.remove('is-hidden'); lastY = y; } // đang tự cuộn tới một phần: thanh menu đứng yên
+      else if (y < headerHeight() + 8) hd.classList.remove('is-hidden');
       else if (dy > 8 && !kbInHeader()) hd.classList.add('is-hidden');
       else if (dy < -8 && !glide) hd.classList.remove('is-hidden');
       // Rung nhẹ vài pixel thì cộng dồn, chưa tính là đổi hướng
@@ -1778,7 +1778,9 @@
       var target = id === 'top' ? null : document.getElementById(id);
       if (id !== 'top' && !target) return;
       e.preventDefault();
-      if (location.hash !== hash) history.pushState(null, '', hash);
+      // Về đầu trang: bỏ luôn phần #… trên đường link cho gọn
+      var url = target ? hash : location.pathname + location.search;
+      if (location.hash !== (target ? hash : '')) history.pushState(null, '', url);
       glideTo(target);
       // Dùng bàn phím (Enter): chuyển luôn chỗ đang đứng sang phần vừa tới
       if (e.detail === 0 && target) {
