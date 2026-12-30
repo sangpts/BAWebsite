@@ -1,5 +1,5 @@
 {
-  "defaultLang": "vi",
+  "defaultLang": "en",
   "portrait": "images/profile.webp",
   "contact": {
     "zalo": {
@@ -41,8 +41,16 @@
         "projects": "Dự án",
         "about": "Về mình",
         "contact": "Liên hệ",
-        "tagline": "Freelance phần mềm, website, báo cáo",
+        "tagline": "IT - Business Analyst",
         "cta": "Nhận báo giá"
+      },
+      "intro": {
+        "tagline": "Freelance phần mềm, website & báo cáo",
+        "labels": {
+          "system": "Phần mềm",
+          "website": "Website",
+          "docs": "Tài liệu nghiệp vụ, quy trình"
+        }
       },
       "hero": {
         "role": "IT - Business Analyst",
@@ -50,41 +58,91 @@
         "text": "Mình khảo sát cách bạn đang làm, rồi làm phần mềm theo đúng quy trình đó. Ít nhập tay, số liệu khớp, báo cáo tự ra. Có đề xuất và báo giá rõ ràng trước khi bắt đầu.",
         "ctaPrimary": "Nhận báo giá",
         "ctaSecondary": "Xem dịch vụ",
-        "badge": "Nhận dự án trọn gói",
+        "badge": "Freelance",
         "titleMain": "Phần mềm, website và báo cáo",
         "titleSub": "cho shop và doanh nghiệp nhỏ",
         "art": {
-          "url": "quanly.congtyabc.vn",
-          "kpis": [
+          "company": "Cơ khí ABC",
+          "title": "Lệnh sản xuất hôm nay",
+          "count": "12 lệnh",
+          "codePrefix": "LSX-",
+          "stages": [
+            "Cắt",
+            "Hàn",
+            "Sơn",
+            "Đóng gói"
+          ],
+          "doing": [
+            "Đang cắt",
+            "Đang hàn",
+            "Đang sơn",
+            "Đang đóng gói"
+          ],
+          "done": "Xong, chờ giao",
+          "orders": [
             [
-              "Doanh thu",
-              "1,2 tỷ",
-              "+12%"
+              "Khung kệ thép 2m",
+              "120 bộ"
             ],
             [
-              "Đơn hàng",
-              "348",
-              "+8%"
+              "Bàn thao tác inox",
+              "40 cái"
             ],
             [
-              "Tồn kho",
-              "1.240",
-              "Khớp"
+              "Giá treo khuôn",
+              "16 bộ"
+            ],
+            [
+              "Xe đẩy hàng 300kg",
+              "60 cái"
             ]
           ],
-          "statuses": [
-            "Sản xuất",
-            "Chờ xuất kho",
-            "Đã giao"
+          "more": [
+            [
+              "Tủ dụng cụ 5 ngăn",
+              "25 cái"
+            ],
+            [
+              "Lan can cầu thang",
+              "80 m"
+            ],
+            [
+              "Pallet thép",
+              "200 cái"
+            ],
+            [
+              "Giá kệ kho 4 tầng",
+              "30 bộ"
+            ]
           ],
-          "orderButton": "Đặt hàng",
+          "phoneTitle": "Chờ duyệt",
+          "requests": [
+            [
+              "Thép tấm 5 ly",
+              "2 tấn · 38,5 triệu",
+              "Kho · anh Tuấn"
+            ],
+            [
+              "Que hàn 3.2 ly",
+              "20 hộp · 4,2 triệu",
+              "Tổ hàn · chị Lan"
+            ],
+            [
+              "Sơn tĩnh điện xám",
+              "60 kg · 7,8 triệu",
+              "Tổ sơn · anh Phúc"
+            ]
+          ],
+          "reject": "Từ chối",
+          "approve": "Duyệt",
+          "approved": "Đã duyệt",
           "notice": [
-            "Đề xuất mua hàng",
-            "Đã duyệt trên điện thoại"
+            "{code} đã xong",
+            "Kho đã nhận thông báo"
           ],
           "report": [
-            "Báo cáo tháng 12",
-            "Tự cập nhật lúc 8:00"
+            "Bao-cao-thang-12.xlsx",
+            "Tự gửi lúc 8:00 mỗi sáng"
           ]
         }
       },
@@ -1306,8 +1364,16 @@
         "projects": "Projects",
         "about": "About",
         "contact": "Contact",
-        "tagline": "Freelance software, websites, reports",
+        "tagline": "IT - Business Analyst",
         "cta": "Get a quote"
+      },
+      "intro": {
+        "tagline": "Freelance software, websites & reports",
+        "labels": {
+          "system": "Software",
+          "website": "Websites",
+          "docs": "Business docs & processes"
+        }
       },
       "hero": {
         "role": "IT - Business Analyst",
@@ -1315,41 +1381,91 @@
         "text": "Tell me how you work today. I look at it in person or online, then build software around your process: less manual entry, numbers that match, reports that build themselves. You get a clear proposal and quote before anything starts.",
         "ctaPrimary": "Get a quote",
         "ctaSecondary": "See services",
-        "badge": "Taking on end-to-end projects",
+        "badge": "Freelance",
         "titleMain": "Software, websites and reports",
         "titleSub": "for shops and small businesses",
         "art": {
-          "url": "app.abccompany.com",
-          "kpis": [
+          "company": "ABC Mechanical",
+          "title": "Today's work orders",
+          "count": "12 orders",
+          "codePrefix": "WO-",
+          "stages": [
+            "Cut",
+            "Weld",
+            "Paint",
+            "Pack"
+          ],
+          "doing": [
+            "Cutting",
+            "Welding",
+            "Painting",
+            "Packing"
+          ],
+          "done": "Done, ready to ship",
+          "orders": [
             [
-              "Revenue",
-              "₫1.2B",
-              "+12%"
+              "2m steel rack frame",
+              "120 sets"
             ],
             [
-              "Orders",
-              "348",
-              "+8%"
+              "Stainless work table",
+              "40 pcs"
             ],
             [
-              "Stock",
-              "1,240",
-              "Matched"
+              "Mold hanging rack",
+              "16 sets"
+            ],
+            [
+              "300kg hand trolley",
+              "60 pcs"
             ]
           ],
-          "statuses": [
-            "In production",
-            "To ship",
-            "Delivered"
+          "more": [
+            [
+              "5-drawer tool cabinet",
+              "25 pcs"
+            ],
+            [
+              "Stair railing",
+              "80 m"
+            ],
+            [
+              "Steel pallet",
+              "200 pcs"
+            ],
+            [
+              "4-tier storage rack",
+              "30 sets"
+            ]
           ],
-          "orderButton": "Place order",
+          "phoneTitle": "To approve",
+          "requests": [
+            [
+              "5mm steel plate",
+              "2 t · ₫38.5M",
+              "Warehouse · Tuan"
+            ],
+            [
+              "3.2mm welding rods",
+              "20 boxes · ₫4.2M",
+              "Welding · Lan"
+            ],
+            [
+              "Grey powder coat",
+              "60 kg · ₫7.8M",
+              "Paint · Phuc"
+            ]
+          ],
+          "reject": "Reject",
+          "approve": "Approve",
+          "approved": "Approved",
           "notice": [
-            "Purchase request",
-            "Approved on phone"
+            "{code} is done",
+            "Warehouse has been notified"
           ],
           "report": [
-            "December report",
-            "Updated at 8:00"
+            "Report-December.xlsx",
+            "Sent automatically at 8:00"
           ]
         }
       },

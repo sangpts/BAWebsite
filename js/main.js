@@ -13,6 +13,95 @@
     contact: { vi: 'lien-he', en: 'contact' }
   };
 
+  // ---------- Màn chào lúc mới vào trang ----------
+  // Chạy ngay khi tải script, song song với lúc trang tải nội dung. Rời đi khi đã chạy đủ ~1,7 giây và trang đã sẵn sàng
+  // (chậm nhất 3,2 giây); bấm chuột hoặc phím bất kỳ thì rời ngay.
+  // Hỏi lại máy chủ mỗi lần để không dùng nhầm nội dung cũ đã lưu trong trình duyệt. Gọi ngay từ đầu để màn chào cũng dùng được.
+  var contentReq = fetch('content.json', { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+
+  var intro = (function () {
+    var box = document.getElementById('intro');
+    var root = document.documentElement;
+    var waiting = [], open = false, ready = false, minDone = false, leaving = false;
+    function after(cb) { if (open) cb(); else waiting.push(cb); }
+    function release() { open = true; waiting.splice(0).forEach(function (f) { f(); }); }
+    if (!box || !root.classList.contains('has-intro')) {
+      if (box) box.remove();
+      open = true;
+      return { after: after, ready: function () {} };
+    }
+    // Tên và câu giới thiệu lấy từ content.json (nav.name, intro.tagline), theo ngôn ngữ sẽ mở, cùng thứ tự ưu tiên với trang:
+    // ?lang, lựa chọn đã lưu, ngôn ngữ mặc định. Nội dung về chậm thì tạm hiện tên không dấu, chưa có câu giới thiệu.
+    var nameEl = document.getElementById('intro-name'), tagEl = document.getElementById('intro-tag');
+    var nav = null;
+    function pickNav(json) {
+      var lang = new URL(location.href).searchParams.get('lang'), saved = null;
+      try { saved = localStorage.getItem(STORE_KEY); } catch (e) { /* bỏ qua */ }
+      var L = json.languages[lang] || json.languages[saved] || json.languages[json.defaultLang || 'vi'];
+      return L && { name: L.nav && L.nav.name, tagline: L.intro && L.intro.tagline, labels: (L.intro && L.intro.labels) || {}, brands: json.brandIcons || {} };
+    }
+    // Tên hiện từng chữ cái, từ mờ nhoè sang rõ, lần lượt từ trái sang phải. Mỗi từ gói riêng để không bị ngắt giữa từ.
+    function fillName(text) {
+      if (nameEl.firstChild) return;
+      var k = 0;
+      text.split(' ').forEach(function (w, i) {
+        if (i) nameEl.append(' ');
+        var word = el('span', 'nw');
+        Array.from(w).forEach(function (c) {
+          var s = document.createElement('span');
+          s.className = 'ch';
+          s.textContent = c;
+          s.style.setProperty('--i', k++);
+          word.appendChild(s);
+        });
+        nameEl.appendChild(word);
+      });
+    }
+    var gotContent = contentReq.then(function (json) {
+      nav = pickNav(json);
+      if (nav && !leaving) tagEl.textContent = shown(nav.tagline || '');
+      // Tên dịch vụ dưới mỗi icon: Microsoft lấy đúng tên sản phẩm, còn lại theo ngôn ngữ (intro.labels)
+      if (nav) box.querySelectorAll('[data-lab]').forEach(function (lab) {
+        var k = lab.getAttribute('data-lab'), t = nav.labels[k] || (nav.brands[k] && nav.brands[k].name);
+        if (t) lab.textContent = shown(t);
+      });
+    }, function () {});
+    function maybeLeave() { if (ready && minDone) leave(); }
+    function leave() {
+      if (leaving) return;
+      leaving = true;
+      var fly = box.querySelector('.intro-fly');
+      var target = document.querySelector('.brand-avatar');
+      var a = fly.getBoundingClientRect(), t = target && target.getBoundingClientRect();
+      if (t && t.width && t.bottom > 0 && t.top < innerHeight) {
+        var dx = t.left + t.width / 2 - (a.left + a.width / 2), dy = t.top + t.height / 2 - (a.top + a.height / 2);
+        fly.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + (t.width / a.width) + ')';
+        box.classList.add('is-fly');
+      }
+      box.classList.add('is-leaving');
+      setTimeout(release, 120);
+      setTimeout(function () { root.classList.remove('has-intro'); box.remove(); }, 900);
+    }
+    function go() {
+      fillName((nav && shown(nav.name || '')) || 'Phung Tan Sang');
+      box.classList.add('is-go');
+      setTimeout(function () { minDone = true; maybeLeave(); }, 1700);
+      setTimeout(leave, 3200);
+    }
+    // Chờ font và nội dung (tối đa 500ms) để chữ không đổi kiểu hay đổi chữ giữa lúc đang chạy
+    var started = false;
+    function start() { if (!started) { started = true; requestAnimationFrame(go); } }
+    setTimeout(start, 500);
+    var fontReady = document.fonts && document.fonts.load ? document.fonts.load('700 30px "Be Vietnam Pro"').catch(function () {}) : null;
+    Promise.all([fontReady, gotContent]).then(start, start);
+    box.addEventListener('click', leave);
+    addEventListener('keydown', function k() { removeEventListener('keydown', k); leave(); });
+    return { after: after, ready: function () { ready = true; maybeLeave(); } };
+  })();
+
   var data = null;
   var state = { lang: 'vi', sample: null, journeyOpen: false, step: 0, svc: null };
 
@@ -57,11 +146,11 @@
     });
   }
 
-  // Icon nét (bộ Fluent của Microsoft) cho 3 việc không gắn với sản phẩm cụ thể.
+  // Icon nét mảnh một màu (bộ Lucide) cho 3 việc không gắn với sản phẩm cụ thể; chỉ logo Microsoft có màu. Màn chào dùng chung.
   var SERVICE_LINE_ICONS = {
-    website: 'assets/icons/store.svg',
-    system: 'assets/icons/system.svg',
-    ba: 'assets/icons/requirements.svg'
+    website: 'assets/icons/line/website.svg',
+    system: 'assets/icons/line/system.svg',
+    ba: 'assets/icons/line/docs.svg'
   };
   // Ô icon lớn: icon hãng chính thống cho 3 việc gắn với sản phẩm Microsoft.
   var SERVICE_BRAND_ICON = { powerplatform: 'power-apps', powerbi: 'power-bi', excel: 'excel' };
@@ -80,77 +169,96 @@
 
 
   // ---------- Minh họa đầu trang ----------
-  // Màn hình phần mềm quản lý (số tổng, biểu đồ, đơn hàng), điện thoại đặt hàng, thông báo duyệt và báo cáo tự cập nhật.
+  // Màn hình lệnh sản xuất của một xưởng (mỗi lệnh chạy qua từng công đoạn), điện thoại duyệt đề xuất mua vật tư,
+  // thông báo khi một lệnh xong và file báo cáo Excel tự gửi. Toàn chữ thật, không dùng khối màu thay chữ.
   // Vẽ trên khung cố định 520 x 490 (điện thoại: 400 x 430) rồi thu nhỏ theo chỗ trống, để màn hình nhỏ vẫn giữ đúng bố cục.
-  var HERO_BARS = [34, 52, 44, 66, 58, 78, 92];
-  var heroLive = { no: 1024, orders: 0, bars: HERO_BARS.slice() };
+  var HERO_START = [1, 2, 0, 3]; // công đoạn đang làm của 4 lệnh lúc mới mở
+  var heroLive = null;
 
-  function heroOrderRow(no, status, tone) {
-    var row = el('div', 'hw-order');
-    row.append(el('span', 'hw-no', '#' + no), el('span', 'art-pill ' + tone, status));
+  function heroCode(a, n) { return a.codePrefix + String(n).padStart(4, '0'); }
+  function heroJobRow(a, job, i) {
+    var row = el('div', 'hw-job');
+    row.style.setProperty('--i', i);
+    var meta = el('span', 'hw-meta');
+    meta.append(el('span', 'hw-code', job.code), el('span', 'hw-qty', job.qty));
+    var info = el('div', 'hw-info');
+    info.append(meta, el('strong', 'hw-name', job.name));
+    var steps = el('div', 'hw-steps');
+    a.stages.forEach(function () { steps.appendChild(el('i')); });
+    var prog = el('div', 'hw-prog');
+    prog.append(steps, el('span', 'hw-stage'));
+    row.append(info, prog);
+    heroPaintJob(a, row, job.stage);
     return row;
   }
-  // Trạng thái đơn: đang sản xuất (vàng), chờ xuất kho (xanh dương), đã giao (xanh lá)
-  var ORDER_TONES = ['is-amber', 'is-blue', 'is-green'];
+  // Công đoạn đã qua màu xanh ngọc, công đoạn đang làm màu cam, xong hết thì ghi "Xong, chờ giao"
+  function heroPaintJob(a, row, stage) {
+    row.querySelectorAll('.hw-steps i').forEach(function (s, k) {
+      s.className = k < stage ? 'is-done' : k === stage ? 'is-now' : '';
+    });
+    var done = stage >= a.stages.length;
+    row.querySelector('.hw-stage').textContent = shown(done ? a.done : a.doing[stage]);
+    row.classList.toggle('is-done', done);
+  }
+  function heroRequest(a, k) {
+    var r = a.requests[k % a.requests.length];
+    var card = el('div', 'hp-req');
+    var act = el('div', 'hp-act');
+    act.append(el('span', 'hp-no', a.reject), el('span', 'hp-yes', a.approve));
+    var ok = el('div', 'hp-ok');
+    ok.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    ok.append(el('span', null, a.approved));
+    card.append(el('strong', null, r[0]), el('span', 'hp-sub', r[1]), el('span', 'hp-by', r[2]), act, ok);
+    return card;
+  }
 
   function renderHeroArt(t) {
     var a = t.hero.art, box = $('hero-art');
     if (!a || !box) return;
+    heroLive = {
+      jobs: a.orders.map(function (o, i) { return { code: heroCode(a, 412 + i), name: o[0], qty: o[1], stage: HERO_START[i] }; }),
+      next: 416, more: 0, req: 0, turn: 0
+    };
     var stage = el('div', 'ha-stage');
 
     var win = el('div', 'ha-window');
-    var bar = el('div', 'hw-bar');
-    bar.append(el('i'), el('i'), el('i'), el('span', 'hw-url', a.url));
-    var kpis = el('div', 'hw-kpis');
-    a.kpis.forEach(function (k, i) {
-      var tile = el('div', 'hw-kpi');
-      var top = el('div', 'hw-kpi-top');
-      top.append(el('span', null, k[0]), el('em', null, k[2]));
-      var v = el('strong', null, k[1]);
-      if (i === 1) { v.id = 'hw-orders-count'; heroLive.orders = parseInt(k[1], 10) || 0; }
-      tile.append(top, v);
-      kpis.appendChild(tile);
-    });
-    var chart = el('div', 'hw-chart');
-    chart.id = 'hw-chart';
-    heroLive.bars = HERO_BARS.slice();
-    heroLive.bars.forEach(function (h, i) {
-      var b = el('span');
-      b.style.height = h + '%';
-      b.style.setProperty('--i', i);
-      chart.appendChild(b);
-    });
-    var orders = el('div', 'hw-orders');
-    var list = el('div', 'hw-list');
-    list.id = 'hw-list';
-    heroLive.no = 1024;
-    a.statuses.forEach(function (st, i) { list.appendChild(heroOrderRow(1024 - i, st, ORDER_TONES[i])); });
-    orders.appendChild(list);
-    var row = el('div', 'hw-row');
-    row.append(chart, orders);
-    var body = el('div', 'hw-body');
-    body.append(kpis, row);
-    win.append(bar, body);
+    var top = el('div', 'hw-top');
+    top.append(el('span', 'hw-logo', 'ABC'), el('strong', null, a.company));
+    var head = el('div', 'hw-head');
+    head.append(el('strong', null, a.title), el('span', 'hw-count', a.count));
+    var list = el('div', 'hw-jobs');
+    list.id = 'hw-jobs';
+    heroLive.jobs.forEach(function (job, i) { list.appendChild(heroJobRow(a, job, i)); });
+    win.append(top, head, list);
 
     var phone = el('div', 'ha-phone');
-    var ph = el('div', 'hp-hero');
-    ph.append(el('span', 'art-bar is-white'), el('span', 'art-bar is-yellow'));
-    var tiles = el('div', 'hp-tiles');
-    for (var i = 0; i < 4; i++) { var tl = el('span'); tl.append(el('b'), el('i')); tiles.appendChild(tl); }
-    phone.append(el('span', 'hp-notch'), ph, tiles, el('span', 'hp-btn', a.orderButton));
+    var ptop = el('div', 'hp-top');
+    var badge = el('span', 'hp-badge', String(a.requests.length));
+    badge.id = 'hp-badge';
+    ptop.append(el('strong', null, a.phoneTitle), badge);
+    var stack = el('div', 'hp-stack');
+    stack.id = 'hp-stack';
+    stack.append(heroRequest(a, 0), heroRequest(a, 1));
+    phone.append(el('span', 'hp-notch'), ptop, stack);
 
     var notice = el('div', 'ha-notice');
     notice.id = 'ha-notice';
     var check = el('span', 'hn-check');
     check.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var nt = el('div');
-    nt.append(el('strong', null, a.notice[0]), el('span', null, a.notice[1]));
+    var title = el('strong', null, a.notice[0].replace('{code}', heroCode(a, 411)));
+    title.id = 'hn-title';
+    nt.append(title, el('span', null, a.notice[1]));
     notice.append(check, nt);
 
     var report = el('div', 'ha-report');
-    report.append(el('strong', null, a.report[0]), el('span', null, a.report[1]));
+    var xl = brandImg('excel', 28);
+    var rt = el('div');
+    rt.append(el('strong', null, a.report[0]), el('span', null, a.report[1]));
+    if (xl) report.appendChild(xl);
+    report.appendChild(rt);
 
-    stage.append(el('div', 'ha-backdrop'), win, phone, notice, report);
+    stage.append(win, phone, notice, report);
     box.replaceChildren(stage);
     fitStage(box);
   }
@@ -171,46 +279,70 @@
   }
 
 
-  // Cho màn hình "sống": cứ vài giây có một đơn mới đẩy lên đầu danh sách, số đơn tăng, biểu đồ nhích theo.
+  // Cho màn hình "sống": cứ vài giây một lệnh sản xuất qua công đoạn tiếp theo; lệnh nào xong thì báo lên và lượt sau
+  // nhường chỗ cho lệnh mới. Điện thoại thỉnh thoảng bấm Duyệt một đề xuất rồi chuyển sang đề xuất kế tiếp.
   // Chỉ chạy khi phần đầu trang đang trên màn hình và tab đang mở.
   function setupHeroLive() {
     var box = $('hero-art');
     if (!box || !Element.prototype.animate) return;
-    var timer = null, visible = false, tick = 0, ROW = 50;
-    function step() {
-      var t = T().hero.art, list = $('hw-list');
-      if (!t || !list) return;
-      tick++;
-      heroLive.no++;
-      list.insertBefore(heroOrderRow(heroLive.no, t.statuses[0], ORDER_TONES[0]), list.firstChild);
-      // Đơn cũ lùi xuống một bậc trạng thái
-      Array.prototype.forEach.call(list.children, function (r, i) {
-        var pill = r.querySelector('.art-pill');
-        var k = Math.min(i, t.statuses.length - 1);
-        pill.className = 'art-pill ' + ORDER_TONES[k];
-        pill.textContent = shown(t.statuses[k]);
-      });
-      list.animate([{ transform: 'translateY(-' + ROW + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, .7, .2, 1)' })
-        .onfinish = function () { while (list.children.length > 3) list.lastChild.remove(); };
-      var count = $('hw-orders-count');
-      if (count) {
-        heroLive.orders++;
-        count.textContent = String(heroLive.orders);
-        count.animate([{ color: 'var(--gold)', transform: 'scale(1.12)' }, { color: 'var(--ink)', transform: 'none' }], { duration: 600, easing: 'ease-out' });
+    var timer = null, visible = false, tick = 0;
+    var EASE = 'cubic-bezier(.2, .7, .2, 1)';
+    function stepJobs(a) {
+      var L = heroLive, list = $('hw-jobs');
+      if (!L || !list) return;
+      var i = L.turn++ % L.jobs.length, job = L.jobs[i], row = list.children[i];
+      if (!row) return;
+      if (job.stage >= a.stages.length) {
+        // Lệnh đã xong từ lượt trước: thay bằng lệnh mới, bắt đầu từ công đoạn đầu
+        var m = a.more[L.more++ % a.more.length];
+        job = L.jobs[i] = { code: heroCode(a, L.next++), name: m[0], qty: m[1], stage: 0 };
+        var fresh = heroJobRow(a, job, i);
+        fresh.classList.add('is-new');
+        list.replaceChild(fresh, row);
+        fresh.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: EASE });
+        return;
       }
-      // Biểu đồ trượt sang trái, cột mới mọc ở cuối
-      heroLive.bars.shift();
-      heroLive.bars.push(55 + Math.round(Math.random() * 40));
-      var bars = $('hw-chart');
-      if (bars) Array.prototype.forEach.call(bars.children, function (b, i) { b.style.height = heroLive.bars[i] + '%'; });
-      if (tick % 3 === 0) {
-        var n = $('ha-notice');
+      job.stage++;
+      heroPaintJob(a, row, job.stage);
+      row.querySelector('.hw-stage').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' });
+      if (job.stage >= a.stages.length) {
+        var title = $('hn-title'), n = $('ha-notice');
+        if (title) title.textContent = shown(a.notice[0].replace('{code}', job.code));
         if (n) n.animate([{ opacity: 0, transform: 'translateY(-8px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1.2)' });
       }
     }
+    function stepPhone(a) {
+      var stack = $('hp-stack'), badge = $('hp-badge');
+      var card = stack && stack.firstElementChild;
+      if (!card || card.classList.contains('is-ok')) return;
+      var total = a.requests.length;
+      card.querySelector('.hp-yes').animate([{ transform: 'none' }, { transform: 'scale(.9)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+      setTimeout(function () {
+        card.classList.add('is-ok');
+        heroLive.req++;
+        if (badge) badge.textContent = String(total - (heroLive.req % total) || total);
+      }, 260);
+      setTimeout(function () {
+        if (!card.isConnected) return;
+        card.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-36px)' }], { duration: 360, easing: 'ease-in', fill: 'forwards' })
+          .onfinish = function () {
+            card.remove();
+            var peek = heroRequest(a, heroLive.req + 1);
+            stack.appendChild(peek);
+            peek.animate([{ opacity: 0 }, { opacity: .5 }], { duration: 400, easing: 'ease-out' });
+          };
+      }, 1400);
+    }
+    function step() {
+      var a = T().hero.art;
+      if (!a || !heroLive) return;
+      tick++;
+      stepJobs(a);
+      if (tick % 3 === 2) setTimeout(function () { stepPhone(a); }, 1200);
+    }
     function update() {
       var on = visible && !document.hidden;
-      if (on && !timer) timer = setInterval(step, 2800);
+      if (on && !timer) timer = setInterval(step, 2600);
       else if (!on && timer) { clearInterval(timer); timer = null; }
     }
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; update(); }, { threshold: 0.3 }).observe(box);
@@ -263,7 +395,7 @@
       b.setAttribute('aria-controls', 'svc-detail');
       var text = el('span', 'svc-item-text');
       text.append(el('span', 'svc-item-title', s.title), el('span', 'svc-item-sum', s.summary));
-      b.append(serviceIcon(s, 26), text);
+      b.append(serviceIcon(s, 22), text);
       b.addEventListener('click', function () {
         if (state.svc === s.id && !svcNarrow()) return;
         selectService(s.id, true);
@@ -1561,8 +1693,6 @@
     state.lang = lang;
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* chế độ riêng tư */ }
     render();
-    // Đổi ngôn ngữ: tiêu đề lớn lại trồi lên từng chữ
-    if (heroIn) splitHeadline();
     // Số liệu vừa dựng lại: đang trong màn hình thì đứng sẵn ở số cuối, không lăn lại
     var band = $('stats');
     if (band && motionOn) {
@@ -1624,7 +1754,7 @@
   var motionOn = false;
   var REVEAL_ONE = '.sec-services .section-head, #svc-detail, .sec-process h2, .sec-process .sub, ' +
     '.process-box, .sec-projects h2, .sec-projects .sub, #pj-device, .about-card, .journey-toggle, .contact-head, .compose, .samples, .footer-line';
-  var REVEAL_GROUP = '#stats, #service-list, #project-list';
+  var REVEAL_GROUP = '#service-list, #project-list'; // dải số liệu không trôi lên: số đã có hiệu ứng lăn riêng
 
   function setupMotion() {
     // Safari trên iPhone chỉ bật trạng thái :active khi trang có lắng nghe sự kiện chạm
@@ -1796,47 +1926,16 @@
     function go() { if (!called) { called = true; cb(); } }
     setTimeout(go, 700); // mạng chậm thì không chờ quá lâu
     if (document.fonts && document.fonts.load) {
-      Promise.all(['400', '600', '700'].map(function (w) { return document.fonts.load(w + ' 16px "Space Grotesk"'); }))
+      Promise.all(['400', '600', '700'].map(function (w) { return document.fonts.load(w + ' 16px "Be Vietnam Pro"'); }))
         .then(go, go);
     } else go();
   }
-  // Đợi tới khi trình duyệt vẽ đều tay trở lại (2 khung hình liền nhau đều nhanh), tối đa 600ms
-  function whenCalm(cb) {
-    var last = 0, calm = 0, t0 = performance.now();
-    function f(ts) {
-      if (last && ts - last < 25) calm++; else calm = 0;
-      last = ts;
-      if (calm >= 2 || ts - t0 > 600) cb(); else requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
-  }
-  // Tiêu đề lớn đầu trang: tách thành từng chữ để mỗi chữ trồi lên từ dưới một đường cắt, lần lượt từ trái sang phải
-  function splitHeadline() {
-    var k = 0;
-    document.querySelectorAll('.hero-copy h1 > span').forEach(function (line) {
-      var words = line.textContent.trim().split(/\s+/);
-      line.textContent = '';
-      words.forEach(function (w, i) {
-        if (i) line.append(' ');
-        var box = document.createElement('span');
-        box.className = 'hw';
-        var inner = document.createElement('span');
-        inner.textContent = w;
-        inner.style.setProperty('--w', k++);
-        box.appendChild(inner);
-        line.appendChild(box);
-      });
-    });
-  }
+  // Phần đầu trang hiện sẵn; màn chào vừa rời đi thì số liệu lăn ngay, không để số 0 đứng chờ
   function startHero() {
-    splitHeadline();
     heroIn = true;
     document.documentElement.classList.add('hero-in');
-    // Dải số liệu hiện ra sau phần chữ một chút, hiện rồi số mới lăn
-    setTimeout(function () {
-      var band = $('stats');
-      if (band) band.classList.toggle('is-counting', statsSeen);
-    }, 350);
+    var band = $('stats');
+    if (band) band.classList.toggle('is-counting', statsSeen);
   }
   function showPage() {
     document.documentElement.classList.remove('is-loading');
@@ -1903,21 +2002,19 @@
       requestAnimationFrame(function () {
         setupMotion();
         showPage();
-        // Khung hình đầu tiên phải vẽ cả trang nên nặng: đợi vẽ xong, máy rảnh rồi mới cho phần đầu trang chạy hiệu ứng
-        if (motionOn) whenCalm(startHero);
+        intro.ready();
+        // Khung hình đầu tiên phải vẽ cả trang nên nặng: đợi vẽ xong, máy rảnh rồi mới cho phần đầu trang chạy hiệu ứng.
+        // Có màn chào thì phần đầu trang chạy lúc màn chào bắt đầu rời đi.
+        if (motionOn) intro.after(startHero);
       });
     });
   }
 
-  // Luôn hỏi lại máy chủ để không dùng nhầm nội dung cũ đã lưu trong trình duyệt.
-  fetch('content.json', { cache: 'no-cache' })
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
+  contentReq
     .then(init)
     .catch(function (err) {
       console.error('Không đọc được content.json:', err);
       showPage();
+      intro.ready();
     });
 })();
