@@ -1,2 +1,2 @@
-<!-- Lucide, ISC License -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E1F22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg>
+<!-- Vẽ theo nét Lucide (ISC License): quả địa cầu có lưới kinh tuyến, vĩ tuyến -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E1F22" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M12 2v20" /><path d="M2 12h20" /><path d="M3.9 6.2Q12 9.4 20.1 6.2" /><path d="M3.9 17.8Q12 14.6 20.1 17.8" /></svg>

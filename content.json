@@ -24,6 +24,8 @@
       "ui": {
         "menuLabel": "Menu",
         "langLabel": "Ngôn ngữ",
+        "lightOn": "Bật đèn",
+        "lightOff": "Tắt đèn",
         "fabEmail": "Gửi email cho Sang",
         "fabZalo": "Nhắn Zalo cho Sang",
         "fabPhone": "Gọi cho Sang: 0355 381 362",
@@ -45,12 +47,7 @@
         "cta": "Nhận báo giá"
       },
       "intro": {
-        "tagline": "Freelance phần mềm, website & báo cáo",
-        "labels": {
-          "system": "Phần mềm",
-          "website": "Website",
-          "docs": "Tài liệu nghiệp vụ, quy trình"
-        }
+        "tagline": "Freelance phần mềm, website & báo cáo"
       },
       "hero": {
         "role": "IT - Business Analyst",
@@ -1347,6 +1344,8 @@
       "ui": {
         "menuLabel": "Menu",
         "langLabel": "Language",
+        "lightOn": "Turn the light on",
+        "lightOff": "Turn the light off",
         "fabEmail": "Email Sang",
         "fabZalo": "Message Sang on Zalo",
         "fabPhone": "Call Sang: 0355 381 362",
@@ -1368,12 +1367,7 @@
         "cta": "Get a quote"
       },
       "intro": {
-        "tagline": "Freelance software, websites & reports",
-        "labels": {
-          "system": "Software",
-          "website": "Websites",
-          "docs": "Business docs & processes"
-        }
+        "tagline": "Freelance software, websites & reports"
       },
       "hero": {
         "role": "IT - Business Analyst",

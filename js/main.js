@@ -41,7 +41,7 @@
       var lang = new URL(location.href).searchParams.get('lang'), saved = null;
       try { saved = localStorage.getItem(STORE_KEY); } catch (e) { /* bỏ qua */ }
       var L = json.languages[lang] || json.languages[saved] || json.languages[json.defaultLang || 'vi'];
-      return L && { name: L.nav && L.nav.name, tagline: L.intro && L.intro.tagline, labels: (L.intro && L.intro.labels) || {}, brands: json.brandIcons || {} };
+      return L && { name: L.nav && L.nav.name, tagline: L.intro && L.intro.tagline };
     }
     // Tên hiện từng chữ cái, từ mờ nhoè sang rõ, lần lượt từ trái sang phải. Mỗi từ gói riêng để không bị ngắt giữa từ.
     function fillName(text) {
@@ -63,11 +63,6 @@
     var gotContent = contentReq.then(function (json) {
       nav = pickNav(json);
       if (nav && !leaving) tagEl.textContent = shown(nav.tagline || '');
-      // Tên dịch vụ dưới mỗi icon: Microsoft lấy đúng tên sản phẩm, còn lại theo ngôn ngữ (intro.labels)
-      if (nav) box.querySelectorAll('[data-lab]').forEach(function (lab) {
-        var k = lab.getAttribute('data-lab'), t = nav.labels[k] || (nav.brands[k] && nav.brands[k].name);
-        if (t) lab.textContent = shown(t);
-      });
     }, function () {});
     function maybeLeave() { if (ready && minDone) leave(); }
     function leave() {
@@ -135,6 +130,7 @@
   function renderStatic(t) {
     document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = shown(get(t, n.dataset.t)); });
     document.querySelectorAll('[data-aria]').forEach(function (n) { n.setAttribute('aria-label', shown(get(t, n.dataset.aria))); });
+    syncTheme();
     document.querySelectorAll('[data-alt]').forEach(function (n) { n.alt = shown(get(t, n.dataset.alt)); });
     document.querySelectorAll('[data-placeholder]').forEach(function (n) { n.placeholder = shown(get(t, n.dataset.placeholder)); });
     document.documentElement.lang = state.lang;
@@ -1937,6 +1933,49 @@
     var band = $('stats');
     if (band) band.classList.toggle('is-counting', statsSeen);
   }
+  // Giao diện sáng / tối: mặc định luôn sáng (đặt sẵn trong <head>), tắt đèn thì đổi sang tối và nhớ cho lần sau.
+  var THEME_KEY = 'theme-pref';
+  var syncTheme = function () {};
+  function setupTheme() {
+    var btn = $('theme-btn'), root = document.documentElement;
+    if (!btn) return;
+    // Nhãn nút theo trạng thái đèn: đang tối thì "Bật đèn", đang sáng thì "Tắt đèn"
+    function sync() {
+      var ui = data && T().ui, label = ui && (root.getAttribute('data-theme') === 'dark' ? ui.lightOn : ui.lightOff);
+      if (label) { btn.setAttribute('aria-label', shown(label)); btn.title = shown(label); }
+    }
+    syncTheme = sync;
+    function apply(theme, save) {
+      root.setAttribute('data-theme', theme);
+      // Thanh địa chỉ trên điện thoại đổi màu theo nền trang
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#131417' : '#FFFFFF');
+      sync();
+      if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* bỏ qua */ } }
+    }
+    // Đổi giao diện: cả trang chuyển từ từ sang màu mới trong một lượt (ảnh trang cũ mờ dần, trang mới hiện dần).
+    // Trình duyệt chưa hỗ trợ thì đổi ngay như bật công tắc, không chuyển màu lẻ tẻ từng phần.
+    function reveal(theme) {
+      if (!motionOn || !document.startViewTransition) { apply(theme, true); return; }
+      root.classList.add('theme-switching');
+      var vt = document.startViewTransition(function () { apply(theme, true); });
+      var done = function () { root.classList.remove('theme-switching'); };
+      vt.finished.then(done, done);
+    }
+    var busy = false;
+    btn.addEventListener('click', function () {
+      if (busy) return;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (!motionOn) { apply(next, true); return; }
+      // Giật dây đèn: dây kéo xuống, đúng lúc kéo hết thì đèn bật / tắt
+      busy = true;
+      btn.classList.remove('is-pull'); void btn.offsetWidth; btn.classList.add('is-pull');
+      setTimeout(function () { reveal(next); }, 230);
+      setTimeout(function () { busy = false; }, 760);
+    });
+    btn.addEventListener('animationend', function (e) { if (e.target.classList.contains('lamp-body')) btn.classList.remove('is-pull'); });
+    sync();
+  }
   function showPage() {
     document.documentElement.classList.remove('is-loading');
   }
@@ -1997,6 +2036,7 @@
         document.documentElement.style.scrollBehavior = '';
       }
     }
+    setupTheme();
     // Có font rồi mới hiện trang và bắt đầu các hiệu ứng, cùng một khung hình
     whenFontsReady(function () {
       requestAnimationFrame(function () {
