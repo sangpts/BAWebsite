@@ -1933,8 +1933,7 @@
     var band = $('stats');
     if (band) band.classList.toggle('is-counting', statsSeen);
   }
-  // Giao diện sáng / tối: mặc định luôn sáng (đặt sẵn trong <head>), tắt đèn thì đổi sang tối và nhớ cho lần sau.
-  var THEME_KEY = 'theme-pref';
+  // Giao diện sáng / tối: mỗi lần mở trang đều là giao diện sáng (đặt sẵn trong <head>), tắt đèn thì đổi sang tối.
   var syncTheme = function () {};
   function setupTheme() {
     var btn = $('theme-btn'), root = document.documentElement;
@@ -1945,20 +1944,19 @@
       if (label) { btn.setAttribute('aria-label', shown(label)); btn.title = shown(label); }
     }
     syncTheme = sync;
-    function apply(theme, save) {
+    function apply(theme) {
       root.setAttribute('data-theme', theme);
       // Thanh địa chỉ trên điện thoại đổi màu theo nền trang
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#131417' : '#FFFFFF');
       sync();
-      if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* bỏ qua */ } }
     }
     // Đổi giao diện: cả trang chuyển từ từ sang màu mới trong một lượt (ảnh trang cũ mờ dần, trang mới hiện dần).
     // Trình duyệt chưa hỗ trợ thì đổi ngay như bật công tắc, không chuyển màu lẻ tẻ từng phần.
     function reveal(theme) {
-      if (!motionOn || !document.startViewTransition) { apply(theme, true); return; }
+      if (!motionOn || !document.startViewTransition) { apply(theme); return; }
       root.classList.add('theme-switching');
-      var vt = document.startViewTransition(function () { apply(theme, true); });
+      var vt = document.startViewTransition(function () { apply(theme); });
       var done = function () { root.classList.remove('theme-switching'); };
       vt.finished.then(done, done);
     }
@@ -1966,7 +1964,7 @@
     btn.addEventListener('click', function () {
       if (busy) return;
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      if (!motionOn) { apply(next, true); return; }
+      if (!motionOn) { apply(next); return; }
       // Giật dây đèn: dây kéo xuống, đúng lúc kéo hết thì đèn bật / tắt
       busy = true;
       btn.classList.remove('is-pull'); void btn.offsetWidth; btn.classList.add('is-pull');
