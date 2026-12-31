@@ -1948,7 +1948,7 @@
       root.setAttribute('data-theme', theme);
       // Thanh địa chỉ trên điện thoại đổi màu theo nền trang
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#131417' : '#FFFFFF');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#17130F' : '#FFFFFF');
       sync();
     }
     // Đổi giao diện: cả trang chuyển từ từ sang màu mới trong một lượt (ảnh trang cũ mờ dần, trang mới hiện dần).

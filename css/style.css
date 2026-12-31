@@ -24,6 +24,9 @@
   --on-bronze: #FFFFFF;
   --hover-bg: rgba(255, 255, 255, .65);
   --bar-bg: rgba(255, 255, 255, .97);
+  /* Dải số liệu dưới phần đầu trang: nền vàng đồng thương hiệu, chữ trắng */
+  --stats-bg: #86691F;
+  --stats-text: #F3EAD3;
   --pad: 32px;
   /* Màu riêng cho các màn hình minh họa (giống màu phần mềm thật) */
   --i-blue: #2563EB;
@@ -46,28 +49,30 @@
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* Giao diện tối: chỉ đổi biến màu. Nền than, chữ trắng ngà, vàng đồng sáng hơn cho dễ đọc. */
+/* Giao diện tối tông nâu ấm (espresso): nền nâu cà phê rất đậm, chữ kem, vàng đồng sáng hơn cho dễ đọc. */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131417;
-  --card: #1B1C20;
-  --soft: #18191C;
-  --sand: #2A2418;
-  --ink: #F1EFEA;
-  --ink-2: #24252A;
-  --body: #C5C7CD;
-  --muted: #A2A5AD;
-  --muted-2: #8C9098;
-  --rule: #2C2E34;
-  --bronze: #D2B26A;
-  --gold: #D8B86E;
-  --link-line: #7D6936;
-  --inv-bg: #F1EFEA;
-  --inv-fg: #17181B;
-  --band: #0C0D0F;
-  --on-bronze: #17181B;
+  --bg: #17130F;
+  --card: #201A15;
+  --soft: #1C1712;
+  --sand: #2E2516;
+  --ink: #F3ECE2;
+  --ink-2: #2A221B;
+  --body: #CFC5B8;
+  --muted: #A99D8E;
+  --muted-2: #948878;
+  --rule: #332A21;
+  --bronze: #D9B46A;
+  --gold: #E0BC72;
+  --link-line: #7F6837;
+  --inv-bg: #F3ECE2;
+  --inv-fg: #17130F;
+  --band: #0F0C09;
+  --on-bronze: #17130F;
   --hover-bg: rgba(255, 255, 255, .04);
-  --bar-bg: rgba(19, 20, 23, .97);
+  --bar-bg: rgba(23, 19, 15, .97);
+  --stats-bg: #3B2D15;
+  --stats-text: #E2D3B5;
 }
 /* Màn hình minh họa phần mềm giữ màu sáng như ảnh chụp phần mềm thật, đặt trên nền tối */
 html[data-theme="dark"] :is(.hero-art, .svc-preview > *, .lt-screen, .sp-screen, .pjd-screen) {
@@ -77,11 +82,12 @@ html[data-theme="dark"] :is(.hero-art, .svc-preview > *, .lt-screen, .sp-screen,
   color-scheme: light; color: var(--body);
 }
 /* Bảng trượt lên trên điện thoại: sáng hơn nền trang một bậc, có viền mảnh phía trên, phần phía sau tối hẳn để nổi bảng */
-html[data-theme="dark"] .svc-sheet { --card: #202126; --soft: #26272C; --rule: #33353B; background: var(--card); box-shadow: 0 -1px 0 rgba(255, 255, 255, .08), 0 -18px 40px -20px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .svc-sheet { --card: #261F19; --soft: #2C241D; --rule: #3B3128; background: var(--card); box-shadow: 0 -1px 0 rgba(255, 255, 255, .08), 0 -18px 40px -20px rgba(0, 0, 0, .8); }
 html[data-theme="dark"] .svc-sheet::backdrop { background: rgba(0, 0, 0, .62); }
 /* Mảng nền vàng nhạt giữ chữ than để đọc rõ */
 html[data-theme="dark"] :is(.btn-honey, .journey-badge.is-honey, .sample-tab[aria-selected="true"], .msg-sang .msg-bubble, .tell-num, .msg-avatar, .is-now .jd-dot) { --ink: #1E1F22; --muted: #5A5C63; color: #1E1F22; }
-html[data-theme="dark"] .intro-ring { border-color: #3A3C42; }
+html[data-theme="dark"] .intro-ring { border-color: #44392D; }
+html[data-theme="dark"] .samples { border-color: #3B3128; }
 /* Icon nét đen đổi sang nét sáng; logo Microsoft giữ nguyên màu */
 html[data-theme="dark"] img[src*="icons/line/"] { filter: invert(.93); }
 html[data-theme="dark"] .svc-preview img[src*="icons/line/"] { filter: none; }
@@ -197,8 +203,8 @@ h3 { letter-spacing: 0; }
 .sec-process { background: var(--bg); }
 .sec-projects { background: var(--card); }
 .sec-about { background: var(--bg); }
-.stats-band { background: var(--band); color: #FFFFFF; }
-/* Dải số liệu nền đen than: tách phần đầu trang (trắng) với mục Dịch vụ (xám), không cần kẻ hay thẻ */
+.stats-band { background: var(--stats-bg); color: #FFFFFF; }
+/* Dải số liệu nền vàng đồng: tách phần đầu trang (trắng) với mục Dịch vụ (xám), không cần kẻ hay thẻ */
 .stats-band + .sec-services .section { padding-top: 80px; }
 
 /* Nút */
@@ -288,7 +294,7 @@ h3 { letter-spacing: 0; }
 .lamp-bulb { fill: #FCE4A0; stroke: #D9AE45; filter: drop-shadow(0 0 4px rgba(246, 200, 80, .9)); transition: fill .4s ease, stroke .4s ease, filter .4s ease; }
 .lamp-beam { transform-origin: 18px 27px; transition: opacity .45s ease, transform .45s cubic-bezier(.55, 0, .45, 1); }
 /* Đèn tắt: nét sáng rõ trên nền tối, bóng còn ánh vàng mờ để nhìn là biết chỗ bật đèn */
-html[data-theme="dark"] .theme-btn { color: #D9D7D1; }
+html[data-theme="dark"] .theme-btn { color: #DDD3C5; }
 html[data-theme="dark"] .lamp-shade, html[data-theme="dark"] .lamp-cap { fill: rgba(255, 255, 255, .06); stroke: currentColor; }
 html[data-theme="dark"] .lamp-bulb { fill: rgba(246, 207, 98, .18); stroke: #C9A44E; filter: none; }
 @media (hover: hover) { html[data-theme="dark"] .theme-btn:hover { color: #FFFFFF; } html[data-theme="dark"] .theme-btn:hover .lamp-bulb { fill: rgba(246, 207, 98, .45); filter: drop-shadow(0 0 4px rgba(246, 200, 80, .6)); } }
@@ -480,7 +486,7 @@ html.theme-switching *:not(.lamp, .lamp *), html.theme-switching *::before, html
 .roll-strip > span { display: block; height: 1.1em; text-align: right; }
 .stats.is-counting .roll-strip { transform: translateY(var(--to)); transition: transform 1.5s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
 .stats.no-roll .roll-strip { transition: none; }
-.stat-text { min-width: 0; max-width: 300px; font-size: 15px; line-height: 1.55; color: var(--on-dark); text-wrap: balance; }
+.stat-text { min-width: 0; max-width: 300px; font-size: 15px; line-height: 1.55; color: var(--stats-text); text-wrap: balance; }
 
 /* Dịch vụ: lưới 6 thẻ */
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
